@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/FollowupDates/schemas/pseudo_anon/follow_up_dates_pseudo_anon_root_schema.json",
+  "title": "Shifted follow-up dates (v8) for cancer incidence in whole cohort",
+  "description": "Array of records. One element is one participant. Shifted follow-up dates derived from flagging datasets. Follow-up window extended to cover cancers notified by whole cohort flagging in England, i.e. does not rely on questionnaire return for linked participants in England. For participants in Scotland, Wales, NI, etc, end of follow-up is not determined.",
+  "$comment": "TCode unique across records.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "title": "Shifted follow-up dates for cancer incidence in whole cohort record",
+    "allOf": [
+      {
+        "$ref": "follow_up_dates_pseudo_anon.json"
+      }
+    ],
+    "unevaluatedProperties": false
+  },
+  "x-version": "1.2.0",
+  "x-dataVersion": "v20261124",
+  "x-schemaProvenance": {
+    "x-lastModified": "2026-12-02",
+    "x-repository": "https://github.com/UK-Generations-Study/Schema_and_Derivation_Utils",
+    "x-maintainer": "UK Generations Study"
+  }
+}

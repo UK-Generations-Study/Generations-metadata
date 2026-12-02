@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/FollowupDates/schemas/pseudo_anon/follow_up_dates_pseudo_anon.json",
+  "title": "Pseudonymised Follow-up dates (v8)",
+  "description": "Shifted follow-up dates derived using flagging datasets. Follow-up dates to cover cancers notified by whole cohort flagging in England, and for participants in Scotland, Wales, NI, etc, end of follow-up is determined using questionnaire and partial flagging dates available",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "T code (RDS work)",
+      "description": "Pseudo-anonymised ID for RDS datasets",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key",
+      "x-pii": false
+    },
+    "FupcaStart_Shifted": {
+      "title": "Start of cancer follow-up (shifted)",
+      "description": "Shifted date start of analytic follow-up for cancer incidence cohort analyses (based on receipt date of recruitment questionnaire).",
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_datetime"
+        }
+      ],
+      "x-pii": false,
+      "x-provenance": {
+        "default": [
+          "Mailing.Events.EventDate",
+          "Mailing.SIDCodes.Random"
+        ]
+      }
+    },
+    "FupcaEnd_Shifted": {
+      "title": "End of cancer follow-up (shifted)",
+      "description": "Shifted date end of analytic follow-up for cancer incidence cohort analyses. Events may occur before or after this date: events before this date should be censored at the event date; events after this date should be censored as non-event at this date.",
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_datetime"
+        }
+      ],
+      "x-pii": false,
+      "x-provenance": {
+        "default": [
+          "NOBACKUP.Deaths.DDeath",
+          "NOBACKUP.Exits.DEvent",
+          "NOBACKUP.NHSDigitalEng_Listing.RemovedDate",
+          "NOBACKUP.NHSDigitalEng_Listing.Status",
+          "Flagging cut-off date: Last available date in Cancer registry - a lag period",
+          "Mailing.SIDCodes.Random"
+        ]
+      }
+    },
+    "FupcaEndReason": {
+      "title": "Reason for end of follow-up",
+      "description": "Reason for end of follow-up, based on flagging for England and Questionnaire with partial flagging for non England participants",
+      "oneOf": [
+        {
+          "const": 101,
+          "title": "Reached flagging cut-off date (2 years before the latest regsitry download)",
+          "description": "Decided by the maximum date from flagging data"
+        },
+        {
+          "const": 201,
+          "title": "Deceased before flagging cut-off date (2 years before the latest regsitry download)",
+          "description": "Participant died before the fixed cut-off date from flagging"
+        },
+        {
+          "const": 301,
+          "title": "Inactive before flagging cut-off date (2 years before the latest regsitry download)",
+          "description": "Participant became inactive from flagging before the fixed flagging cut-off date. End dates are considered to be 2 years before inactive date. Missing indicates no inactive date for the participants"
+        },
+        {
+          "const": 401,
+          "title": "Inactive and deceased before flagging cut-off date (2 years before the latest regsitry download)",
+          "description": "Participant became inactive from flagging and died before the fixed flagging cut-off date. End dates are considered to be 2 years before inactive date"
+        },
+        {
+          "const": 501,
+          "title": "Flagging exits before flagging cut-off date (2 years before the latest regsitry download)",
+          "description": "Participants were marked as exit from NHS before the fixed flagging cut-off date. End dates are considered to be 2 years before exit date. Missing indicates unable to derive or confirm end of follow up due to exit date prior to start of follow up"
+        },
+        {
+          "const": 601,
+          "title": "Not able to derive end of follow up",
+          "description": "Unable to derive or confirm end of follow up due to not part of full cohort flagging"
+        },
+        {
+          "const": 701,
+          "title": "Reached end of follow up by questionnaire date",
+          "description": "Decided by latest questionnaire completed in the order of R5>R4>R3>R2>R1. Missing inidicates no questionnaire date available"
+        },
+        {
+          "const": 801,
+          "title": "Exit from NHS system before latest questionnaire date",
+          "description": "Participant left NHS System before latest questionnaire date confirmed by flagging for non England"
+        },
+        {
+          "const": 901,
+          "title": "Deceased before latest questionnaire date",
+          "description": "Participant died before latest questionnaire date confirmed by flagging for non England"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "FupcaStart_Shifted",
+    "FupcaEnd_Shifted",
+    "FupcaEndReason"
+  ]
+}
