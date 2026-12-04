@@ -14,7 +14,7 @@
     "R0_BiologicalParentsUnknown": {
       "title": "Does not know the biological parents",
       "description": "Indicates whether the participant does not know who their biological parents are.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1635",
@@ -40,7 +40,7 @@
     "R0_FatherDOB_Unknown": {
       "title": "Does not know the father's date of birth",
       "description": "Flag indicating the participant does not know their father's date of birth.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1641",
@@ -114,7 +114,6 @@
     "R0_FatherBirthCountry": {
       "title": "Country where the father was born",
       "description": "Father's country of birth.",
-      "$comment": "Source coding: 1 UK; 2 Other; 3 Don't know.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1644",
@@ -265,8 +264,8 @@
             "x-questionID": 2512,
             "x-pii": false
           },
-          "R0_FatherCancerDate_Shifted": {
-            "title": "R0_FatherCancerDate_Shifted (date shifted for pseudonymisation)",
+          "R0_FatherCancer_Date_Shifted": {
+            "title": "R0_FatherCancer_Date_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -284,7 +283,7 @@
           "R0_FatherCancerYearUnknown": {
             "title": "Does not know the year of diagnosis",
             "description": "Flag indicating the diagnosis year for this cancer is unknown.",
-            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1650",
@@ -315,7 +314,7 @@
         "required": [
           "R0_FatherCancer_Num",
           "R0_FatherCancerType",
-          "R0_FatherCancerDate_Shifted",
+          "R0_FatherCancer_Date_Shifted",
           "R0_FatherCancerYearUnknown"
         ],
         "additionalProperties": false
@@ -325,7 +324,6 @@
     "R0_FatherVitalStatus": {
       "title": "Whether the father is still alive",
       "description": "Father's vital status at the time of questionnaire.",
-      "$comment": "Source coding: 1 Alive; 2 Dead; 3 Don't know.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1653",
@@ -361,7 +359,7 @@
     "R0_FatherDOD_Unknown": {
       "title": "Does not know the father's date of death",
       "description": "Flag indicating the participant does not know the date of father's death.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1657",
@@ -410,7 +408,7 @@
     "R0_MotherDOB_Unknown": {
       "title": "Does not know the mother's date of birth",
       "description": "Flag indicating the participant does not know their mother's date of birth.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1665",
@@ -436,7 +434,6 @@
     "R0_MotherBirthCountry": {
       "title": "Country where the mother was born",
       "description": "Mother's country of birth.",
-      "$comment": "Source coding: 1 UK; 2 Other; 3 Don't know.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1666",
@@ -635,8 +632,8 @@
             "x-questionID": 2536,
             "x-pii": false
           },
-          "R0_MotherCancerDate_Shifted": {
-            "title": "R0_MotherCancerDate_Shifted (date shifted for pseudonymisation)",
+          "R0_MotherCancer_Date_Shifted": {
+            "title": "R0_MotherCancer_Date_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -654,7 +651,7 @@
           "R0_MotherCancerYearUnknown": {
             "title": "Does not know the year of diagnosis",
             "description": "Flag indicating the diagnosis year for this cancer is unknown.",
-            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1674",
@@ -685,7 +682,7 @@
         "required": [
           "R0_MotherCancer_Num",
           "R0_MotherCancerType",
-          "R0_MotherCancerDate_Shifted",
+          "R0_MotherCancer_Date_Shifted",
           "R0_MotherCancerYearUnknown"
         ],
         "additionalProperties": false
@@ -695,7 +692,6 @@
     "R0_MotherVitalStatus": {
       "title": "Whether the mother is still alive",
       "description": "Mother's vital status at the time of questionnaire completion.",
-      "$comment": "Source coding: 1 Alive; 2 Dead; 3 Don't know.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1677",
@@ -731,7 +727,7 @@
     "R0_MotherDOD_Unknown": {
       "title": "Does not know the mother's date of death",
       "description": "Flag indicating the participant does not know the date of mother's death.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1681",
@@ -824,10 +820,10 @@
       "x-questionID": 2549,
       "x-pii": false
     },
-    "R0_GrandparentCountryDN_MM": {
+    "R0_GrandparentCountryUnknown_MM": {
       "title": "Does not know the country where the mother's mother was born",
       "description": "For the maternal grandmother: flag indicating the country of birth is not known.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1685",
@@ -897,10 +893,10 @@
       "x-questionID": 2552,
       "x-pii": false
     },
-    "R0_GrandparentCountryDN_MF": {
+    "R0_GrandparentCountryUnknown_MF": {
       "title": "Does not know the country where the mother's father was born",
       "description": "For the maternal grandfather: flag indicating the country of birth is not known.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1688",
@@ -970,10 +966,10 @@
       "x-questionID": 2555,
       "x-pii": false
     },
-    "R0_GrandparentCountryDN_FM": {
+    "R0_GrandparentCountryUnknown_FM": {
       "title": "Does not know the country where the father's mother was born",
       "description": "For the paternal grandmother: flag indicating the country of birth is not known.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1691",
@@ -1043,10 +1039,10 @@
       "x-questionID": 2558,
       "x-pii": false
     },
-    "R0_GrandparentCountryDN_FF": {
+    "R0_GrandparentCountryUnknown_FF": {
       "title": "Does not know the country where the father's father was born",
       "description": "For the paternal grandfather: flag indicating the country of birth is not known.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1694",
@@ -1072,7 +1068,7 @@
     "R0_GrandparentBreastCancer": {
       "title": "Whether any grandparent had breast cancer",
       "description": "Summary indicator of whether any of the participant's four grandparents (maternal grandmother, maternal grandfather, paternal grandmother, paternal grandfather) are reported to have had breast cancer.",
-      "$comment": "Source coding: 1 Yes; 2 No (the dictionary has no 'more than one option' answer).",
+      "$comment": "Source coding: 1 Yes; 2 No (there is no 'more than one option' answer).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1695",
@@ -1150,7 +1146,7 @@
     "R0_SiblingsUnknown": {
       "title": "Does not know the biological siblings",
       "description": "Flag identifying if the participant doesn't know about their biological siblings.",
-      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1697",
@@ -1230,7 +1226,7 @@
           "R0_SiblingRelation": {
             "title": "Relationship to the participant",
             "description": "Sibling's relationship (e.g., brother, sister, half-brother, half-sister). Use in combination with SiblingParentShared for half-siblings.",
-            "$comment": "Source coding: 1 Brother; 2 Half-brother; 3 Sister; 4 Half-sister; A Sex unknown (a letter answer the questionnaire does not print, kept as the dictionary gives it).",
+            "$comment": "'Sex unknown' is an answer the questionnaire does not print.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1699",
@@ -1255,7 +1251,7 @@
                 "title": "Half-sister"
               },
               {
-                "const": "A",
+                "const": 5,
                 "title": "Sex unknown"
               },
               {
@@ -1284,7 +1280,7 @@
               "2": 2553,
               "3": 2554,
               "4": 2555,
-              "A": 2585
+              "5": 2585
             },
             "x-pii": false
           },
@@ -1337,7 +1333,7 @@
           "R0_SiblingDOB_Unknown": {
             "title": "Does not know the sibling's date of birth",
             "description": "Flag indicating the sibling's date of birth is unknown.",
-            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1704",
@@ -1467,8 +1463,8 @@
             "x-questionID": 2571,
             "x-pii": false
           },
-          "R0_SiblingCancerYear_Shifted": {
-            "title": "R0_SiblingCancerYear_Shifted (date shifted for pseudonymisation)",
+          "R0_SiblingCancer_Date_Shifted": {
+            "title": "R0_SiblingCancer_Date_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -1486,7 +1482,7 @@
           "R0_SiblingCancerYearUnknown": {
             "title": "Does not know the year of the sibling's cancer diagnosis",
             "description": "Flag indicating the diagnosis year for this sibling's cancer is unknown.",
-            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1708",
@@ -1550,7 +1546,7 @@
           "R0_SiblingDOB_Unknown",
           "R0_SiblingCancerHistory",
           "R0_SiblingCancerType",
-          "R0_SiblingCancerYear_Shifted",
+          "R0_SiblingCancer_Date_Shifted",
           "R0_SiblingCancerYearUnknown"
         ],
         "additionalProperties": false
@@ -1560,7 +1556,7 @@
     "R0_MoreThanFiveSiblings": {
       "title": "More than 5 brothers and sisters",
       "description": "Flag indicating whether the participant has more than 5 siblings.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText 'More than 5 siblings').",
+      "$comment": "Tick box. Source coding: 1 Flagged (More than 5 siblings).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1749",
@@ -1586,7 +1582,7 @@
     "R0_ChildCancerHistory": {
       "title": "Whether any of the participant's children ever had cancer",
       "description": "Flag indicating whether any of the participant's children have ever had cancer.",
-      "$comment": "Source coding as the dictionary gives it: 0 More than one option chosen; 1 No; 2 Yes; 3 Not applicable. Note that 1 is No and 2 is Yes here.",
+      "$comment": "Note that 1 is No and 2 is Yes here.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1830",
@@ -1683,7 +1679,7 @@
           "R0_ChildDOB_Unknown": {
             "title": "Does not know the child's date of birth",
             "description": "Flag indicating the participant does not know this child's date of birth.",
-            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1835",
@@ -1737,8 +1733,8 @@
             "x-questionID": 2701,
             "x-pii": false
           },
-          "R0_ChildCancerDate_Shifted": {
-            "title": "R0_ChildCancerDate_Shifted (date shifted for pseudonymisation)",
+          "R0_ChildCancer_Date_Shifted": {
+            "title": "R0_ChildCancer_Date_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -1756,7 +1752,7 @@
           "R0_ChildCancerYearUnknown": {
             "title": "Does not know the year of the child's cancer diagnosis",
             "description": "Flag indicating the diagnosis year for this child's cancer is unknown.",
-            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1838",
@@ -1808,7 +1804,7 @@
           "R0_Child_CancerWho",
           "R0_ChildDOB_Unknown",
           "R0_ChildCancerType",
-          "R0_ChildCancerDate_Shifted",
+          "R0_ChildCancer_Date_Shifted",
           "R0_ChildCancerYearUnknown"
         ],
         "additionalProperties": false
@@ -1818,7 +1814,7 @@
     "R0_MoreChildrenCancer": {
       "title": "More children who had cancer",
       "description": "Flag indicating whether the participant has more children that have had cancer.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText 'More children with cancer').",
+      "$comment": "Tick box. Source coding: 1 Flagged (More children with cancer).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1839",
@@ -1845,7 +1841,7 @@
     "R0_DistantRelativesBreastCancer": {
       "title": "Whether other, more distant blood relatives had breast cancer",
       "description": "Summary question indicating whether any distant (non-parent, non-sibling, non-child) blood relatives are reported to have had breast cancer.",
-      "$comment": "Source coding as the dictionary gives it: 0 More than one option chosen; 1 No; 2 Yes; 3 Don't know. Note that 1 is No and 2 is Yes here.",
+      "$comment": "Note that 1 is No and 2 is Yes here.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1856",
@@ -1886,7 +1882,7 @@
     "R0_BreastCancerMotherSister": {
       "title": "Breast cancer in: Mother's sister(s)",
       "description": "Indicates whether the participant reports that their mother's sister had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (1) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 1. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1857",
@@ -1913,7 +1909,7 @@
     "R0_BreastCancerFatherSister": {
       "title": "Breast cancer in: Father's sister(s)",
       "description": "Indicates whether the participant reports that their father's sister had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (2) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 2. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1858",
@@ -1940,7 +1936,7 @@
     "R0_BreastCancerMotherCousin": {
       "title": "Breast cancer in: Mother's side: 1st cousin(s)",
       "description": "Indicates whether the participant reports that a 1st cousin on their mother's side had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (3) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 3. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1859",
@@ -1967,7 +1963,7 @@
     "R0_BreastCancerFatherCousin": {
       "title": "Breast cancer in: Father's side: 1st cousin(s)",
       "description": "Indicates whether the participant reports that a 1st cousin on their father's side had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (4) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 4. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1860",
@@ -1994,7 +1990,7 @@
     "R0_BreastCancerMotherNiece": {
       "title": "Breast cancer in: Mother's side: niece(s)",
       "description": "Indicates whether the participant reports that a niece on their mother's side had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (5) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 5. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1861",
@@ -2021,7 +2017,7 @@
     "R0_BreastCancerFatherNiece": {
       "title": "Breast cancer in: Father's side: niece(s)",
       "description": "Indicates whether the participant reports that a niece on their father's side had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (6) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 6. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1862",
@@ -2048,7 +2044,7 @@
     "R0_BreastCancerMotherGreatGrandmother": {
       "title": "Breast cancer in: Mother's side: great grandmother(s)",
       "description": "Indicates whether the participant reports that a great grandmother on their mother's side had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (7) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 7. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1863",
@@ -2075,7 +2071,7 @@
     "R0_BreastCancerFatherGreatGrandmother": {
       "title": "Breast cancer in: Father's side: great grandmother(s)",
       "description": "Indicates whether the participant reports that a great grandmother on their father's side had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (8) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 8. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1864",
@@ -2102,7 +2098,7 @@
     "R0_BreastCancerMotherOther": {
       "title": "Breast cancer in: Mother's side: other blood relative(s)",
       "description": "Indicates whether the participant reports that another blood relative on their mother's side had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (9) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 9. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1865",
@@ -2129,7 +2125,7 @@
     "R0_BreastCancerFatherOther": {
       "title": "Breast cancer in: Father's side: other blood relative(s)",
       "description": "Indicates whether the participant reports that another blood relative on their father's side had breast cancer.",
-      "$comment": "Tick box, one of ten sharing QuestionID 2722; the dictionary gives each box its own AnswerCode (10) and the property name R0_BreastCancerMotherSister for all ten. Source coding: 1 Yes. Name drafted from the box's wording.",
+      "$comment": "Tick box, one of ten sharing QuestionID 2722; AnswerCode 10. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1866",
@@ -2235,8 +2231,8 @@
       ],
       "x-pii": false
     },
-    "R0_FatherDeathDate_Shifted": {
-      "title": "R0_FatherDeathDate_Shifted (date shifted for pseudonymisation)",
+    "R0_FatherDOD_Date_Shifted": {
+      "title": "R0_FatherDOD_Date_Shifted (date shifted for pseudonymisation)",
       "anyOf": [
         {
           "type": "string",
@@ -2271,8 +2267,8 @@
       ],
       "x-pii": false
     },
-    "R0_MotherDeathDate_Shifted": {
-      "title": "R0_MotherDeathDate_Shifted (date shifted for pseudonymisation)",
+    "R0_MotherDOD_Date_Shifted": {
+      "title": "R0_MotherDOD_Date_Shifted (date shifted for pseudonymisation)",
       "anyOf": [
         {
           "type": "string",
@@ -2315,16 +2311,16 @@
     "R0_MotherCauseOfDeath",
     "R0_GrandparentUK_MM",
     "R0_GrandparentCountry_MM",
-    "R0_GrandparentCountryDN_MM",
+    "R0_GrandparentCountryUnknown_MM",
     "R0_GrandparentUK_MF",
     "R0_GrandparentCountry_MF",
-    "R0_GrandparentCountryDN_MF",
+    "R0_GrandparentCountryUnknown_MF",
     "R0_GrandparentUK_FM",
     "R0_GrandparentCountry_FM",
-    "R0_GrandparentCountryDN_FM",
+    "R0_GrandparentCountryUnknown_FM",
     "R0_GrandparentUK_FF",
     "R0_GrandparentCountry_FF",
-    "R0_GrandparentCountryDN_FF",
+    "R0_GrandparentCountryUnknown_FF",
     "R0_GrandparentBreastCancer",
     "R0_GrandparentBreastCancerWho",
     "R0_SiblingsUnknown",
@@ -2369,6 +2365,9 @@
       },
       "then": {
         "properties": {
+          "R0_FatherDOB_Shifted": {
+            "const": "MISSING"
+          },
           "R0_FatherDOB_Unknown": {
             "const": -999
           },
@@ -2387,6 +2386,9 @@
           "R0_FatherVitalStatus": {
             "const": -999
           },
+          "R0_FatherDOD_Date_Shifted": {
+            "const": "MISSING"
+          },
           "R0_FatherDOD_Unknown": {
             "const": -999
           },
@@ -2398,6 +2400,9 @@
           },
           "R0_FatherHeightInches": {
             "const": -999
+          },
+          "R0_MotherDOB_Shifted": {
+            "const": "MISSING"
           },
           "R0_MotherDOB_Unknown": {
             "const": -999
@@ -2417,6 +2422,9 @@
           "R0_MotherVitalStatus": {
             "const": -999
           },
+          "R0_MotherDOD_Date_Shifted": {
+            "const": "MISSING"
+          },
           "R0_MotherDOD_Unknown": {
             "const": -999
           },
@@ -2435,7 +2443,7 @@
           "R0_GrandparentCountry_MM": {
             "const": "MISSING"
           },
-          "R0_GrandparentCountryDN_MM": {
+          "R0_GrandparentCountryUnknown_MM": {
             "const": -999
           },
           "R0_GrandparentUK_MF": {
@@ -2444,7 +2452,7 @@
           "R0_GrandparentCountry_MF": {
             "const": "MISSING"
           },
-          "R0_GrandparentCountryDN_MF": {
+          "R0_GrandparentCountryUnknown_MF": {
             "const": -999
           },
           "R0_GrandparentUK_FM": {
@@ -2453,7 +2461,7 @@
           "R0_GrandparentCountry_FM": {
             "const": "MISSING"
           },
-          "R0_GrandparentCountryDN_FM": {
+          "R0_GrandparentCountryUnknown_FM": {
             "const": -999
           },
           "R0_GrandparentUK_FF": {
@@ -2462,7 +2470,7 @@
           "R0_GrandparentCountry_FF": {
             "const": "MISSING"
           },
-          "R0_GrandparentCountryDN_FF": {
+          "R0_GrandparentCountryUnknown_FF": {
             "const": -999
           },
           "R0_GrandparentBreastCancer": {
@@ -2536,7 +2544,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R059: the answer to whether any child had cancer is not Yes (0 more than one option, 1 No or 3 Not applicable), so the details are not asked -- ChildrenCancer is empty and the 'more children' box carries the missing-numeric sentinel. Questionnaire p.45 Q14:14: 'If yes, who was it?'.",
+      "$comment": "Skip pattern R059: the answer to whether any child had cancer is not Yes (more than one option, No or Not applicable), so the details are not asked -- ChildrenCancer is empty and the 'more children' box carries the missing-numeric sentinel. Questionnaire p.45 Q14:14: 'If yes, who was it?'.",
       "x-provenance": {
         "default": [
           "S02:p.45 Q14:14 If yes, who was it?"
@@ -2568,7 +2576,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R060: the answer to whether more distant relatives had breast cancer is not Yes (0 more than one option, 1 No or 3 Don't know), so the relatives are not asked -- the ten boxes carry the missing-numeric sentinel and OtherRelatives is empty. Questionnaire p.45 Q14:16: 'If yes, which relative(s)?'.",
+      "$comment": "Skip pattern R060: the answer to whether more distant relatives had breast cancer is not Yes (more than one option, No or Don't know), so the relatives are not asked -- the ten boxes carry the missing-numeric sentinel and OtherRelatives is empty. Questionnaire p.45 Q14:16: 'If yes, which relative(s)?'.",
       "x-provenance": {
         "default": [
           "S02:p.45 Q14:16 If yes, which relative(s)?"
@@ -2736,6 +2744,9 @@
       },
       "then": {
         "properties": {
+          "R0_FatherDOD_Date_Shifted": {
+            "const": "MISSING"
+          },
           "R0_FatherDOD_Unknown": {
             "const": -999
           },
@@ -2766,6 +2777,9 @@
       },
       "then": {
         "properties": {
+          "R0_MotherDOD_Date_Shifted": {
+            "const": "MISSING"
+          },
           "R0_MotherDOD_Unknown": {
             "const": -999
           },
@@ -2893,8 +2907,8 @@
                 "R0_SiblingCancerType": {
                   "const": "MISSING"
                 },
-                "R0_SiblingCancerYear": {
-                  "const": -999
+                "R0_SiblingCancer_Date_Shifted": {
+                  "const": "MISSING"
                 },
                 "R0_SiblingCancerYearUnknown": {
                   "const": -999

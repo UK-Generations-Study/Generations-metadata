@@ -14,7 +14,7 @@
     "R0_EverHadPeriods": {
       "title": "Whether the participant has ever had any periods",
       "description": "Participant has ever experienced menstrual periods.",
-      "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No; A Assumed yes (a letter code the questionnaire does not print, kept as the dictionary gives it).",
+      "$comment": "'Assumed yes' is an answer the questionnaire does not print.",
       "x-provenance": {
         "default": [
           "S01:Questions row 170",
@@ -35,7 +35,7 @@
           "title": "No"
         },
         {
-          "const": "A",
+          "const": 9,
           "title": "Assumed yes"
         },
         {
@@ -48,7 +48,7 @@
         "0": 10,
         "1": 1,
         "2": 2,
-        "A": 9
+        "9": 9
       },
       "x-pii": false
     },
@@ -71,7 +71,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "x-formerName": "Q4_1years",
       "x-questionID": 402,
       "x-pii": false,
@@ -96,7 +96,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "x-formerName": "Q4_2years",
       "x-questionID": 403,
       "x-pii": false,
@@ -129,7 +129,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "x-formerName": "Q4_2cycles_1",
       "x-questionID": 404,
       "x-answerIDs": {
@@ -142,7 +142,6 @@
     "R0_HowPeriodsReg": {
       "title": "How the periods became regular",
       "description": "Method by which menstrual cycles became regular.",
-      "$comment": "Code 2 is 'Never did become regular' on the form; the dictionary's AnswerText reads 'Never did become irregular'. The form's wording is used.",
       "x-provenance": {
         "default": [
           "S01:Questions row 174",
@@ -178,7 +177,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "x-formerName": "Q4_3_1",
       "x-questionID": 405,
       "x-answerIDs": {
@@ -203,7 +202,7 @@
       "type": "array",
       "minItems": 3,
       "maxItems": 3,
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "items": {
         "type": "object",
         "properties": {
@@ -258,10 +257,10 @@
             "x-pii": false,
             "x-unit": "days"
           },
-          "R0_CycleDays_Unkn": {
+          "R0_CycleDays_Unknown": {
             "title": "Does not know the cycle length (tick box)",
             "description": "Menstrual cycle length of time period in days unknown flag.",
-            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+            "$comment": "Tick box. Source coding: 1 Don't know (AnswerID 3).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 176",
@@ -293,7 +292,7 @@
         "required": [
           "R0_CycleDays_Num",
           "R0_CycleDays",
-          "R0_CycleDays_Unkn"
+          "R0_CycleDays_Unknown"
         ],
         "additionalProperties": false
       },
@@ -311,7 +310,7 @@
       "type": "array",
       "minItems": 3,
       "maxItems": 3,
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "items": {
         "type": "object",
         "properties": {
@@ -341,7 +340,7 @@
           "R0_BreastDiscomfort": {
             "title": "Breast discomfort before periods",
             "description": "Breast discomfort before period.",
-            "$comment": "Source coding as the dictionary gives it: 0 More than one option chosen; 1 No; 2 Yes; 3 Not applicable; 4 Don't know. Note that 1 is No and 2 is Yes here.",
+            "$comment": "Note that 1 is No and 2 is Yes here.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 181",
@@ -409,7 +408,7 @@
       "type": "array",
       "minItems": 3,
       "maxItems": 3,
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "items": {
         "type": "object",
         "properties": {
@@ -439,7 +438,7 @@
           "R0_IrregularCycles": {
             "title": "Irregular cycles",
             "description": "Irregular menstrual cycles.",
-            "$comment": "Source coding as the dictionary gives it: 0 More than one option chosen; 1 No; 2 Yes; 3 Not applicable; 4 Don't know. Note that 1 is No and 2 is Yes here.",
+            "$comment": "Note that 1 is No and 2 is Yes here.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 184",
@@ -507,7 +506,7 @@
       "type": "array",
       "minItems": 3,
       "maxItems": 3,
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "items": {
         "type": "object",
         "properties": {
@@ -573,7 +572,7 @@
     },
     "PeriodsStopped": {
       "title": "Occasions when the periods stopped temporarily",
-      "description": "One entry per occasion when the periods stopped for more than three months while not pregnant, breastfeeding or on the pill, up to 4, in the order reported. The first is printed on page 11 and further occasions go on page 15:1; more than one is flagged by R0_TempStopMoreThreeMnths and more than four by R0_TempStopMoreThan.",
+      "description": "One entry per occasion when the periods stopped for more than three months while not pregnant, breastfeeding or on the pill, up to 4, in the order reported. The first is printed on page 11 and further occasions go on page 15:1; more than one is flagged by R0_TempStopMoreThreeMonths and more than four by R0_TempStopMoreThan.",
       "x-provenance": {
         "default": [
           "S01:ArrayDef row 47",
@@ -585,7 +584,7 @@
       "type": "array",
       "minItems": 0,
       "maxItems": 4,
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "items": {
         "type": "object",
         "properties": {
@@ -603,7 +602,7 @@
           },
           "R0_TempStopped": {
             "title": "Whether the periods stopped temporarily for more than three months",
-            "description": "Temporary cessation of menstrual periods.",
+            "description": "Whether the periods stopped temporarily for more than three months.",
             "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No.",
             "x-provenance": {
               "default": [
@@ -672,7 +671,7 @@
             "x-pii": false,
             "x-unit": "years"
           },
-          "R0_TempStoppedYrs": {
+          "R0_TempStoppedYears": {
             "title": "How long the periods stopped: whole years",
             "description": "Years periods stopped temporarily.",
             "x-provenance": {
@@ -702,7 +701,7 @@
             "x-pii": false,
             "x-unit": "years"
           },
-          "R0_TempStoppedMths": {
+          "R0_TempStoppedMonths": {
             "title": "How long the periods stopped: months",
             "description": "Months periods stopped temporarily.",
             "x-provenance": {
@@ -784,7 +783,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 2nd to 4th occasion have it (the dictionary block PeriodsStoppedExtra).",
+            "x-universe": "Only the 2nd to 4th occasion have it.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -807,7 +806,7 @@
                       "$ref": "../../../defs.json#/$defs/missing_numeric"
                     }
                   ],
-                  "x-universe": "Only the 2nd to 4th occasion have it (the dictionary block PeriodsStoppedExtra); page 15:1 of the form, not in the questionnaire PDF.",
+                  "x-universe": "Only the 2nd to 4th occasion have it; page 15:1 of the form, not in the questionnaire.",
                   "x-formerName": [
                     "tempstoptoage2",
                     "tempstoptoage3",
@@ -817,8 +816,8 @@
                   "x-pii": false,
                   "x-unit": "years"
                 },
-                "R0_TemporaryPeriodStop_Start_Shifted": {
-                  "title": "R0_TemporaryPeriodStop_Start_Shifted (date shifted for pseudonymisation)",
+                "R0_TempStop_Start_Shifted": {
+                  "title": "R0_TempStop_Start_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -829,13 +828,13 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_TempStopFromMth",
-                    "R0_TempStopFromYr"
+                    "R0_TempStopFromMonth",
+                    "R0_TempStopFromYear"
                   ],
                   "x-pii": false
                 },
-                "R0_TemporaryPeriodStop_End_Shifted": {
-                  "title": "R0_TemporaryPeriodStop_End_Shifted (date shifted for pseudonymisation)",
+                "R0_TempStop_End_Shifted": {
+                  "title": "R0_TempStop_End_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -846,16 +845,16 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_TempStopToMth",
-                    "R0_TempStopToYr"
+                    "R0_TempStopToMonth",
+                    "R0_TempStopToYear"
                   ],
                   "x-pii": false
                 }
               },
               "required": [
                 "R0_TempStopToAge",
-                "R0_TemporaryPeriodStop_Start_Shifted",
-                "R0_TemporaryPeriodStop_End_Shifted"
+                "R0_TempStop_Start_Shifted",
+                "R0_TempStop_End_Shifted"
               ],
               "additionalProperties": false
             }
@@ -865,8 +864,8 @@
           "R0_PeriodsStopped_Num",
           "R0_TempStopped",
           "R0_TempStoppedAge",
-          "R0_TempStoppedYrs",
-          "R0_TempStoppedMths",
+          "R0_TempStoppedYears",
+          "R0_TempStoppedMonths",
           "R0_TempStoppedReason",
           "PeriodsStoppedExtra"
         ],
@@ -874,10 +873,10 @@
       },
       "x-pii": false
     },
-    "R0_TempStopMoreThreeMnths": {
+    "R0_TempStopMoreThreeMonths": {
       "title": "Another occasion when the periods stopped for more than 3 months",
-      "description": "Additional instances of menstrual stoppage.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText).",
+      "description": "Whether there was another occasion when the periods stopped for more than 3 months.",
+      "$comment": "Tick box. Source coding: 1 Flagged.",
       "x-provenance": {
         "default": [
           "S01:Questions row 195",
@@ -893,7 +892,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "x-formerName": "Q4_8more",
       "x-questionID": 426,
       "x-answerIDs": {
@@ -904,7 +903,7 @@
     "R0_TempStopMoreThan": {
       "title": "More than 4 occasions when the periods stopped for more than 3 months",
       "description": "Flag field indicating more than 4 occasions when the participant's period stopped for more than 3 months.",
-      "$comment": "Not printed on the questionnaire pages 10 to 13; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "$comment": "Not printed on the questionnaire pages 10 to 13; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 268"
@@ -934,7 +933,6 @@
     "R0_PeriodsStoppedPerm": {
       "title": "Whether the periods have now stopped completely",
       "description": "Permanent cessation of menstrual periods.",
-      "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No; 3 Don't know; 4 Not applicable.",
       "x-provenance": {
         "default": [
           "S01:Questions row 196",
@@ -966,7 +964,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_EverHadPeriods = 1 (Yes) or A (assumed yes); 4:1 says 'If no, go to question 4.10'.",
+      "x-universe": "Only completed when R0_EverHadPeriods is Yes or Assumed yes; 4:1 says 'If no, go to question 4.10'.",
       "x-formerName": "Q4_9_1_1",
       "x-questionID": 427,
       "x-answerIDs": {
@@ -1033,7 +1031,7 @@
     "R0_PeriodsStoppedReason": {
       "title": "Reason the periods stopped completely",
       "description": "Reason for permanent cessation of periods.",
-      "$comment": "Source coding: 0 More than one option chosen; 1 to 5 as printed; A to H are letter answers the questionnaire does not print, kept as answers (as the cancer type).",
+      "$comment": "Some answers are not printed on the questionnaire; they are kept as answers.",
       "x-provenance": {
         "default": [
           "S01:Questions row 199",
@@ -1066,35 +1064,35 @@
           "title": "Other"
         },
         {
-          "const": "A",
+          "const": 6,
           "title": "Currently using hormonal contraceptives"
         },
         {
-          "const": "B",
+          "const": 7,
           "title": "HRT use (N.B. should have ticked HRT box)"
         },
         {
-          "const": "C",
+          "const": 8,
           "title": "Stress"
         },
         {
-          "const": "D",
+          "const": 9,
           "title": "Breastfeeding/pregnancy"
         },
         {
-          "const": "E",
+          "const": 10,
           "title": "Perimenopause"
         },
         {
-          "const": "F",
+          "const": 11,
           "title": "Using hormonal contraceptives/treatment when natural menopause occurred"
         },
         {
-          "const": "G",
+          "const": 12,
           "title": "Eating disorder/low weight"
         },
         {
-          "const": "H",
+          "const": 13,
           "title": "Specified illness"
         },
         {
@@ -1111,14 +1109,14 @@
         "3": 524,
         "-888": 3,
         "5": 13,
-        "A": 544,
-        "B": 545,
-        "C": 546,
-        "D": 547,
-        "E": 548,
-        "F": 549,
-        "G": 550,
-        "H": 551
+        "6": 544,
+        "7": 545,
+        "8": 546,
+        "9": 547,
+        "10": 548,
+        "11": 549,
+        "12": 550,
+        "13": 551
       },
       "x-pii": false
     },
@@ -1186,7 +1184,7 @@
       },
       "x-pii": false
     },
-    "R0_PreMenopauseYrs": {
+    "R0_PreMenopauseYears": {
       "title": "Years the cycles were irregular before the last period",
       "description": "Years of irregular cycles before menopause.",
       "x-provenance": {
@@ -1321,7 +1319,7 @@
           "R0_OvaryOp_BothOvaries": {
             "title": "Operation: both ovaries removed",
             "description": "Both ovaries removed during operation.",
-            "$comment": "Tick box. Source coding: 0 No; 1 Yes. The dictionary gives slots 3 and 4 the QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 the QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
+            "$comment": "Tick box. Source coding: 0 No; 1 Yes. Slots 3 and 4 come under QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 under QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 205",
@@ -1358,7 +1356,7 @@
           "R0_OvaryOp_OneOvary": {
             "title": "Operation: only one ovary removed",
             "description": "Only one ovary removed during operation.",
-            "$comment": "Tick box. Source coding: 0 No; 1 Yes. The dictionary gives slots 3 and 4 the QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 the QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
+            "$comment": "Tick box. Source coding: 0 No; 1 Yes. Slots 3 and 4 come under QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 under QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 206",
@@ -1395,7 +1393,6 @@
           "R0_OvaryOp_OneOvarySide": {
             "title": "Side of the ovary removed (only one ovary removed)",
             "description": "Side of unilateral ovary removal.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Left; 2 Right; 3 Don't know. The dictionary gives the three side fields the same property name R0_OvaryOp_OneOvarySide; each has its own name here.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 207",
@@ -1442,7 +1439,7 @@
           "R0_OvaryOp_PartialOvary": {
             "title": "Operation: only part of an ovary removed",
             "description": "Only part of an ovary removed during operation.",
-            "$comment": "Tick box. Source coding: 0 No; 1 Yes. The dictionary gives slots 3 and 4 the QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 the QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
+            "$comment": "Tick box. Source coding: 0 No; 1 Yes. Slots 3 and 4 come under QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 under QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 208",
@@ -1479,7 +1476,6 @@
           "R0_OvaryOp_PartialOvarySide": {
             "title": "Side of the ovary partly removed (only part of an ovary removed)",
             "description": "Side of the ovary that was partly removed.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Left; 2 Right; 3 Don't know. The dictionary gives the three side fields the same property name R0_OvaryOp_OneOvarySide; each has its own name here.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 209",
@@ -1526,7 +1522,7 @@
           "R0_OvaryOp_Uterus": {
             "title": "Operation: total or partial removal of the uterus (hysterectomy)",
             "description": "Total or partial removal of the uterus (hysterectomy) during operation.",
-            "$comment": "Tick box. Source coding: 0 No; 1 Yes. The dictionary gives slots 3 and 4 the QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 the QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
+            "$comment": "Tick box. Source coding: 0 No; 1 Yes. Slots 3 and 4 come under QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 under QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 210",
@@ -1563,7 +1559,7 @@
           "R0_OvaryOp_Other": {
             "title": "Operation: other",
             "description": "Another type of operation on the ovaries or uterus.",
-            "$comment": "Tick box. Source coding: 0 No; 1 Yes. The dictionary gives slots 3 and 4 the QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 the QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
+            "$comment": "Tick box. Source coding: 0 No; 1 Yes. Slots 3 and 4 come under QuestionID 501 with 0 No and 1 Yes, and slots 1 and 2 under QuestionID 436 with a different code for each box; 0 and 1 are used for all four.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 211",
@@ -1627,7 +1623,6 @@
           "R0_OvaryOp_SideForOther": {
             "title": "Side of the other operation",
             "description": "Side on which the other operation on the ovaries or uterus was done.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Left; 2 Right; 3 Don't know. The dictionary gives the three side fields the same property name R0_OvaryOp_OneOvarySide; each has its own name here.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 213",
@@ -1749,7 +1744,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 3rd and 4th operation have it (the dictionary block OvaryUterusOperationsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+            "x-universe": "Only the 3rd and 4th operation have it; page 15:1 of the form, not in the questionnaire.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -1772,7 +1767,7 @@
                       "$ref": "../../../defs.json#/$defs/missing_numeric"
                     }
                   ],
-                  "x-universe": "Only the 3rd and 4th operation have it (the dictionary block OvaryUterusOperationsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+                  "x-universe": "Only the 3rd and 4th operation have it; page 15:1 of the form, not in the questionnaire.",
                   "x-formerName": [
                     "opfromage3",
                     "opfromage4"
@@ -1799,7 +1794,7 @@
                       "$ref": "../../../defs.json#/$defs/missing_numeric"
                     }
                   ],
-                  "x-universe": "Only the 3rd and 4th operation have it (the dictionary block OvaryUterusOperationsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+                  "x-universe": "Only the 3rd and 4th operation have it; page 15:1 of the form, not in the questionnaire.",
                   "x-formerName": [
                     "optoage3",
                     "optoage4"
@@ -1808,8 +1803,8 @@
                   "x-pii": false,
                   "x-unit": "years"
                 },
-                "R0_OvaryOperation_Date_Shifted": {
-                  "title": "R0_OvaryOperation_Date_Shifted (date shifted for pseudonymisation)",
+                "R0_OvaryOp_Date_Shifted": {
+                  "title": "R0_OvaryOp_Date_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -1820,13 +1815,13 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OvaryOp_Mnth",
-                    "R0_OvaryOp_Yr"
+                    "R0_OvaryOp_Month",
+                    "R0_OvaryOp_Year"
                   ],
                   "x-pii": false
                 },
-                "R0_OvaryOperation_RangeStart_Shifted": {
-                  "title": "R0_OvaryOperation_RangeStart_Shifted (date shifted for pseudonymisation)",
+                "R0_OvaryOp_RangeStart_Shifted": {
+                  "title": "R0_OvaryOp_RangeStart_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -1837,13 +1832,13 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OvaryOp_StartMnth",
-                    "R0_OvaryOp_StartYr"
+                    "R0_OvaryOp_StartMonth",
+                    "R0_OvaryOp_StartYear"
                   ],
                   "x-pii": false
                 },
-                "R0_OvaryOperation_RangeEnd_Shifted": {
-                  "title": "R0_OvaryOperation_RangeEnd_Shifted (date shifted for pseudonymisation)",
+                "R0_OvaryOp_RangeEnd_Shifted": {
+                  "title": "R0_OvaryOp_RangeEnd_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -1854,8 +1849,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OvaryOp_EndMnth",
-                    "R0_OvaryOp_EndYr"
+                    "R0_OvaryOp_EndMonth",
+                    "R0_OvaryOp_EndYear"
                   ],
                   "x-pii": false
                 }
@@ -1863,9 +1858,9 @@
               "required": [
                 "R0_OvaryOp_FromAge",
                 "R0_OvaryOp_ToAge",
-                "R0_OvaryOperation_Date_Shifted",
-                "R0_OvaryOperation_RangeStart_Shifted",
-                "R0_OvaryOperation_RangeEnd_Shifted"
+                "R0_OvaryOp_Date_Shifted",
+                "R0_OvaryOp_RangeStart_Shifted",
+                "R0_OvaryOp_RangeEnd_Shifted"
               ],
               "additionalProperties": false
             }
@@ -1931,7 +1926,7 @@
     "R0_MoreThanFour_OUOp": {
       "title": "More than 4 operations on the ovaries or uterus",
       "description": "Flag field indicating the participant had more than four operations on their ovaries or uterus.",
-      "$comment": "Not printed on the questionnaire pages 12 and 13; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "$comment": "Not printed on the questionnaire pages 12 and 13; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 313"
@@ -2136,7 +2131,7 @@
     "IrregularCycles",
     "FlowDays",
     "PeriodsStopped",
-    "R0_TempStopMoreThreeMnths",
+    "R0_TempStopMoreThreeMonths",
     "R0_TempStopMoreThan",
     "R0_PeriodsStoppedPerm",
     "R0_HRTPeriodsUnclear",
@@ -2144,7 +2139,7 @@
     "R0_PeriodsStoppedReason",
     "R0_PeriodsStoppedReasonOther",
     "R0_PreMenopauseCycle",
-    "R0_PreMenopauseYrs",
+    "R0_PreMenopauseYears",
     "R0_HotFlashes",
     "OvaryUterusOperations",
     "R0_MoreOvaryUterusOp",
@@ -2157,7 +2152,7 @@
   ],
   "allOf": [
     {
-      "$comment": "Skip pattern R033: the participant did not answer Yes to ever having had periods (0 or 2), so questions 4:2 to 4:9 are not asked -- the ages, the way the periods became regular, the four age-band lists, the temporary stops and the menopause questions are structurally not applicable: single numeric fields carry the missing-numeric sentinel, the text field carries the missing-string sentinel, the band lists keep their three bands with -999, and PeriodsStopped is empty. The dictionary's 'more than 4 occasions' box R0_TempStopMoreThan is also not applicable (R043). Questionnaire p.10 Q4:1: 'If no, go to question 4.10'.",
+      "$comment": "Skip pattern R033: the participant did not answer Yes to ever having had periods (0 or 2), so questions 4:2 to 4:9 are not asked -- the ages, the way the periods became regular, the four age-band lists, the temporary stops and the menopause questions are structurally not applicable: single numeric fields carry the missing-numeric sentinel, the text field carries the missing-string sentinel, the band lists keep their three bands with -999, and PeriodsStopped is empty. The 'more than 4 occasions' box R0_TempStopMoreThan is also not applicable (R043). Questionnaire p.10 Q4:1: 'If no, go to question 4.10'.",
       "x-provenance": {
         "default": [
           "S02:p.10 Q4:1 If 'no', go to question 4.10"
@@ -2190,7 +2185,7 @@
           "R0_HowPeriodsReg": {
             "const": -999
           },
-          "R0_TempStopMoreThreeMnths": {
+          "R0_TempStopMoreThreeMonths": {
             "const": -999
           },
           "R0_PeriodsStoppedPerm": {
@@ -2208,7 +2203,7 @@
           "R0_PreMenopauseCycle": {
             "const": -999
           },
-          "R0_PreMenopauseYrs": {
+          "R0_PreMenopauseYears": {
             "const": -999
           },
           "R0_HotFlashes": {
@@ -2226,7 +2221,7 @@
                 "R0_CycleDays": {
                   "const": -999
                 },
-                "R0_CycleDays_Unkn": {
+                "R0_CycleDays_Unknown": {
                   "const": -999
                 }
               }
@@ -2293,10 +2288,10 @@
                 "R0_TempStoppedAge": {
                   "const": -999
                 },
-                "R0_TempStoppedYrs": {
+                "R0_TempStoppedYears": {
                   "const": -999
                 },
-                "R0_TempStoppedMths": {
+                "R0_TempStoppedMonths": {
                   "const": -999
                 },
                 "R0_TempStoppedReason": {
@@ -2308,17 +2303,11 @@
                       "R0_TempStopToAge": {
                         "const": -999
                       },
-                      "R0_TempStopFromMth": {
-                        "const": -999
+                      "R0_TempStop_Start_Shifted": {
+                        "const": "MISSING"
                       },
-                      "R0_TempStopFromYr": {
-                        "const": -999
-                      },
-                      "R0_TempStopToMth": {
-                        "const": -999
-                      },
-                      "R0_TempStopToYr": {
-                        "const": -999
+                      "R0_TempStop_End_Shifted": {
+                        "const": "MISSING"
                       }
                     }
                   }
@@ -2330,7 +2319,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R035: when the first temporary-stop entry is not Yes (0 or 2), no later occasion exists and the 'another occasion' box is structurally not applicable -- PeriodsStopped holds at most one entry and R0_TempStopMoreThreeMnths carries the missing-numeric sentinel. Questionnaire p.11 Q4:8: the 'another occasion' box is under 'If yes'.",
+      "$comment": "Skip pattern R035: when the first temporary-stop entry is not Yes (0 or 2), no later occasion exists and the 'another occasion' box is structurally not applicable -- PeriodsStopped holds at most one entry and R0_TempStopMoreThreeMonths carries the missing-numeric sentinel. Questionnaire p.11 Q4:8: the 'another occasion' box is under 'If yes'.",
       "x-provenance": {
         "default": [
           "S02:p.11 Q4:8 If there was another occasion when your periods stopped temporarily"
@@ -2362,7 +2351,7 @@
           "PeriodsStopped": {
             "maxItems": 1
           },
-          "R0_TempStopMoreThreeMnths": {
+          "R0_TempStopMoreThreeMonths": {
             "const": -999
           }
         }
@@ -2402,7 +2391,7 @@
           "R0_PreMenopauseCycle": {
             "const": -999
           },
-          "R0_PreMenopauseYrs": {
+          "R0_PreMenopauseYears": {
             "const": -999
           },
           "R0_HotFlashes": {
@@ -2442,7 +2431,7 @@
           "R0_PreMenopauseCycle": {
             "const": -999
           },
-          "R0_PreMenopauseYrs": {
+          "R0_PreMenopauseYears": {
             "const": -999
           },
           "R0_HotFlashes": {
@@ -2482,7 +2471,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R039: in each operation entry where the participant did not answer Yes (0 or 2) the boxes, the sides, the descriptions, the reason, the age, the place and the further timing details are structurally not applicable and carry the sentinels. Questionnaire p.12 Q4:10: 'If no, go to question 4:13'.",
+      "$comment": "Skip pattern R039: in each operation entry where the participant did not answer Yes (0 or 2) the operation details are structurally not applicable and carry the sentinels. Questionnaire p.12 Q4:10: 'If no, go to question 4:13'.",
       "x-provenance": {
         "default": [
           "S02:p.12 Q4:10 If 'no', go to question 4:13"
@@ -2539,12 +2528,6 @@
                 "R0_OvaryOp_Age": {
                   "const": -999
                 },
-                "R0_OvaryOp_Hospital": {
-                  "const": "MISSING"
-                },
-                "R0_OvaryOp_Town": {
-                  "const": "MISSING"
-                },
                 "OvaryUterusOperationsExtra": {
                   "items": {
                     "properties": {
@@ -2554,23 +2537,14 @@
                       "R0_OvaryOp_ToAge": {
                         "const": -999
                       },
-                      "R0_OvaryOp_Mnth": {
-                        "const": -999
+                      "R0_OvaryOp_Date_Shifted": {
+                        "const": "MISSING"
                       },
-                      "R0_OvaryOp_Yr": {
-                        "const": -999
+                      "R0_OvaryOp_RangeStart_Shifted": {
+                        "const": "MISSING"
                       },
-                      "R0_OvaryOp_StartMnth": {
-                        "const": -999
-                      },
-                      "R0_OvaryOp_StartYr": {
-                        "const": -999
-                      },
-                      "R0_OvaryOp_EndMnth": {
-                        "const": -999
-                      },
-                      "R0_OvaryOp_EndYr": {
-                        "const": -999
+                      "R0_OvaryOp_RangeEnd_Shifted": {
+                        "const": "MISSING"
                       }
                     }
                   }

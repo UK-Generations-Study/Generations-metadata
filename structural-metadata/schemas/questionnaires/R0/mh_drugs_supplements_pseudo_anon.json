@@ -104,7 +104,7 @@
       "x-pii": false,
       "x-unit": "years"
     },
-    "R0_NonBCDrugDurationYrs": {
+    "R0_NonBCDrugDurationYears": {
       "title": "Total time on the drug: years",
       "description": "The duration, in years, that the participant was using the drug.",
       "x-provenance": {
@@ -129,7 +129,7 @@
       "x-pii": false,
       "x-unit": "years"
     },
-    "R0_NonBCDrugDurationMnths": {
+    "R0_NonBCDrugDurationMonths": {
       "title": "Total time on the drug: months",
       "description": "If years were not round, how many months of top of the year the participant was using the drug.",
       "x-provenance": {
@@ -157,7 +157,7 @@
     "R0_NonBCDrugOngoing": {
       "title": "Still using the drug",
       "description": "Indicator that the participant is still using the drug.",
-      "$comment": "Tick box. Source coding: 1 Still using (dictionary AnswerText 'Still using tamoxifen/raloxifene').",
+      "$comment": "Tick box. Source coding: 1 Still using (Still using tamoxifen/raloxifene).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1142",
@@ -184,7 +184,7 @@
     "R0_NonBCDrugEpisodes": {
       "title": "More than one episode of using the drug",
       "description": "Indicator whether the participant has used these drugs for more than one episode.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText 'If you have used these drugs for more than one episode, please provide details').",
+      "$comment": "Tick box. Source coding: 1 Flagged (If you have used these drugs for more than one episode, please provide details).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1143",
@@ -211,7 +211,7 @@
     "R0_GrowthHormoneUse": {
       "title": "Whether the participant has ever been treated with growth hormone",
       "description": "Whether the participant has ever been treated by growth hormones.",
-      "$comment": "Source coding: 1 Yes; 2 No (the dictionary has no 'more than one option' answer).",
+      "$comment": "Source coding: 1 Yes; 2 No (there is no 'more than one option' answer).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1144",
@@ -339,7 +339,6 @@
     "R0_AntibioticsDays": {
       "title": "Days on antibiotics in the last 12 months",
       "description": "Number of days that the participant took antibiotics in the 12 months pre-entry into the study.",
-      "$comment": "Dictionary minimum 0 and maximum 11; the maximum is not used (it reads as the 11 of the months-of-age fields, and a year has more than 11 days).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1148",
@@ -458,7 +457,7 @@
           "R0_AspirinRegularEp": {
             "title": "Whether aspirin or products containing aspirin was ever taken regularly (every day or almost every day for 6 months or longer)",
             "description": "Whether the participant has taken aspirin regularly over a period of time of at least 6 months.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. The dictionary has this answer for the 1st, 3rd, 4th and 5th occasion only; the 2nd carries -999 (the form asks the question once). The old names listed are those of the occasions that have it.",
+            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. This answer is held for the 1st, 3rd, 4th and 5th occasion only; the 2nd carries -999 (the form asks the question once).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1151",
@@ -574,7 +573,7 @@
           },
           "R0_AspirinOngoingEp": {
             "title": "Still taking it regularly",
-            "description": "Participant is still taking aspiring regularly during entry to study for this instance.",
+            "description": "Participant is still taking aspirin regularly during entry to study for this instance.",
             "$comment": "Source coding: 0 No; 1 Still taking (AnswerID 804).",
             "x-provenance": {
               "default": [
@@ -613,7 +612,7 @@
           "R0_AspirinType": {
             "title": "Type of aspirin taken in this period (3rd to 5th period only)",
             "description": "Type of aspirin-containing product taken during this period of regular use.",
-            "$comment": "The dictionary lists this field only for the 3rd to 5th period and gives it no array; it is folded into the entry. The 1st and 2nd period carry the missing-string sentinel. The old names listed are those of the periods that have it.",
+            "$comment": "Held for the 3rd to 5th period only, as part of the entry. The 1st and 2nd period carry the missing-string sentinel.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1167",
@@ -674,7 +673,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 3rd to 5th occasion have it (the dictionary block AspirinRegularUseExtra); page 15:1 of the form, not in the questionnaire PDF.",
+            "x-universe": "Only the 3rd to 5th occasion have it; page 15:1 of the form, not in the questionnaire.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -691,8 +690,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_AspirinStartMnth",
-                    "R0_AspirinStartYr"
+                    "R0_AspirinStartMonth",
+                    "R0_AspirinStartYear"
                   ],
                   "x-pii": false
                 },
@@ -708,8 +707,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_AspirinEndMnth",
-                    "R0_AspirinEndYr"
+                    "R0_AspirinEndMonth",
+                    "R0_AspirinEndYear"
                   ],
                   "x-pii": false
                 }
@@ -735,10 +734,10 @@
       },
       "x-pii": false
     },
-    "R0_Q8_16_more": {
+    "R0_AspirinMoreThanTwo": {
       "title": "More periods of regular aspirin use than the two printed",
-      "description": "Whether the participant took aspirin or aspirin-containing products regularly on other occasions.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText 'Provided details').",
+      "description": "Whether the participant had more periods of regular aspirin use than the two printed.",
+      "$comment": "Tick box. Source coding: 1 Flagged (Provided details).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1158",
@@ -762,10 +761,10 @@
       },
       "x-pii": false
     },
-    "R0_AspirinMoreEpisodes": {
+    "R0_AspirinMoreThanFive": {
       "title": "More than 5 periods of regular aspirin use",
-      "description": "Whether the participant had more than 2 episode of taking aspiring regularly.",
-      "$comment": "Not printed on the questionnaire pages 27 to 29; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "description": "Whether the participant has had more than 5 periods of regular aspirin use.",
+      "$comment": "Not printed on the questionnaire pages 27 to 29; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1186"
@@ -831,7 +830,6 @@
     "R0_IbuprofenDays": {
       "title": "Days on ibuprofen in the last 7 days",
       "description": "Number of days that the participant took ibuprofen in the 7 days pre-entry into the study.",
-      "$comment": "Dictionary maximum 7 (the days in the last 7 days).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1188",
@@ -889,7 +887,7 @@
           "R0_IbuprofenRegularEp": {
             "title": "Whether ibuprofen or medication containing ibuprofen was ever taken regularly (every day or almost every day for 6 months or longer)",
             "description": "Whether the participant has ever taken ibuprofen regularly for at least 6 months.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. The dictionary has this answer for the 1st, 3rd, 4th and 5th occasion only; the 2nd carries -999 (the form asks the question once). The old names listed are those of the occasions that have it.",
+            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. This answer is held for the 1st, 3rd, 4th and 5th occasion only; the 2nd carries -999 (the form asks the question once).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1189",
@@ -1044,7 +1042,7 @@
           "R0_IbuprofenType": {
             "title": "Type of ibuprofen taken in this period (3rd to 5th period only)",
             "description": "Type of ibuprofen-containing product taken during this period of regular use.",
-            "$comment": "The dictionary lists this field only for the 3rd to 5th period and gives it no array; it is folded into the entry. The 1st and 2nd period carry the missing-string sentinel. The old names listed are those of the periods that have it.",
+            "$comment": "Held for the 3rd to 5th period only, as part of the entry. The 1st and 2nd period carry the missing-string sentinel.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1205",
@@ -1105,7 +1103,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 3rd to 5th occasion have it (the dictionary block IbuprofenRegularUseExtra); page 15:1 of the form, not in the questionnaire PDF.",
+            "x-universe": "Only the 3rd to 5th occasion have it; page 15:1 of the form, not in the questionnaire.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -1122,8 +1120,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_IbuprofenStartMnthEp",
-                    "R0_IbuprofenStartYrEp"
+                    "R0_IbuprofenStartMonthEp",
+                    "R0_IbuprofenStartYearEp"
                   ],
                   "x-pii": false
                 },
@@ -1139,8 +1137,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_IbuprofenEndMnthEp",
-                    "R0_IbuprofenEndYrEp"
+                    "R0_IbuprofenEndMonthEp",
+                    "R0_IbuprofenEndYearEp"
                   ],
                   "x-pii": false
                 }
@@ -1166,10 +1164,10 @@
       },
       "x-pii": false
     },
-    "R0_IbuprofenMoreEpisodes": {
+    "R0_IbuprofenMoreThanTwo": {
       "title": "More periods of regular ibuprofen use than the two printed",
       "description": "Indicator if there were more than two occasions when the participant took ibuprofen regularly.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText 'Yes, more than two occasions').",
+      "$comment": "Tick box. Source coding: 1 Flagged (Yes, more than two occasions).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1196",
@@ -1193,10 +1191,10 @@
       },
       "x-pii": false
     },
-    "R0_morethan5Ibuprofen": {
+    "R0_IbuprofenMoreThanFive": {
       "title": "More than 5 periods of regular ibuprofen use",
       "description": "Whether the participant has had more than 5 occasions of regular ibuprofen-containing medication use.",
-      "$comment": "Not printed on the questionnaire pages 27 to 29; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "$comment": "Not printed on the questionnaire pages 27 to 29; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1224"
@@ -1226,7 +1224,7 @@
     "R0_OtherPainkillersRecentUse": {
       "title": "Whether other painkillers were taken in the last 7 days",
       "description": "Whether the participant has taken painkillers in the 7 days pre-study entry.",
-      "$comment": "Source coding: 1 Yes; 2 No (the dictionary has no 'more than one option' answer).",
+      "$comment": "Source coding: 1 Yes; 2 No (there is no 'more than one option' answer).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1225",
@@ -1257,7 +1255,6 @@
     "R0_OtherPainkillersDays": {
       "title": "Days on other painkillers in the last 7 days",
       "description": "How many of those 7 days pre-study entry did the participant take other painkillers.",
-      "$comment": "Dictionary maximum 7 (the days in the last 7 days).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1226",
@@ -1337,7 +1334,7 @@
           "R0_OtherPainkillersRegular": {
             "title": "Whether other painkillers was ever taken regularly (every day or almost every day for 6 months or longer)",
             "description": "Whether the participant has taken other painkillers regularly over at least 6 months.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. The dictionary has this answer for the 1st, 3rd, 4th and 5th occasion only; the 2nd carries -999 (the form asks the question once). The old names listed are those of the occasions that have it.",
+            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. This answer is held for the 1st, 3rd, 4th and 5th occasion only; the 2nd carries -999 (the form asks the question once).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 1228",
@@ -1542,7 +1539,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 3rd to 5th occasion have it (the dictionary block OtherPainkillersRegularUseExtra); page 15:1 of the form, not in the questionnaire PDF.",
+            "x-universe": "Only the 3rd to 5th occasion have it; page 15:1 of the form, not in the questionnaire.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -1559,8 +1556,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OtherPainkillersStartMth",
-                    "R0_OtherPainkillersStartYr"
+                    "R0_OtherPainkillersStartMonth",
+                    "R0_OtherPainkillersStartYear"
                   ],
                   "x-pii": false
                 },
@@ -1576,8 +1573,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OtherPainkillersEndMth",
-                    "R0_OtherPainkillersEndYr"
+                    "R0_OtherPainkillersEndMonth",
+                    "R0_OtherPainkillersEndYear"
                   ],
                   "x-pii": false
                 }
@@ -1603,10 +1600,10 @@
       },
       "x-pii": false
     },
-    "R0_OtherPainkillersMoreEpisodes": {
+    "R0_OtherPainkillersMoreThanTwo": {
       "title": "More periods of regular use of other painkillers than the two printed",
       "description": "Indicator if there were more than two occasions when the participant took other painkillers regularly.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText 'Yes, more than two occasions').",
+      "$comment": "Tick box. Source coding: 1 Flagged (Yes, more than two occasions).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1237",
@@ -1633,7 +1630,7 @@
     "R0_OtherPainkillersMoreThanFive": {
       "title": "More than 5 periods of regular use of other painkillers",
       "description": "Indicator if there were more than five occasions when the participant took other painkillers regularly.",
-      "$comment": "Not printed on the questionnaire pages 27 to 29; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "$comment": "Not printed on the questionnaire pages 27 to 29; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1265"
@@ -1663,7 +1660,7 @@
     "R0_FolicAcidSuppUse": {
       "title": "Whether folic acid or folate supplements were ever taken",
       "description": "Whether the participant has every taken folic acid supplements.",
-      "$comment": "Source coding: 1 Yes; 2 No (the dictionary has no 'more than one option' answer).",
+      "$comment": "Source coding: 1 Yes; 2 No (there is no 'more than one option' answer).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1266",
@@ -1691,7 +1688,7 @@
       },
       "x-pii": false
     },
-    "R0_FolicAcidDurationYrs": {
+    "R0_FolicAcidDurationYears": {
       "title": "Total years on folic acid or folate supplements",
       "description": "How many years the participant has taken folic acid supplements, if they have.",
       "x-provenance": {
@@ -1719,7 +1716,7 @@
     "R0_VitaminDSuppUse": {
       "title": "Whether vitamin D supplements were ever taken",
       "description": "Whether the participant has ever taken vitamin D supplements.",
-      "$comment": "Source coding: 1 Yes; 2 No (the dictionary has no 'more than one option' answer).",
+      "$comment": "Source coding: 1 Yes; 2 No (there is no 'more than one option' answer).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1268",
@@ -1747,7 +1744,7 @@
       },
       "x-pii": false
     },
-    "R0_VitaminDDurationYrs": {
+    "R0_VitaminDDurationYears": {
       "title": "Total years on vitamin D supplements",
       "description": "How many years the participant has taken vitamin D supplements, if they have.",
       "x-provenance": {
@@ -1775,7 +1772,7 @@
     "R0_CalciumSuppUse": {
       "title": "Whether calcium supplements were ever taken",
       "description": "Whether the participant has ever taken calcium supplements.",
-      "$comment": "Source coding: 1 Yes; 2 No (the dictionary has no 'more than one option' answer).",
+      "$comment": "Source coding: 1 Yes; 2 No (there is no 'more than one option' answer).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1270",
@@ -1803,7 +1800,7 @@
       },
       "x-pii": false
     },
-    "R0_CalciumDurationYrs": {
+    "R0_CalciumDurationYears": {
       "title": "Total years on calcium supplements",
       "description": "How many years the participant has taken calcium supplements, if they have.",
       "x-provenance": {
@@ -1831,7 +1828,7 @@
     "R0_VitaminSuppRecentUse": {
       "title": "Whether any vitamin or other supplement was taken in the last 7 days",
       "description": "In the 7 days before study entry, whether the participant has taken any other vitamin or supplements.",
-      "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. The dictionary gives a maximum of 7 for this yes/no code, which is not used.",
+      "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1272",
@@ -1867,7 +1864,7 @@
     "R0_VitaminSuppMultivitamin": {
       "title": "Took a multivitamin",
       "description": "If the participant took a multivitamin.",
-      "$comment": "Tick box, one of three sharing a question; the dictionary gives each box its own AnswerCode (1 to 3) with the text Multivitamin. Source coding: 1 Yes.",
+      "$comment": "Tick box, one of three sharing a question; each box has its own AnswerCode (1 to 3), with the text Multivitamin. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1273",
@@ -1894,7 +1891,7 @@
     "R0_VitaminSuppCodLiverOil": {
       "title": "Took cod liver oil",
       "description": "If the participant took cod liver oil.",
-      "$comment": "Tick box, one of three sharing a question; the dictionary gives each box its own AnswerCode (1 to 3) with the text Cod liver oil. Source coding: 1 Yes.",
+      "$comment": "Tick box, one of three sharing a question; each box has its own AnswerCode (1 to 3), with the text Cod liver oil. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1274",
@@ -1921,7 +1918,7 @@
     "R0_VitaminSuppOther": {
       "title": "Took another vitamin supplement",
       "description": "If the participant took any other vitamin supplement.",
-      "$comment": "Tick box, one of three sharing a question; the dictionary gives each box its own AnswerCode (1 to 3) with the text Other vitamin supplement. Source coding: 1 Yes.",
+      "$comment": "Tick box, one of three sharing a question; each box has its own AnswerCode (1 to 3), with the text Other vitamin supplement. Source coding: 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1275",
@@ -2011,7 +2008,7 @@
     "R0_MelatoninUse": {
       "title": "Whether the drug melatonin was ever taken",
       "description": "Whether the participant has ever taken melatonin.",
-      "$comment": "Source coding: 1 Yes; 2 No (the dictionary has no 'more than one option' answer).",
+      "$comment": "Source coding: 1 Yes; 2 No (there is no 'more than one option' answer).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1278",
@@ -2081,8 +2078,8 @@
     "R0_NonBCTamoxRaloxUse",
     "R0_NonBCDrugType",
     "R0_NonBCDrugStartAge",
-    "R0_NonBCDrugDurationYrs",
-    "R0_NonBCDrugDurationMnths",
+    "R0_NonBCDrugDurationYears",
+    "R0_NonBCDrugDurationMonths",
     "R0_NonBCDrugOngoing",
     "R0_NonBCDrugEpisodes",
     "R0_GrowthHormoneUse",
@@ -2093,25 +2090,25 @@
     "R0_AspirinRecentUse",
     "R0_AspirinDays",
     "AspirinRegularUse",
-    "R0_Q8_16_more",
-    "R0_AspirinMoreEpisodes",
+    "R0_AspirinMoreThanTwo",
+    "R0_AspirinMoreThanFive",
     "R0_IbuprofenRecentUse",
     "R0_IbuprofenDays",
     "IbuprofenRegularUse",
-    "R0_IbuprofenMoreEpisodes",
-    "R0_morethan5Ibuprofen",
+    "R0_IbuprofenMoreThanTwo",
+    "R0_IbuprofenMoreThanFive",
     "R0_OtherPainkillersRecentUse",
     "R0_OtherPainkillersDays",
     "R0_OtherRecentPainkillerName",
     "OtherPainkillersRegularUse",
-    "R0_OtherPainkillersMoreEpisodes",
+    "R0_OtherPainkillersMoreThanTwo",
     "R0_OtherPainkillersMoreThanFive",
     "R0_FolicAcidSuppUse",
-    "R0_FolicAcidDurationYrs",
+    "R0_FolicAcidDurationYears",
     "R0_VitaminDSuppUse",
-    "R0_VitaminDDurationYrs",
+    "R0_VitaminDDurationYears",
     "R0_CalciumSuppUse",
-    "R0_CalciumDurationYrs",
+    "R0_CalciumDurationYears",
     "R0_VitaminSuppRecentUse",
     "R0_VitaminSuppMultivitamin",
     "R0_VitaminSuppCodLiverOil",
@@ -2149,10 +2146,10 @@
           "R0_NonBCDrugStartAge": {
             "const": -999
           },
-          "R0_NonBCDrugDurationYrs": {
+          "R0_NonBCDrugDurationYears": {
             "const": -999
           },
-          "R0_NonBCDrugDurationMnths": {
+          "R0_NonBCDrugDurationMonths": {
             "const": -999
           },
           "R0_NonBCDrugOngoing": {
@@ -2343,17 +2340,11 @@
                 "AspirinRegularUseExtra": {
                   "items": {
                     "properties": {
-                      "R0_AspirinStartMnth": {
-                        "const": -999
+                      "R0_Aspirin_Start_Shifted": {
+                        "const": "MISSING"
                       },
-                      "R0_AspirinStartYr": {
-                        "const": -999
-                      },
-                      "R0_AspirinEndMnth": {
-                        "const": -999
-                      },
-                      "R0_AspirinEndYr": {
-                        "const": -999
+                      "R0_Aspirin_End_Shifted": {
+                        "const": "MISSING"
                       }
                     }
                   }
@@ -2365,7 +2356,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R096: when the first aspirin entry is not Yes (0 or 2), no further period exists and the 'more periods' box is structurally not applicable -- AspirinRegularUse holds at most one entry and R0_Q8_16_more carries the missing-numeric sentinel. Questionnaire p.28 Q8:16: the box is under 'If yes'.",
+      "$comment": "Skip pattern R096: when the first aspirin entry is not Yes (0 or 2), no further period exists and the 'more periods' box is structurally not applicable -- AspirinRegularUse holds at most one entry and R0_AspirinMoreThanTwo carries the missing-numeric sentinel. Questionnaire p.28 Q8:16: the box is under 'If yes'.",
       "x-provenance": {
         "default": [
           "S02:p.28 Q8:16 If there were other periods in your life where you took aspirin regularly"
@@ -2397,7 +2388,7 @@
           "AspirinRegularUse": {
             "maxItems": 1
           },
-          "R0_Q8_16_more": {
+          "R0_AspirinMoreThanTwo": {
             "const": -999
           }
         }
@@ -2440,17 +2431,11 @@
                 "IbuprofenRegularUseExtra": {
                   "items": {
                     "properties": {
-                      "R0_IbuprofenStartMnthEp": {
-                        "const": -999
+                      "R0_Ibuprofen_Start_Shifted": {
+                        "const": "MISSING"
                       },
-                      "R0_IbuprofenStartYrEp": {
-                        "const": -999
-                      },
-                      "R0_IbuprofenEndMnthEp": {
-                        "const": -999
-                      },
-                      "R0_IbuprofenEndYrEp": {
-                        "const": -999
+                      "R0_Ibuprofen_End_Shifted": {
+                        "const": "MISSING"
                       }
                     }
                   }
@@ -2462,7 +2447,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R098: when the first ibuprofen entry is not Yes (0 or 2), no further period exists and the 'more periods' box is structurally not applicable -- IbuprofenRegularUse holds at most one entry and R0_IbuprofenMoreEpisodes carries the missing-numeric sentinel. Questionnaire p.28 Q8:18: the box is under 'If yes'.",
+      "$comment": "Skip pattern R098: when the first ibuprofen entry is not Yes (0 or 2), no further period exists and the 'more periods' box is structurally not applicable -- IbuprofenRegularUse holds at most one entry and R0_IbuprofenMoreThanTwo carries the missing-numeric sentinel. Questionnaire p.28 Q8:18: the box is under 'If yes'.",
       "x-provenance": {
         "default": [
           "S02:p.28 Q8:18 If there were other periods in your life where you took ibuprofen regularly"
@@ -2494,7 +2479,7 @@
           "IbuprofenRegularUse": {
             "maxItems": 1
           },
-          "R0_IbuprofenMoreEpisodes": {
+          "R0_IbuprofenMoreThanTwo": {
             "const": -999
           }
         }
@@ -2540,17 +2525,11 @@
                 "OtherPainkillersRegularUseExtra": {
                   "items": {
                     "properties": {
-                      "R0_OtherPainkillersStartMth": {
-                        "const": -999
+                      "R0_OtherPainkillers_Start_Shifted": {
+                        "const": "MISSING"
                       },
-                      "R0_OtherPainkillersStartYr": {
-                        "const": -999
-                      },
-                      "R0_OtherPainkillersEndMth": {
-                        "const": -999
-                      },
-                      "R0_OtherPainkillersEndYr": {
-                        "const": -999
+                      "R0_OtherPainkillers_End_Shifted": {
+                        "const": "MISSING"
                       }
                     }
                   }
@@ -2562,7 +2541,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R100: when the first other-painkiller entry is not Yes (0 or 2), no further period exists and the 'more periods' box is structurally not applicable -- OtherPainkillersRegularUse holds at most one entry and R0_OtherPainkillersMoreEpisodes carries the missing-numeric sentinel. Questionnaire p.29 Q8:20: the box is under 'If yes'.",
+      "$comment": "Skip pattern R100: when the first other-painkiller entry is not Yes (0 or 2), no further period exists and the 'more periods' box is structurally not applicable -- OtherPainkillersRegularUse holds at most one entry and R0_OtherPainkillersMoreThanTwo carries the missing-numeric sentinel. Questionnaire p.29 Q8:20: the box is under 'If yes'.",
       "x-provenance": {
         "default": [
           "S02:p.29 Q8:20 If there were other periods in your life where you took other painkillers regularly"
@@ -2594,7 +2573,7 @@
           "OtherPainkillersRegularUse": {
             "maxItems": 1
           },
-          "R0_OtherPainkillersMoreEpisodes": {
+          "R0_OtherPainkillersMoreThanTwo": {
             "const": -999
           }
         }
@@ -2621,7 +2600,7 @@
       },
       "then": {
         "properties": {
-          "R0_FolicAcidDurationYrs": {
+          "R0_FolicAcidDurationYears": {
             "const": -999
           }
         }
@@ -2648,7 +2627,7 @@
       },
       "then": {
         "properties": {
-          "R0_VitaminDDurationYrs": {
+          "R0_VitaminDDurationYears": {
             "const": -999
           }
         }
@@ -2675,7 +2654,7 @@
       },
       "then": {
         "properties": {
-          "R0_CalciumDurationYrs": {
+          "R0_CalciumDurationYears": {
             "const": -999
           }
         }

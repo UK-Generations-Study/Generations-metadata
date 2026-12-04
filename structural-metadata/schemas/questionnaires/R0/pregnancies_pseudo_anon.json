@@ -386,7 +386,7 @@
     },
     "R0_PregnanciesMoreThan6": {
       "title": "More than 6 pregnancies (details continue on a supplementary page)",
-      "description": "Flag for >6 pregnancies.",
+      "description": "Whether the participant had more than 6 pregnancies.",
       "x-provenance": {
         "default": [
           "S01:Questions row 325",
@@ -439,8 +439,8 @@
             "maximum": 13,
             "x-pii": false
           },
-          "R0_PregnancyEndDate_Shifted": {
-            "title": "R0_PregnancyEndDate_Shifted (date shifted for pseudonymisation)",
+          "R0_Preg_End_Shifted": {
+            "title": "R0_Preg_End_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -452,8 +452,8 @@
             ],
             "x-shiftedFrom": [
               "R0_Preg_EndDay",
-              "R0_Preg_EndMnth",
-              "R0_Preg_EndYr"
+              "R0_Preg_EndMonth",
+              "R0_Preg_EndYear"
             ],
             "x-pii": false
           },
@@ -781,7 +781,7 @@
             },
             "x-pii": false
           },
-          "R0_Preg_BirthWghtG": {
+          "R0_Preg_BirthWeightG": {
             "title": "Birthweight of child, if known (grams)",
             "description": "The birthweight of the child from the participant's pregnancy in grams. Maximum set to equivalent of grams for 15 pounds, 8 ounces.",
             "x-provenance": {
@@ -817,7 +817,7 @@
             "x-questionID": 570,
             "x-pii": false
           },
-          "R0_Preg_BirthWghtlbs": {
+          "R0_Preg_BirthWeightLbs": {
             "title": "Birthweight of child, if known (pounds)",
             "description": "The birthweight of the child from the participant's pregnancy in pounds. Maximum set at 15 pounds as heaviest recorded birth in UK was 15 pounds, 8 ounces.",
             "x-provenance": {
@@ -853,7 +853,7 @@
             "x-questionID": 571,
             "x-pii": false
           },
-          "R0_Preg_BirthWghtOzs": {
+          "R0_Preg_BirthWeightOzs": {
             "title": "Birthweight of child, if known (ounces remainder)",
             "description": "The birthweight of the child from the participant's pregnancy in ounces.",
             "x-provenance": {
@@ -977,15 +977,15 @@
         },
         "required": [
           "R0_Preg_Num",
-          "R0_PregnancyEndDate_Shifted",
+          "R0_Preg_End_Shifted",
           "R0_Preg_Outcome",
           "R0_Preg_DurationWks",
           "R0_Preg_SevereVomiting",
           "R0_Preg_Eclampsia",
           "R0_Preg_ChildSex",
-          "R0_Preg_BirthWghtG",
-          "R0_Preg_BirthWghtlbs",
-          "R0_Preg_BirthWghtOzs",
+          "R0_Preg_BirthWeightG",
+          "R0_Preg_BirthWeightLbs",
+          "R0_Preg_BirthWeightOzs",
           "R0_Preg_BreastfeedingWks",
           "R0_Preg_MilkSuppression"
         ],
@@ -1050,7 +1050,7 @@
       },
       "x-pii": false
     },
-    "R0_FirstPregWghtStone": {
+    "R0_FirstPregWeightStone": {
       "title": "Weight at start of first pregnancy (stone)",
       "description": "The participant's weight in stone at the start of their first pregnancy. Maximum set at 48 as heaviest recorded woman UK was 48 stone.",
       "x-provenance": {
@@ -1073,7 +1073,7 @@
       "x-questionID": 732,
       "x-pii": false
     },
-    "R0_FirstPregWghtlbs": {
+    "R0_FirstPregWeightLbs": {
       "title": "Weight at start of first pregnancy (pounds remainder)",
       "description": "The participant's weight in pounds at the start of their first pregnancy. This variable works in conjunction with stone. Every increase of 14 pounds is another stone.",
       "x-provenance": {
@@ -1096,7 +1096,7 @@
       "x-questionID": 733,
       "x-pii": false
     },
-    "R0_FirstPregWghtKG": {
+    "R0_FirstPregWeightKG": {
       "title": "Weight at start of first pregnancy (kilograms)",
       "description": "The participant's weight in kilograms at the start of their first pregnancy. Maximum set at 305 as heaviest recorded woman UK was 48 stone.",
       "x-provenance": {
@@ -1119,7 +1119,7 @@
       "x-questionID": 734,
       "x-pii": false
     },
-    "R0_LastPregWghtStone": {
+    "R0_LastPregWeightStone": {
       "title": "Weight at start of last pregnancy (stone)",
       "description": "The participant's weight in stone at the start of their last pregnancy. Maximum set at 48 as heaviest recorded woman UK was 48 stone.",
       "x-provenance": {
@@ -1142,7 +1142,7 @@
       "x-questionID": 735,
       "x-pii": false
     },
-    "R0_LastPregWghtlbs": {
+    "R0_LastPregWeightLbs": {
       "title": "Weight at start of last pregnancy (pounds remainder)",
       "description": "The participant's weight in pounds at the start of their last pregnancy. This variable works in conjunction with stone. Every increase of 14 pounds is another stone.",
       "x-provenance": {
@@ -1165,7 +1165,7 @@
       "x-questionID": 736,
       "x-pii": false
     },
-    "R0_LastPregWghtKG": {
+    "R0_LastPregWeightKG": {
       "title": "Weight at start of last pregnancy (kilograms)",
       "description": "The participant's weight in kilograms at the start of their last pregnancy. Maximum set at 305 as heaviest recorded woman UK was 48 stone.",
       "x-provenance": {
@@ -1264,18 +1264,18 @@
     "R0_PregnanciesMoreThan6",
     "Pregnancies",
     "R0_BreastfeedingBreast",
-    "R0_FirstPregWghtStone",
-    "R0_FirstPregWghtlbs",
-    "R0_FirstPregWghtKG",
-    "R0_LastPregWghtStone",
-    "R0_LastPregWghtlbs",
-    "R0_LastPregWghtKG",
+    "R0_FirstPregWeightStone",
+    "R0_FirstPregWeightLbs",
+    "R0_FirstPregWeightKG",
+    "R0_LastPregWeightStone",
+    "R0_LastPregWeightLbs",
+    "R0_LastPregWeightKG",
     "R0_PregHrmns",
     "R0_PregHrmnsAge"
   ],
   "allOf": [
     {
-      "$comment": "Skip pattern: the participant has not confirmed a year-or-more infertility period (5:1), so an age is structurally not applicable -- R0_InfertilityAge must carry the missing-numeric sentinel. Fires on a confirmed No (2) or the source's own 'Not applicable' code (3 in the source, -666 after the recode), not on the ambiguous 'more than one option chosen' (0).",
+      "$comment": "Skip pattern: the participant has not confirmed a year-or-more infertility period (5:1), so an age is structurally not applicable -- R0_InfertilityAge must carry the missing-numeric sentinel. Fires on a confirmed No or 'Not applicable', not on the ambiguous 'more than one option chosen'.",
       "if": {
         "required": [
           "R0_InfertilityPeriod"
@@ -1358,7 +1358,7 @@
       }
     },
     {
-      "$comment": "Skip pattern: the participant was not given fertility drugs (5:2), so treatment ages are structurally not applicable. Fires only on a confirmed No (2), not 'Don't know' (3), which is uncertainty rather than confirmed non-applicability.",
+      "$comment": "Skip pattern: the participant was not given fertility drugs (5:2), so treatment ages are structurally not applicable. Fires only on a confirmed No, not 'Don't know', which is uncertainty rather than confirmed non-applicability.",
       "if": {
         "required": [
           "R0_FertilityDrugs"
@@ -1381,7 +1381,7 @@
       }
     },
     {
-      "$comment": "Skip pattern: the participant has not confirmed ever being pregnant (5:3: 'If no, go to question 6:1'), so every remaining Pregnancies-category field is structurally not applicable -- the largest single skip in this package. Fires only on a confirmed No (2), not 0 ('more than one option chosen', ambiguous) or 3 ('Don't know', uncertainty rather than confirmation) -- stricter than the equivalent alcohol_smoking_diet triggers, which included the ambiguous code; that inconsistency is noted in DECISIONS.md rather than silently repeated.",
+      "$comment": "Skip pattern: the participant has not confirmed ever being pregnant (5:3: 'If no, go to question 6:1'), so every remaining pregnancy field is structurally not applicable. Fires only on a confirmed No, not on 'more than one option chosen' or 'Don't know'.",
       "if": {
         "required": [
           "R0_EverPregnant"
@@ -1409,22 +1409,22 @@
           "R0_BreastfeedingBreast": {
             "const": -999
           },
-          "R0_FirstPregWghtStone": {
+          "R0_FirstPregWeightStone": {
             "const": -999
           },
-          "R0_FirstPregWghtlbs": {
+          "R0_FirstPregWeightLbs": {
             "const": -999
           },
-          "R0_FirstPregWghtKG": {
+          "R0_FirstPregWeightKG": {
             "const": -999
           },
-          "R0_LastPregWghtStone": {
+          "R0_LastPregWeightStone": {
             "const": -999
           },
-          "R0_LastPregWghtlbs": {
+          "R0_LastPregWeightLbs": {
             "const": -999
           },
-          "R0_LastPregWghtKG": {
+          "R0_LastPregWeightKG": {
             "const": -999
           },
           "R0_PregHrmns": {

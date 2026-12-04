@@ -43,7 +43,6 @@
           "R0_CosmeticOther_Surgery": {
             "title": "Whether the participant had surgery to the breasts for cosmetic or other non-cancer reasons",
             "description": "Indicates whether the participant had this specific cosmetic or other breast surgery episode.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No; 8 Not sure.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 926",
@@ -146,67 +145,27 @@
             "items": {
               "type": "object",
               "properties": {
-                "R0_CosmeticOther_Mnth": {
-                  "title": "Month of the operation (further operations)",
-                  "description": "Calendar month in which this cosmetic or other breast surgery was performed.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
-                  "x-provenance": {
-                    "default": [
-                      "S01:Questions row 938"
-                    ],
-                    "minimum": "S01:Questions row 938",
-                    "maximum": "S01:Questions row 938"
-                  },
+                "R0_CosmeticOther_Date_Shifted": {
+                  "title": "R0_CosmeticOther_Date_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
-                      "type": "integer",
-                      "minimum": 1,
-                      "maximum": 12
+                      "type": "string",
+                      "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../../../defs.json#/$defs/missing_string"
                     }
                   ],
-                  "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
-                  "x-formerName": [
-                    "brsurgmth2",
-                    "brsurgmth3",
-                    "brsurgmth4"
+                  "x-shiftedFrom": [
+                    "R0_CosmeticOther_Month",
+                    "R0_CosmeticOther_Year"
                   ],
-                  "x-questionID": 1321,
-                  "x-pii": false
-                },
-                "R0_CosmeticOther_Yr": {
-                  "title": "Year of the operation (further operations)",
-                  "description": "Calendar year in which this cosmetic or other breast surgery was performed.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999. Dictionary minimum 0; 1900 used. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
-                  "x-provenance": {
-                    "default": [
-                      "S01:Questions row 939"
-                    ]
-                  },
-                  "anyOf": [
-                    {
-                      "type": "integer",
-                      "minimum": 1900
-                    },
-                    {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
-                    }
-                  ],
-                  "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
-                  "x-formerName": [
-                    "brsurgyr2",
-                    "brsurgyr3",
-                    "brsurgyr4"
-                  ],
-                  "x-questionID": 1322,
                   "x-pii": false
                 },
                 "R0_CosmeticOther_Reduction": {
                   "title": "Operation: breast reduction",
                   "description": "Indicates whether the surgery involved breast reduction.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
+                  "$comment": "Operations 2 to 4 only; operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 940",
@@ -242,7 +201,7 @@
                 "R0_CosmeticOther_Lump": {
                   "title": "Operation: part of the breast or a lump removed",
                   "description": "Indicates whether the surgery involved removal of part of the breast or a lump.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323. The dictionary gives all eight boxes the SchemaPropertyName R0_CosmeticOther_Reduction; the name here is the NewVariableName without the number. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
+                  "$comment": "Operations 2 to 4 only; operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 941",
@@ -278,7 +237,7 @@
                 "R0_CosmeticOther_Enlargement": {
                   "title": "Operation: breast enlargement",
                   "description": "Indicates whether the surgery involved breast enlargement.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323. The dictionary gives all eight boxes the SchemaPropertyName R0_CosmeticOther_Reduction; the name here is the NewVariableName without the number. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
+                  "$comment": "Operations 2 to 4 only; operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 942",
@@ -314,7 +273,7 @@
                 "R0_CosmeticOther_Removed": {
                   "title": "Operation: the whole breast removed",
                   "description": "Indicates whether the surgery involved removal of the whole breast.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323. The dictionary gives all eight boxes the SchemaPropertyName R0_CosmeticOther_Reduction; the name here is the NewVariableName without the number. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
+                  "$comment": "Operations 2 to 4 only; operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 943",
@@ -350,7 +309,7 @@
                 "R0_CosmeticOther_Aspiration": {
                   "title": "Operation: aspiration (needle) biopsy",
                   "description": "Indicates whether the surgery involved an aspiration (needle) biopsy.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323. The dictionary gives all eight boxes the SchemaPropertyName R0_CosmeticOther_Reduction; the name here is the NewVariableName without the number. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
+                  "$comment": "Operations 2 to 4 only; operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 944",
@@ -386,7 +345,7 @@
                 "R0_CosmeticOther_BothRemoved": {
                   "title": "Operation: both breasts removed",
                   "description": "Indicates whether the surgery involved removal of both breasts.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323. The dictionary gives all eight boxes the SchemaPropertyName R0_CosmeticOther_Reduction; the name here is the NewVariableName without the number. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
+                  "$comment": "Operations 2 to 4 only; operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 945",
@@ -422,7 +381,7 @@
                 "R0_CosmeticOther_SmallSample": {
                   "title": "Operation: a small sample removed (biopsy)",
                   "description": "Indicates whether the surgery involved removal of a small sample (biopsy).",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323. The dictionary gives all eight boxes the SchemaPropertyName R0_CosmeticOther_Reduction; the name here is the NewVariableName without the number. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
+                  "$comment": "Operations 2 to 4 only; operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 946",
@@ -458,7 +417,7 @@
                 "R0_CosmeticOther_Other": {
                   "title": "Operation: other",
                   "description": "Indicates whether the surgery was another type of operation.",
-                  "$comment": "Operations 2 to 4 only (the dictionary block OtherBreastSurgeriesExtra); operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323. The dictionary gives all eight boxes the SchemaPropertyName R0_CosmeticOther_Reduction; the name here is the NewVariableName without the number. The list of old names starts with a placeholder for operation 1, which has no column, so that each name keeps its position (the dictionary block OtherBreastSurgeriesExtra covers operations 2 to 4 only).",
+                  "$comment": "Operations 2 to 4 only; operation 1 carries -999 (it has the coded type above). Source coding: 0 No; 1 Yes. The eight boxes share QuestionID 1323.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 947",
@@ -493,8 +452,7 @@
                 }
               },
               "required": [
-                "R0_CosmeticOther_Mnth",
-                "R0_CosmeticOther_Yr",
+                "R0_CosmeticOther_Date_Shifted",
                 "R0_CosmeticOther_Reduction",
                 "R0_CosmeticOther_Lump",
                 "R0_CosmeticOther_Enlargement",
@@ -577,7 +535,7 @@
           "R0_CosmeticOther_OtherOther": {
             "title": "The other operation, specified",
             "description": "Free-text description of another type of breast operation not listed.",
-            "$comment": "The dictionary gives these four rows no ArrayName and no SchemaPropertyName; they are held as one field of the entry.",
+            "$comment": "Four rows are held as one field of the entry.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 931",
@@ -662,7 +620,7 @@
         "additionalProperties": false,
         "allOf": [
           {
-            "$comment": "Other breast surgery routing R021: the participant did not answer Yes to having had this surgery (0 or 2), so everything asked about the operation is structurally not applicable -- the hospital, town and other-operation text must carry the missing-string sentinel, and the age, month, year, the type, the eight boxes and the breast must carry the missing-numeric sentinel. Questionnaire p.23 Q7:9: 'If no, go to question 7:10'. The month, year and type boxes of the nested extra-details list are left out (it is empty).",
+            "$comment": "Other breast surgery routing R021: the participant did not answer Yes to having had this surgery (0 or 2), so everything asked about the operation is structurally not applicable -- its text fields must carry the missing-string sentinel and its numeric fields the missing-numeric sentinel. Questionnaire p.23 Q7:9: 'If no, go to question 7:10'. The month, year and type boxes of the nested extra-details list are left out (it is empty).",
             "x-provenance": {
               "default": [
                 "S02:p.23 Q7:9 If 'no', go to question 7:10"
@@ -683,12 +641,6 @@
             },
             "then": {
               "properties": {
-                "R0_CosmeticOther_Hosp": {
-                  "const": "MISSING"
-                },
-                "R0_CosmeticOther_Town": {
-                  "const": "MISSING"
-                },
                 "R0_CosmeticOther_Age": {
                   "const": -999
                 },
@@ -713,8 +665,8 @@
     },
     "R0_CosmeticOther_Details": {
       "title": "Further breast operations (details on page 15:1)",
-      "description": "Free-text field capturing any additional information the participant provided about further cosmetic or other breast surgeries other than the first.",
-      "$comment": "Tick box. Dictionary AnswerText: the question text; the ticked answer is Yes (AnswerID 1014).",
+      "description": "Whether the participant had further breast operations not recorded in question 7:9.",
+      "$comment": "Tick box. Answer text: the question text; the ticked answer is Yes (AnswerID 1014).",
       "x-provenance": {
         "default": [
           "S01:Questions row 933",

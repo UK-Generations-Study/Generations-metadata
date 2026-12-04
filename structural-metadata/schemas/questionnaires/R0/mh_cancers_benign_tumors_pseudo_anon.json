@@ -80,8 +80,8 @@
             },
             "x-pii": false
           },
-          "R0_OtherCancerDiagnosisYear_Shifted": {
-            "title": "R0_OtherCancerDiagnosisYear_Shifted (date shifted for pseudonymisation)",
+          "R0_OtherCancerDiagnosis_Date_Shifted": {
+            "title": "R0_OtherCancerDiagnosis_Date_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -92,7 +92,7 @@
               }
             ],
             "x-shiftedFrom": [
-              "R0_OtherCancerDiagnosisYr"
+              "R0_OtherCancerDiagnosisYear"
             ],
             "x-pii": false
           },
@@ -198,7 +198,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 2nd and 3rd cancer have it (the dictionary block OtherCancersBenignTumorsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+            "x-universe": "Only the 2nd and 3rd cancer have it; page 15:1 of the form, not in the questionnaire.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -219,7 +219,7 @@
                       "$ref": "../../../defs.json#/$defs/missing_string"
                     }
                   ],
-                  "x-universe": "Only the 2nd and 3rd cancer have it (the dictionary block OtherCancersBenignTumorsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+                  "x-universe": "Only the 2nd and 3rd cancer have it; page 15:1 of the form, not in the questionnaire.",
                   "x-formerName": [
                     "site2",
                     "site3"
@@ -243,7 +243,7 @@
                       "$ref": "../../../defs.json#/$defs/missing_string"
                     }
                   ],
-                  "x-universe": "Only the 2nd and 3rd cancer have it (the dictionary block OtherCancersBenignTumorsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+                  "x-universe": "Only the 2nd and 3rd cancer have it; page 15:1 of the form, not in the questionnaire.",
                   "x-formerName": [
                     "type2",
                     "type3"
@@ -263,7 +263,7 @@
         "required": [
           "R0_OtherCancerBenignTumors_Num",
           "R0_OtherCancerBenignTumor",
-          "R0_OtherCancerDiagnosisYear_Shifted",
+          "R0_OtherCancerDiagnosis_Date_Shifted",
           "R0_OtherCancerDiagnosisAge",
           "R0_OtherCancerBodyPart",
           "R0_OtherCancerType",
@@ -276,7 +276,7 @@
     "R0_MoreNonBreastCancers": {
       "title": "Diagnosed with a non-breast cancer more than once",
       "description": "Flag indicating the participant has had more than one non-breast cancer/benign tumour diagnosis.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText 'Checked').",
+      "$comment": "Tick box. Source coding: 1 Flagged (Checked).",
       "x-provenance": {
         "default": [
           "S01:Questions row 997",
@@ -308,7 +308,7 @@
   ],
   "allOf": [
     {
-      "$comment": "Skip pattern R109: in each entry whose own yes/no is not Yes (0 or 2), the year, the age, the part of the body, the type, the hospital, the town and the second part and type are structurally not applicable and carry the sentinels. Questionnaire p.24 Q8:1: 'If yes, when was this diagnosed?'. It is written here, not in the entry's own allOf, to keep the routings of this topic together.",
+      "$comment": "Skip pattern R109: in each entry whose own yes/no is not Yes (0 or 2), the diagnosis details are structurally not applicable and carry the sentinels. Questionnaire p.24 Q8:1: 'If yes, when was this diagnosed?'. It is written here, not in the entry's own allOf, to keep the routings of this topic together.",
       "x-provenance": {
         "default": [
           "S02:p.24 Q8:1 If 'yes', when was this diagnosed?"
@@ -332,8 +332,8 @@
             },
             "then": {
               "properties": {
-                "R0_OtherCancerDiagnosisYr": {
-                  "const": -999
+                "R0_OtherCancerDiagnosis_Date_Shifted": {
+                  "const": "MISSING"
                 },
                 "R0_OtherCancerDiagnosisAge": {
                   "const": -999
@@ -342,12 +342,6 @@
                   "const": "MISSING"
                 },
                 "R0_OtherCancerType": {
-                  "const": "MISSING"
-                },
-                "R0_OtherCancerHospital": {
-                  "const": "MISSING"
-                },
-                "R0_OtherCancerTown": {
                   "const": "MISSING"
                 },
                 "OtherCancersBenignTumorsExtra": {

@@ -196,7 +196,7 @@
       },
       "x-pii": false
     },
-    "R0_GPdk": {
+    "R0_GP_Unknown": {
       "title": "Does not know GP's name",
       "description": "Participant doesn't know name of their GP.",
       "x-provenance": {
@@ -214,7 +214,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "All participants; companion flag to R0_GP, per BaselineMetadata.xlsx AnswerID=3.",
+      "x-universe": "All participants; companion flag to R0_GP.",
       "x-formerName": "GPdn",
       "x-questionID": 19,
       "x-answerIDs": {
@@ -402,19 +402,19 @@
           "title": "Chinese"
         },
         {
-          "const": "A",
+          "const": 12,
           "title": "White — UK ancestry"
         },
         {
-          "const": "B",
+          "const": 13,
           "title": "None of these — white and non-white"
         },
         {
-          "const": "C",
+          "const": 14,
           "title": "None of these — non-white (other)"
         },
         {
-          "const": "D",
+          "const": 15,
           "title": "Jewish — other or not specified"
         },
         {
@@ -436,10 +436,10 @@
         "7": 53,
         "8": 54,
         "-333": 4,
-        "A": 58,
-        "B": 60,
-        "C": 61,
-        "D": 59
+        "12": 58,
+        "13": 60,
+        "14": 61,
+        "15": 59
       },
       "x-pii": false
     },
@@ -916,7 +916,7 @@
           "$ref": "../../../defs.json#/$defs/missing_string"
         }
       ],
-      "x-universe": "Only completed when the participant's ethnicity response is 'None of these' (R0_EthnGroup const 9, 'B', or 'C').",
+      "x-universe": "Only completed when R0_EthnGroup is one of the 'None of these' answers.",
       "x-formerName": "Q1_11other",
       "x-questionID": 40,
       "x-pii": false
@@ -928,7 +928,7 @@
     "R0_DayEvnOne",
     "R0_DayEvnTwo",
     "R0_EmailYN",
-    "R0_GPdk",
+    "R0_GP_Unknown",
     "R0_LeftEducAge",
     "R0_MaritalStatus",
     "R0_MaritalStatusOther",
@@ -1002,7 +1002,7 @@
       }
     },
     {
-      "$comment": "Skip pattern: the participant's ethnicity response is not 'None of these' (9, 'B', or 'C'), so a self-described ethnicity is structurally not applicable -- R0_EthnGroupSelfDesc must carry the missing-string sentinel.",
+      "$comment": "Skip pattern: the participant's ethnicity response (R0_EthnGroup) is not one of the 'None of these' answers, so a self-described ethnicity is structurally not applicable -- R0_EthnGroupSelfDesc must carry the missing-string sentinel.",
       "if": {
         "required": [
           "R0_EthnGroup"
@@ -1021,8 +1021,8 @@
               8,
               10,
               11,
-              "A",
-              "D"
+              12,
+              15
             ]
           }
         }

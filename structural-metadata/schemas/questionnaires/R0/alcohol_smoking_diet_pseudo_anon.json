@@ -352,7 +352,7 @@
           "$ref": "../../../defs.json#/$defs/missing_string"
         }
       ],
-      "x-universe": "Only completed when at least one AlcoholConsumption item has a real (non-missing) R0_AlcoholOther value.",
+      "x-universe": "Only completed when an amount is entered for other alcohol (R0_AlcoholOther) in at least one age period.",
       "x-formerName": "Q11_2_other",
       "x-questionID": 2172,
       "x-pii": false
@@ -540,7 +540,7 @@
     },
     "R0_SmokingRestartUse": {
       "title": "Has the participant ever stopped smoking for a year or more and restarted?",
-      "description": "Whether the participant has every stopped smoking for over a year and then restarted smoking.",
+      "description": "Whether the participant has ever stopped smoking for over a year and then restarted smoking.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1507",
@@ -678,11 +678,11 @@
           "title": "No, not at all"
         },
         {
-          "const": "A",
+          "const": 5,
           "title": "Deeply and moderately"
         },
         {
-          "const": "B",
+          "const": 6,
           "title": "Deeply and a little"
         },
         {
@@ -698,8 +698,8 @@
         "2": 2228,
         "3": 2229,
         "4": 2230,
-        "A": 2231,
-        "B": 2232
+        "5": 2231,
+        "6": 2232
       },
       "x-pii": false
     },
@@ -1565,7 +1565,7 @@
           "$ref": "../../../defs.json#/$defs/missing_string"
         }
       ],
-      "x-universe": "Only completed when R0_FatTypeOther is ticked (const 8).",
+      "x-universe": "Only completed when the 'Other' cooking fat box is ticked (R0_FatTypeOther).",
       "x-formerName": "Q11_18other",
       "x-questionID": 2216,
       "x-pii": false
@@ -1676,7 +1676,7 @@
       }
     },
     {
-      "$comment": "Alcohol routing: no AlcoholConsumption item carries a real 'other type' amount, so a description of the other type is structurally not applicable -- R0_AlcoholTypeOther must carry the missing-string sentinel. Array-contains trigger -- not one of SKIP-PATTERNS.md's documented forms; schemify has no nested-array guidance (flagged for upstream proposal, see DECISIONS.md).",
+      "$comment": "Alcohol routing: no amount is entered for other alcohol in any age period (R0_AlcoholOther), so there is no other drink to describe -- R0_AlcoholTypeOther must carry the missing-string sentinel.",
       "if": {
         "properties": {
           "AlcoholConsumption": {
@@ -2024,7 +2024,7 @@
       }
     },
     {
-      "$comment": "Skip pattern: the participant's chosen cooking fat is not 'Other' (8), so a description is structurally not applicable -- R0_FatTypeOtherSpecify must carry the missing-string sentinel.",
+      "$comment": "Skip pattern: the 'Other' cooking fat box is not ticked (R0_FatTypeOther is missing), so there is no other fat to describe -- R0_FatTypeOtherSpecify must carry the missing-string sentinel.",
       "if": {
         "required": [
           "R0_FatTypeOther"

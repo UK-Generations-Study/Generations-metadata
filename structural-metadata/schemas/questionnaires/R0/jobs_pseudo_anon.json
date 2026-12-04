@@ -46,8 +46,8 @@
       },
       "x-pii": false
     },
-    "R0_RadJobStartYear_Shifted": {
-      "title": "R0_RadJobStartYear_Shifted (date shifted for pseudonymisation)",
+    "R0_RadJob_Start_Shifted": {
+      "title": "R0_RadJob_Start_Shifted (date shifted for pseudonymisation)",
       "anyOf": [
         {
           "type": "string",
@@ -58,12 +58,12 @@
         }
       ],
       "x-shiftedFrom": [
-        "R0_RadJobStartYr1"
+        "R0_RadJobStartYear1"
       ],
       "x-pii": false
     },
-    "R0_RadJobEndYear_Shifted": {
-      "title": "R0_RadJobEndYear_Shifted (date shifted for pseudonymisation)",
+    "R0_RadJob_End_Shifted": {
+      "title": "R0_RadJob_End_Shifted (date shifted for pseudonymisation)",
       "anyOf": [
         {
           "type": "string",
@@ -74,7 +74,7 @@
         }
       ],
       "x-shiftedFrom": [
-        "R0_RadJobEndYr1"
+        "R0_RadJobEndYear1"
       ],
       "x-pii": false
     },
@@ -206,7 +206,7 @@
     },
     "R0_RadJobMore": {
       "title": "Had more jobs involving ionising radiation (details on page 15:1)",
-      "description": "Flag for additional radiation jobs.",
+      "description": "Whether the participant had more jobs involving ionising radiation.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1440",
@@ -230,7 +230,7 @@
       },
       "x-pii": false
     },
-    "R0_NightWorkRecentTenYrs": {
+    "R0_NightWorkRecentTenYears": {
       "title": "Night or late evening work in the last ten years",
       "description": "Participant's history of night work.",
       "x-provenance": {
@@ -279,7 +279,7 @@
       "type": "array",
       "minItems": 0,
       "maxItems": 7,
-      "x-universe": "Only completed when R0_NightWorkRecentTenYrs = 1 (Yes); 10:2 says 'If yes, please fill in details for each job'.",
+      "x-universe": "Only completed when R0_NightWorkRecentTenYears = 1 (Yes); 10:2 says 'If yes, please fill in details for each job'.",
       "items": {
         "type": "object",
         "properties": {
@@ -324,8 +324,8 @@
             "x-questionID": 2060,
             "x-pii": false
           },
-          "R0_NightWorkStart_Shifted": {
-            "title": "R0_NightWorkStart_Shifted (date shifted for pseudonymisation)",
+          "R0_NightWork_Start_Shifted": {
+            "title": "R0_NightWork_Start_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -336,12 +336,12 @@
               }
             ],
             "x-shiftedFrom": [
-              "R0_NightWorkStartYr"
+              "R0_NightWorkStartYear"
             ],
             "x-pii": false
           },
-          "R0_NightWorkEnd_Shifted": {
-            "title": "R0_NightWorkEnd_Shifted (date shifted for pseudonymisation)",
+          "R0_NightWork_End_Shifted": {
+            "title": "R0_NightWork_End_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -352,7 +352,7 @@
               }
             ],
             "x-shiftedFrom": [
-              "R0_NightWorkEndYr"
+              "R0_NightWorkEndYear"
             ],
             "x-pii": false
           },
@@ -422,8 +422,8 @@
         "required": [
           "R0_NightWork_Num",
           "R0_NightWorkType",
-          "R0_NightWorkStart_Shifted",
-          "R0_NightWorkEnd_Shifted",
+          "R0_NightWork_Start_Shifted",
+          "R0_NightWork_End_Shifted",
           "R0_NightWorkDaysWeek",
           "R0_NightWorkHrsWeek"
         ],
@@ -433,7 +433,7 @@
     },
     "R0_NightWorkMore": {
       "title": "Had more jobs involving night work (details on page 15:1)",
-      "description": "Flag for additional night work episodes.",
+      "description": "Whether the participant had more jobs involving night work.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1452",
@@ -449,7 +449,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_NightWorkRecentTenYrs = 1 (Yes); 10:2 says 'If yes, please fill in details for each job'.",
+      "x-universe": "Only completed when R0_NightWorkRecentTenYears = 1 (Yes); 10:2 says 'If yes, please fill in details for each job'.",
       "x-formerName": "Q10_2more",
       "x-questionID": 2070,
       "x-answerIDs": {
@@ -461,15 +461,15 @@
   "required": [
     "TCode",
     "R0_IonizingRadiationJob",
-    "R0_RadJobStartYear_Shifted",
-    "R0_RadJobEndYear_Shifted",
+    "R0_RadJob_Start_Shifted",
+    "R0_RadJob_End_Shifted",
     "R0_RadJobDosimeterUse",
     "R0_RadJobWeeklyHrs",
     "R0_RadJobWeeklyMins",
     "R0_RadJobDutiesLineOne",
     "R0_RadJobDutiesLineTwo",
     "R0_RadJobMore",
-    "R0_NightWorkRecentTenYrs",
+    "R0_NightWorkRecentTenYears",
     "NightWork",
     "R0_NightWorkMore"
   ],
@@ -496,6 +496,12 @@
       },
       "then": {
         "properties": {
+          "R0_RadJob_Start_Shifted": {
+            "const": "MISSING"
+          },
+          "R0_RadJob_End_Shifted": {
+            "const": "MISSING"
+          },
           "R0_RadJobDosimeterUse": {
             "const": -999
           },
@@ -526,10 +532,10 @@
       },
       "if": {
         "required": [
-          "R0_NightWorkRecentTenYrs"
+          "R0_NightWorkRecentTenYears"
         ],
         "properties": {
-          "R0_NightWorkRecentTenYrs": {
+          "R0_NightWorkRecentTenYears": {
             "enum": [
               0,
               2

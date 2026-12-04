@@ -14,7 +14,6 @@
     "R0_ChildhoodSportParticipation": {
       "title": "Regular strenuous sport outside school in childhood",
       "description": "Participant's childhood sports participation status.",
-      "$comment": "Source coding: A = assumed yes (Answers sheet).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1545",
@@ -71,7 +70,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_ChildhoodSportParticipation = 1 (Yes) or A (assumed yes); 12:1 says 'If yes'.",
+      "x-universe": "Only completed when R0_ChildhoodSportParticipation is Yes or Assumed yes; 12:1 says 'If yes'.",
       "x-formerName": "Q12_1_2",
       "x-questionID": 2301,
       "x-pii": false
@@ -94,7 +93,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_ChildhoodSportParticipation = 1 (Yes) or A (assumed yes); 12:1 says 'If yes'.",
+      "x-universe": "Only completed when R0_ChildhoodSportParticipation is Yes or Assumed yes; 12:1 says 'If yes'.",
       "x-formerName": "Q12_1_3",
       "x-questionID": 2302,
       "x-pii": false
@@ -117,7 +116,7 @@
           "$ref": "../../../defs.json#/$defs/missing_numeric"
         }
       ],
-      "x-universe": "Only completed when R0_ChildhoodSportParticipation = 1 (Yes) or A (assumed yes); 12:1 says 'If yes'.",
+      "x-universe": "Only completed when R0_ChildhoodSportParticipation is Yes or Assumed yes; 12:1 says 'If yes'.",
       "x-formerName": "Q12_1_4",
       "x-questionID": 2303,
       "x-pii": false
@@ -140,7 +139,7 @@
           "R0_StrenuousExercise_Num": {
             "x-role": "entity key",
             "title": "Age band this answer refers to",
-            "$comment": "Dictionary values 18-29, 30-49, 50+ (ArrayDef row 51); the questionnaire prints 'over 50' for the last band.",
+            "$comment": "Entries are 18-29, 30-49 and 50+; the questionnaire prints 'over 50' for the last band.",
             "x-provenance": {
               "default": "S01:ArrayDef row 51",
               "values": "S01:ArrayDef row 51"
@@ -253,7 +252,7 @@
     },
     "LightExercise": {
       "title": "Adult light exercise by age band",
-      "$comment": "Not in the dictionary: the dictionary puts these rows in the StrenuousExercise block; the author asked for a separate list.",
+      "$comment": "Held as a separate list.",
       "x-provenance": {
         "default": [
           "S02:Source question (12:3) As an adult, on how many days per week on average have you done light exercise ..."
@@ -269,7 +268,7 @@
           "R0_LightExercise_Num": {
             "x-role": "entity key",
             "title": "Age band this answer refers to",
-            "$comment": "Same age bands as StrenuousExercise (ArrayDef row 51); the dictionary defines no LightExercise block. The questionnaire prints 'over 50' for the last band.",
+            "$comment": "Same age bands as StrenuousExercise. The questionnaire prints 'over 50' for the last band.",
             "x-provenance": {
               "default": "S01:ArrayDef row 51",
               "values": "S01:ArrayDef row 51"
@@ -584,7 +583,7 @@
     "R0_ExerciseWinterComparison": {
       "title": "Strenuous exercise in winter compared with April to September",
       "description": "How the participant's strenuous exercise in winter compared with April to September: more, about the same or less.",
-      "$comment": "Dictionary defect: Questions rows 1576 (Q12_5_1) and 1595 (Q12_7_1) share the NewVariableName R0_ExerciseWinterComparison and QuestionID 2331; drafted as two columns; 12:7 is R0_LightExerciseWinterComparison.",
+      "$comment": "This field holds question 12:5 (strenuous exercise). Question 12:7 (light exercise) is held separately in R0_LightExerciseWinterComparison.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1576",

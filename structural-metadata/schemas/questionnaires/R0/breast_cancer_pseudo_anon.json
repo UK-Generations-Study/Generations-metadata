@@ -84,7 +84,7 @@
           "R0_CancerType": {
             "title": "What it was (cancer or pre-cancer)",
             "description": "Type of cancer or pre-cancer diagnosed.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Cancer; 2 Pre-cancer; R Recurrence; M Metastasis; S Secondary (letter codes as the dictionary gives them; the questionnaire prints only Cancer and Pre-cancer).",
+            "$comment": "The questionnaire prints only Cancer and Pre-cancer.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 805",
@@ -105,15 +105,15 @@
                 "title": "Pre-cancer"
               },
               {
-                "const": "R",
+                "const": 3,
                 "title": "Recurrence"
               },
               {
-                "const": "M",
+                "const": 4,
                 "title": "Metastasis"
               },
               {
-                "const": "S",
+                "const": 5,
                 "title": "Secondary"
               },
               {
@@ -131,9 +131,9 @@
               "0": 10,
               "1": 971,
               "2": 972,
-              "R": 1020,
-              "M": 1021,
-              "S": 1022
+              "3": 1020,
+              "4": 1021,
+              "5": 1022
             },
             "x-pii": false
           },
@@ -192,8 +192,8 @@
             "items": {
               "type": "object",
               "properties": {
-                "R0_BreastCancerDiagnosis_Shifted": {
-                  "title": "R0_BreastCancerDiagnosis_Shifted (date shifted for pseudonymisation)",
+                "R0_CancerDiagnosis_Date_Shifted": {
+                  "title": "R0_CancerDiagnosis_Date_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -211,7 +211,7 @@
                 }
               },
               "required": [
-                "R0_BreastCancerDiagnosis_Shifted"
+                "R0_CancerDiagnosis_Date_Shifted"
               ],
               "additionalProperties": false
             }
@@ -463,7 +463,7 @@
           "R0_BCDrugTreatmentReceived": {
             "title": "Whether drug treatment was received",
             "description": "Drug treatment status for the participant's cancer/pre-cancer.",
-            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. The dictionary names the three columns R0_BC1DrugTreatmentReceived1, R0_BC2DrugTreatmentReceived1 and R0_BC3DrugTreatmentReceived1.",
+            "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 818",
@@ -601,7 +601,7 @@
                 "R0_BCDrugRegimenOngoing": {
                   "title": "Still using the drug or regimen",
                   "description": "Flag whether the participant is still using the drug or regimen for drug therapy of cancer or pre-cancer.",
-                  "$comment": "Dictionary AnswerCode -1 'Ticked, extra info' (AnswerID 1) and 1 'Yes, still using' (AnswerID 804). The dictionary gives no column for regimens 1 and 2 of the 1st cancer.",
+                  "$comment": "Answer codes: -1 'Ticked, extra info' (AnswerID 1) and 1 'Yes, still using' (AnswerID 804). Not held for regimens 1 and 2 of the 1st cancer.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 839"
@@ -791,22 +791,10 @@
                 "R0_RadiotherapyReceived": {
                   "const": -999
                 },
-                "R0_RadiotherapyStartMonth": {
-                  "const": -999
-                },
-                "R0_RadiotherapyStartYear": {
-                  "const": -999
-                },
-                "R0_RadiotherapyEndMonth": {
-                  "const": -999
-                },
-                "R0_RadiotherapyEndYear": {
-                  "const": -999
-                },
-                "R0_RadiotherapyHospital": {
+                "R0_Radiotherapy_Start_Shifted": {
                   "const": "MISSING"
                 },
-                "R0_RadiotherapyTown": {
+                "R0_Radiotherapy_End_Shifted": {
                   "const": "MISSING"
                 },
                 "R0_BCDrugTreatmentReceived": {
@@ -878,7 +866,7 @@
             }
           },
           {
-            "$comment": "Skip pattern R018: the participant did not answer Yes to radiotherapy for this cancer (0 or 2), so its dates, hospital and town are structurally not applicable. Questionnaire p.22 Q7:6: 'If yes for radiotherapy ...'.",
+            "$comment": "Skip pattern R018: the participant did not answer Yes to radiotherapy for this cancer (0 or 2), so the radiotherapy details are structurally not applicable. Questionnaire p.22 Q7:6: 'If yes for radiotherapy ...'.",
             "x-provenance": {
               "default": [
                 "S02:p.22 Q7:6 If 'yes' for radiotherapy"
@@ -899,22 +887,10 @@
             },
             "then": {
               "properties": {
-                "R0_RadiotherapyStartMonth": {
-                  "const": -999
-                },
-                "R0_RadiotherapyStartYear": {
-                  "const": -999
-                },
-                "R0_RadiotherapyEndMonth": {
-                  "const": -999
-                },
-                "R0_RadiotherapyEndYear": {
-                  "const": -999
-                },
-                "R0_RadiotherapyHospital": {
+                "R0_Radiotherapy_Start_Shifted": {
                   "const": "MISSING"
                 },
-                "R0_RadiotherapyTown": {
+                "R0_Radiotherapy_End_Shifted": {
                   "const": "MISSING"
                 }
               }
@@ -949,7 +925,7 @@
             }
           },
           {
-            "$comment": "Breast cancer routing R024: the 2nd and the 3rd cancer have room for 2 drug regimens only, the 1st for 6 (the questionnaire and the dictionary's columns).",
+            "$comment": "Breast cancer routing R024: the 2nd and the 3rd cancer have room for 2 drug regimens only, the 1st for 6 (as on the questionnaire).",
             "x-provenance": {
               "default": [
                 "S01:ArrayDef row 31"

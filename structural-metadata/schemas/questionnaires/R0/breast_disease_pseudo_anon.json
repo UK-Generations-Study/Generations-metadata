@@ -106,7 +106,6 @@
           "R0_BBD_Age": {
             "title": "Age when first diagnosed (years)",
             "description": "Age at diagnosis of benign breast disease or abnormality.",
-            "$comment": "The dictionary names this field R0_BBD__Age3 and R0_BBD__Age4 (double underscore) for episodes 3 and 4 [source typo]; the SchemaPropertyName R0_BBD_Age is used.",
             "x-provenance": {
               "default": [
                 "S01:Questions row 731",
@@ -183,7 +182,7 @@
                 "R0_BBD_FromAge": {
                   "title": "Start age if the diagnosis is given as a range (years)",
                   "description": "Start age if diagnosis given as a range.",
-                  "$comment": "Episodes 2 to 4 only (the dictionary block BBD_Extra); the dictionary has no column for episode 1, which carries -999. The list of old names starts with a placeholder for episode 1 so that each name keeps its position.",
+                  "$comment": "Episodes 2 to 4 only; episode 1 carries -999.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 743"
@@ -211,7 +210,7 @@
                 "R0_BBD_ToAge": {
                   "title": "End age if the diagnosis is given as a range (years)",
                   "description": "End age if diagnosis given as a range.",
-                  "$comment": "Episodes 2 to 4 only (the dictionary block BBD_Extra); the dictionary has no column for episode 1, which carries -999. The list of old names starts with a placeholder for episode 1 so that each name keeps its position.",
+                  "$comment": "Episodes 2 to 4 only; episode 1 carries -999.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 744"
@@ -248,8 +247,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_BBD_FromMnth",
-                    "R0_BBD_FromYr"
+                    "R0_BBD_FromMonth",
+                    "R0_BBD_FromYear"
                   ],
                   "x-pii": false
                 },
@@ -265,15 +264,15 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_BBD_ToMnth",
-                    "R0_BBD_ToYr"
+                    "R0_BBD_ToMonth",
+                    "R0_BBD_ToYear"
                   ],
                   "x-pii": false
                 },
                 "R0_BBD_CystDrained": {
                   "title": "Procedure: cyst or fluid drained",
                   "description": "If the procedure type was cyst or fluid drained.",
-                  "$comment": "Episodes 2 to 4 only (the dictionary block BBD_Extra); episode 1 carries -999 (it has the coded procedure above). The list of old names starts with a placeholder for episode 1. Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135. The dictionary names this box R0_BBD_ProcedureType2/3/4, as episode 1's coded question, and gives all six boxes the SchemaPropertyName R0_BBD_Mastec; a new name is used.",
+                  "$comment": "Episodes 2 to 4 only; episode 1 carries -999 (it has the coded procedure above). Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 753",
@@ -308,7 +307,7 @@
                 "R0_BBD_Mastec": {
                   "title": "Procedure: whole breast removed",
                   "description": "If the procedure type was whole breast removed.",
-                  "$comment": "Episodes 2 to 4 only (the dictionary block BBD_Extra); episode 1 carries -999 (it has the coded procedure above). The list of old names starts with a placeholder for episode 1. Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135. The dictionary question text of the episode 3 and 4 rows swaps this box's label with the other of the pair (whole breast removal / small sample); the old column name (brbenmastec) is followed.",
+                  "$comment": "Episodes 2 to 4 only; episode 1 carries -999 (it has the coded procedure above). Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 754",
@@ -343,7 +342,7 @@
                 "R0_BBD_Lump": {
                   "title": "Procedure: part of the breast or a lump removed",
                   "description": "If the procedure type was part of the breast or a lump removed.",
-                  "$comment": "Episodes 2 to 4 only (the dictionary block BBD_Extra); episode 1 carries -999 (it has the coded procedure above). The list of old names starts with a placeholder for episode 1. Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
+                  "$comment": "Episodes 2 to 4 only; episode 1 carries -999 (it has the coded procedure above). Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 755",
@@ -378,7 +377,7 @@
                 "R0_BBD_Biopsy": {
                   "title": "Procedure: small sample removed (biopsy)",
                   "description": "If the procedure type was small sample removed (biopsy).",
-                  "$comment": "Episodes 2 to 4 only (the dictionary block BBD_Extra); episode 1 carries -999 (it has the coded procedure above). The list of old names starts with a placeholder for episode 1. Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135. The dictionary question text of the episode 3 and 4 rows swaps this box's label with the other of the pair (whole breast removal / small sample); the old column name (brbenbiopsy) is followed.",
+                  "$comment": "Episodes 2 to 4 only; episode 1 carries -999 (it has the coded procedure above). Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 756",
@@ -413,7 +412,7 @@
                 "R0_BBD_BothRem": {
                   "title": "Procedure: both breasts removed",
                   "description": "If the procedure type was both breasts removed.",
-                  "$comment": "Episodes 2 to 4 only (the dictionary block BBD_Extra); episode 1 carries -999 (it has the coded procedure above). The list of old names starts with a placeholder for episode 1. Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
+                  "$comment": "Episodes 2 to 4 only; episode 1 carries -999 (it has the coded procedure above). Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 757",
@@ -448,7 +447,7 @@
                 "R0_BBD_Other": {
                   "title": "Procedure: other",
                   "description": "If the procedure type was something other than the options listed.",
-                  "$comment": "Episodes 2 to 4 only (the dictionary block BBD_Extra); episode 1 carries -999 (it has the coded procedure above). The list of old names starts with a placeholder for episode 1. Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
+                  "$comment": "Episodes 2 to 4 only; episode 1 carries -999 (it has the coded procedure above). Source coding: 0 No; 1 Yes. The six boxes share QuestionID 1135.",
                   "x-provenance": {
                     "default": [
                       "S01:Questions row 758",
@@ -681,36 +680,7 @@
         "additionalProperties": false,
         "allOf": [
           {
-            "$comment": "Skip pattern R011: the participant did not answer Yes to surgery for this benign breast disease (0 or 2), so where the surgery was done is structurally not applicable -- hospital and town must carry the missing-string sentinel. Questionnaire p.21 Q7:4: 'If yes for surgery, where was the surgery done?'.",
-            "x-provenance": {
-              "default": "S02:p.21 Q7:4 If 'yes' for surgery, where was the surgery done?"
-            },
-            "if": {
-              "required": [
-                "R0_BBD_Surgery"
-              ],
-              "properties": {
-                "R0_BBD_Surgery": {
-                  "enum": [
-                    0,
-                    2
-                  ]
-                }
-              }
-            },
-            "then": {
-              "properties": {
-                "R0_BBD_HospitalSurgery": {
-                  "const": "MISSING"
-                },
-                "R0_BBD_TownSurgery": {
-                  "const": "MISSING"
-                }
-              }
-            }
-          },
-          {
-            "$comment": "Skip pattern R013: not printed on the questionnaire but confirmed by the author. The participant did not answer Yes to surgery for this benign breast disease (0 or 2), so no procedure type was asked -- the coded procedure must carry -999 and the other-procedure text MISSING. The six procedure boxes are in the nested extra-details list; a rule on this entry cannot pin them, so they are not checked here.",
+            "$comment": "Skip pattern R013: not printed on the questionnaire. The participant did not answer Yes to surgery for this benign breast disease (0 or 2), so no procedure type was asked -- the coded procedure must carry -999 and the other-procedure text MISSING. The six procedure boxes are in the nested extra-details list; a rule on this entry cannot pin them, so they are not checked here.",
             "x-provenance": {
               "default": [
                 "S02:p.21 Q7:4 type of procedure follows the surgery question"
@@ -746,8 +716,8 @@
     },
     "R0_BBD_Further": {
       "title": "Further benign breast diseases (details on page 15:1)",
-      "description": "Indicator for additional benign breast disease episodes.",
-      "$comment": "Dictionary AnswerText: 'Checked'. The dictionary's OriginalAnswerID is 712; AnswerID 971 is used.",
+      "description": "Whether the participant had further benign breast diseases.",
+      "$comment": "Answer text: 'Checked'. AnswerID 971 is used (original answer ID 712).",
       "x-provenance": {
         "default": [
           "S01:Questions row 738",
@@ -773,8 +743,8 @@
     },
     "R0_BBD_MoreRangeTime": {
       "title": "More range of time for benign breast diseases (tick box)",
-      "description": "Indicator for extended time ranges for a 5th benign breast disease episode.",
-      "$comment": "Not printed on the questionnaire page 21; dictionary question text: 'If you have more range of time for benign breast diseases, please tick here'. Source coding: 0 No; 1 Yes.",
+      "description": "Whether the participant ticked the box for more range of time for benign breast diseases.",
+      "$comment": "Not printed on the questionnaire page 21; question text: 'If you have more range of time for benign breast diseases, please tick here'. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 802"
@@ -803,8 +773,8 @@
     },
     "R0_BBD_MoreThan4": {
       "title": "More than 4 benign breast diseases (tick box)",
-      "description": "Indicator for existence of a 5th benign breast disease episode.",
-      "$comment": "Not printed on the questionnaire page 21; dictionary question text: 'If you have had more than 4 benign breast diseases, please tick here'. Source coding: 0 No; 1 Yes.",
+      "description": "Whether the participant had more than 4 benign breast diseases.",
+      "$comment": "Not printed on the questionnaire page 21; question text: 'If you have had more than 4 benign breast diseases, please tick here'. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 803"
@@ -833,8 +803,8 @@
     },
     "R0_BreastInjuryDisease": {
       "title": "Ever had a serious injury to the breast(s) or any breast disease not mentioned above?",
-      "description": "History of serious breast injury or other breast disease (5th instance).",
-      "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No. The dictionary calls this the '5th instance' (question text '[5]') but gives no ArrayName: drafted as single fields.",
+      "description": "History of serious breast injury or other breast disease.",
+      "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No.",
       "x-provenance": {
         "default": [
           "S01:Questions row 983",
@@ -869,7 +839,7 @@
     },
     "R0_BreastInjuryDisease_Type": {
       "title": "What the breast injury or disease was",
-      "description": "Type of breast injury or disease (5th instance).",
+      "description": "Type of breast injury or disease.",
       "x-provenance": {
         "default": [
           "S01:Questions row 984",
@@ -891,7 +861,7 @@
     },
     "R0_BreastAffected": {
       "title": "Which breast(s) was affected by the injury or disease",
-      "description": "Breast affected by injury/disease (5th instance).",
+      "description": "Breast affected by injury/disease.",
       "$comment": "Source coding: 0 More than one option chosen; 1 Left; 2 Right; 3 Both.",
       "x-provenance": {
         "default": [
@@ -933,7 +903,7 @@
     },
     "R0_BreastInjuryDiseaseAge": {
       "title": "Age when the injury happened or the disease was diagnosed (years)",
-      "description": "Age at injury/disease diagnosis (5th instance).",
+      "description": "Age at injury/disease diagnosis.",
       "x-provenance": {
         "default": [
           "S01:Questions row 986",
@@ -958,7 +928,7 @@
     },
     "R0_FurtherBreastInjuryDisease": {
       "title": "Further breast injuries or diseases (details on page 15:1)",
-      "description": "Flag for additional breast injuries/diseases beyond the 5th instance.",
+      "description": "Flag for additional breast injuries/diseases.",
       "x-provenance": {
         "default": [
           "S01:Questions row 987",
@@ -1066,7 +1036,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R014: not printed on the questionnaire but confirmed by the author. The participant did not answer Yes to benign breast disease (0 or 2), so the two follow-on tick boxes 'more range of time' and 'more than 4' are structurally not applicable -- each must carry the missing-numeric sentinel.",
+      "$comment": "Skip pattern R014: not printed on the questionnaire. The participant did not answer Yes to benign breast disease (0 or 2), so the two follow-on tick boxes 'more range of time' and 'more than 4' are structurally not applicable -- each must carry the missing-numeric sentinel.",
       "x-provenance": {
         "default": [
           "S02:p.21 Q7:4 If 'no', go to question 7:5"
@@ -1144,7 +1114,7 @@
       }
     },
     {
-      "$comment": "Benign breast disease routing R025: not printed on the questionnaire but confirmed by the author. The participant did not answer Yes to surgery for this benign breast disease (0 or 2), so no procedure was asked -- the six procedure boxes of the nested extra-details list must carry the missing-numeric sentinel. It is written here because a rule in the episode cannot pin fields inside its nested list.",
+      "$comment": "Benign breast disease routing R025: not printed on the questionnaire. The participant did not answer Yes to surgery for this benign breast disease (0 or 2), so no procedure was asked -- the six procedure boxes of the nested extra-details list must carry the missing-numeric sentinel. It is written here because a rule in the episode cannot pin fields inside its nested list.",
       "x-provenance": {
         "default": [
           "S02:p.21 Q7:4 type of procedure follows the surgery question"

@@ -660,8 +660,8 @@
             "x-questionID": 1818,
             "x-pii": false
           },
-          "R0_XRayDate_Shifted": {
-            "title": "R0_XRayDate_Shifted (date shifted for pseudonymisation)",
+          "R0_Xray_Date_Shifted": {
+            "title": "R0_Xray_Date_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -726,7 +726,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 4th to 12th examination or treatment have it (the dictionary block XrayEventsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+            "x-universe": "Only the 4th to 12th examination or treatment have it; page 15:1 of the form, not in the questionnaire.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -749,7 +749,7 @@
                       "$ref": "../../../defs.json#/$defs/missing_numeric"
                     }
                   ],
-                  "x-universe": "Only the 4th to 12th examination or treatment have it (the dictionary block XrayEventsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+                  "x-universe": "Only the 4th to 12th examination or treatment have it; page 15:1 of the form, not in the questionnaire.",
                   "x-formerName": [
                     "xradage4",
                     "xradage5",
@@ -783,7 +783,7 @@
                       "$ref": "../../../defs.json#/$defs/missing_numeric"
                     }
                   ],
-                  "x-universe": "Only the 4th to 12th examination or treatment have it (the dictionary block XrayEventsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+                  "x-universe": "Only the 4th to 12th examination or treatment have it; page 15:1 of the form, not in the questionnaire.",
                   "x-formerName": [
                     "fromage4",
                     "fromage5",
@@ -817,7 +817,7 @@
                       "$ref": "../../../defs.json#/$defs/missing_numeric"
                     }
                   ],
-                  "x-universe": "Only the 4th to 12th examination or treatment have it (the dictionary block XrayEventsExtra); page 15:1 of the form, not in the questionnaire PDF.",
+                  "x-universe": "Only the 4th to 12th examination or treatment have it; page 15:1 of the form, not in the questionnaire.",
                   "x-formerName": [
                     "toage4",
                     "toage5",
@@ -833,8 +833,8 @@
                   "x-pii": false,
                   "x-unit": "years"
                 },
-                "R0_XRay_RangeStart_Shifted": {
-                  "title": "R0_XRay_RangeStart_Shifted (date shifted for pseudonymisation)",
+                "R0_Xray_RangeStart_Shifted": {
+                  "title": "R0_Xray_RangeStart_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -845,13 +845,13 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_XrayFromMth",
-                    "R0_XrayFromYr"
+                    "R0_XrayFromMonth",
+                    "R0_XrayFromYear"
                   ],
                   "x-pii": false
                 },
-                "R0_XRay_RangeEnd_Shifted": {
-                  "title": "R0_XRay_RangeEnd_Shifted (date shifted for pseudonymisation)",
+                "R0_Xray_RangeEnd_Shifted": {
+                  "title": "R0_Xray_RangeEnd_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -862,8 +862,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_XrayToMth",
-                    "R0_XrayToYr"
+                    "R0_XrayToMonth",
+                    "R0_XrayToYear"
                   ],
                   "x-pii": false
                 }
@@ -872,8 +872,8 @@
                 "R0_XrayAge",
                 "R0_XrayFromAge",
                 "R0_XrayToAge",
-                "R0_XRay_RangeStart_Shifted",
-                "R0_XRay_RangeEnd_Shifted"
+                "R0_Xray_RangeStart_Shifted",
+                "R0_Xray_RangeEnd_Shifted"
               ],
               "additionalProperties": false
             }
@@ -882,7 +882,7 @@
         "required": [
           "R0_Xray_Num",
           "R0_XrayType",
-          "R0_XRayDate_Shifted",
+          "R0_Xray_Date_Shifted",
           "XrayEventsExtra"
         ],
         "additionalProperties": false
@@ -891,8 +891,8 @@
     },
     "R0_XrayMoreEvents": {
       "title": "More X-ray examinations or radiation treatments than the three printed",
-      "description": "Whether the participant has additional X-ray events not listed.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText 'Additional events exist').",
+      "description": "Whether the participant had more X-ray examinations or radiation treatments than the three printed.",
+      "$comment": "Tick box. Source coding: 1 Flagged (Additional events exist).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1313",
@@ -919,7 +919,7 @@
     "R0_XrayMoreThanTwelve": {
       "title": "More than 12 X-ray examinations or radiation treatments",
       "description": "Whether the participant has had more than 12 X-ray events.",
-      "$comment": "Not printed on the questionnaire pages 30 to 32; the dictionary's box for the extra page 15:1. Source coding: 1 Flagged (dictionary AnswerText 'More than 12 events').",
+      "$comment": "Not printed on the questionnaire pages 30 to 32; box for the extra page 15:1. Source coding: 1 Flagged (More than 12 events).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1431"

@@ -422,7 +422,7 @@
           "R0_NightWakeup_Num": {
             "x-role": "entity key",
             "title": "Period this answer refers to",
-            "$comment": "Dictionary values Rec and 20 (ArrayDef row 40). Read as: Rec = recent months (13:6), 20 = about age 20 (13:7); that reading is the author's, from the question wording.",
+            "$comment": "Entries are Rec and 20. Read as: Rec = recent months (13:6), 20 = about age 20 (13:7); this reading is based on the question wording.",
             "x-provenance": {
               "default": "S01:ArrayDef row 40",
               "values": "S01:ArrayDef row 40"
@@ -523,7 +523,7 @@
     "R0_StressEventDeathPartner": {
       "title": "Major stressful life event in the last 5 years: death of a husband or long-term partner",
       "description": "Whether the participant experienced the death of a husband or long-term partner in the last 5 years.",
-      "$comment": "Dictionary defect: Questions rows 1611-1617 (Q13_9_1 to Q13_9_7) share the NewVariableName R0_StressEventDeathPartner; one column per box, the boxes after the first named from their labels.",
+      "$comment": "The seven boxes of question 13:9 are held as seven separate fields. This field holds box 1 (death of a husband or long-term partner).",
       "x-provenance": {
         "default": [
           "S01:Questions row 1611",
@@ -999,7 +999,7 @@
     "R0_AntiperspirantDeodorantUse": {
       "title": "Regularly used under the arms: anti-perspirant deodorant",
       "description": "Whether the participant has ever regularly used anti-perspirant deodorant products under the arms.",
-      "$comment": "Dictionary defect: Questions rows 1631-1634 (Q13_15_1 to Q13_15_4) share the NewVariableName R0_AntiperspirantDeodorantUse; one column per box, the boxes after the first named from their labels. 'Regular' means at least once a week for 1 year or more.",
+      "$comment": "The four boxes of question 13:15 are held as four separate fields. This field holds box 1 (anti-perspirant deodorant). 'Regular' means at least once a week for 1 year or more.",
       "x-provenance": {
         "default": [
           "S01:Questions row 1631",
@@ -1158,6 +1158,12 @@
       },
       "then": {
         "properties": {
+          "R0_AircrewTravel_Start_Shifted": {
+            "const": "MISSING"
+          },
+          "R0_AircrewTravel_End_Shifted": {
+            "const": "MISSING"
+          },
           "R0_AircrewTravelCurrent": {
             "const": -999
           },

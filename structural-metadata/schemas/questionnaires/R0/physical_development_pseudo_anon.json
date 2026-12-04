@@ -28,7 +28,7 @@
       "items": {
         "type": "object",
         "properties": {
-          "R0_WghtComp_Num": {
+          "R0_WeightComp_Num": {
             "x-role": "entity key",
             "title": "Age this answer refers to (years)",
             "x-provenance": {
@@ -46,7 +46,7 @@
             ],
             "x-pii": false
           },
-          "R0_WghtComp": {
+          "R0_WeightComp": {
             "title": "Thinner, about the same or heavier than other girls",
             "description": "Participant's weight comparison to peers.",
             "x-provenance": {
@@ -85,11 +85,11 @@
                 "$comment": "local code 6 (Don't remember) recoded by the ETL sentinel step"
               },
               {
-                "const": "A",
+                "const": 7,
                 "title": "Little thinner and about the same"
               },
               {
-                "const": "B",
+                "const": 8,
                 "title": "Little heavier and about the same"
               },
               {
@@ -109,15 +109,15 @@
               "4": 204,
               "5": 205,
               "-777": 5,
-              "A": 271,
-              "B": 272
+              "7": 271,
+              "8": 272
             },
             "x-pii": false
           }
         },
         "required": [
-          "R0_WghtComp_Num",
-          "R0_WghtComp"
+          "R0_WeightComp_Num",
+          "R0_WeightComp"
         ],
         "additionalProperties": false
       },
@@ -125,7 +125,7 @@
     },
     "RecordedWeights": {
       "title": "Weight now and at ages 20, 40 and 60",
-      "description": "Always four entries; old names are listed in the key's order Cur, 20, 40, 60.",
+      "description": "Always four entries, in the order Cur, 20, 40, 60.",
       "x-provenance": {
         "default": [
           "S01:ArrayDef row 50",
@@ -142,10 +142,10 @@
       "items": {
         "type": "object",
         "properties": {
-          "R0_RecWght_Num": {
+          "R0_RecWeight_Num": {
             "x-role": "entity key",
             "title": "Which weight this entry is (Cur = current; 20, 40, 60 = at that age)",
-            "$comment": "Dictionary values Cur, 20, 40, 60 (ArrayDef row 50). 40 is asked only of those aged 40 or more, 60 only of those aged 60 or more.",
+            "$comment": "Entries are Cur, 20, 40, 60. 40 is asked only of those aged 40 or more, 60 only of those aged 60 or more.",
             "x-provenance": {
               "default": "S01:ArrayDef row 50"
             },
@@ -169,7 +169,7 @@
             ],
             "x-pii": false
           },
-          "R0_WghtAge_St": {
+          "R0_WeightAge_St": {
             "title": "Weight: stones",
             "description": "Participant's non-pregnant weight in stones currently, or at age 20, 40, or 60.",
             "x-provenance": {
@@ -196,7 +196,7 @@
             "x-questionID": 103,
             "x-pii": false
           },
-          "R0_WghtAge_Lbs": {
+          "R0_WeightAge_Lbs": {
             "title": "Weight: pounds (part of the stones and pounds weight)",
             "description": "Participant's non-pregnant weight in pounds currently, or at age 20, 40, or 60.",
             "x-provenance": {
@@ -223,7 +223,7 @@
             "x-questionID": 104,
             "x-pii": false
           },
-          "R0_WghtAge_Kg": {
+          "R0_WeightAge_Kg": {
             "title": "Weight: kilograms",
             "description": "Participant's non-pregnant weight in kilograms currently, or at age 20, 40, or 60.",
             "x-provenance": {
@@ -252,16 +252,16 @@
           }
         },
         "required": [
-          "R0_RecWght_Num",
-          "R0_WghtAge_St",
-          "R0_WghtAge_Lbs",
-          "R0_WghtAge_Kg"
+          "R0_RecWeight_Num",
+          "R0_WeightAge_St",
+          "R0_WeightAge_Lbs",
+          "R0_WeightAge_Kg"
         ],
         "additionalProperties": false
       },
       "x-pii": false
     },
-    "R0_LowestWght_St": {
+    "R0_LowestWeight_St": {
       "title": "Lowest weight since age 18: stones",
       "description": "Participant's lowest weight in stones since age 18.",
       "x-provenance": {
@@ -283,7 +283,7 @@
       "x-questionID": 112,
       "x-pii": false
     },
-    "R0_LowestWght_Lbs": {
+    "R0_LowestWeight_Lbs": {
       "title": "Lowest weight since age 18: pounds (part of the stones and pounds weight)",
       "description": "Participant's lowest weight in pounds since age 18.",
       "x-provenance": {
@@ -305,7 +305,7 @@
       "x-questionID": 113,
       "x-pii": false
     },
-    "R0_LowestWght_Kg": {
+    "R0_LowestWeight_Kg": {
       "title": "Lowest weight since age 18: kilograms",
       "description": "Participant's lowest weight in kilograms since age 18.",
       "x-provenance": {
@@ -327,7 +327,7 @@
       "x-questionID": 114,
       "x-pii": false
     },
-    "R0_LowestWght_Age": {
+    "R0_LowestWeight_Age": {
       "title": "Age at the lowest weight since age 18",
       "description": "Age when participant weighed the lowest.",
       "x-provenance": {
@@ -349,7 +349,7 @@
       "x-questionID": 115,
       "x-pii": false
     },
-    "R0_HighestWght_St": {
+    "R0_HighestWeight_St": {
       "title": "Greatest non-pregnant weight since age 18: stones",
       "description": "Participant's highest non-pregnant weight in stones since age 18.",
       "x-provenance": {
@@ -371,7 +371,7 @@
       "x-questionID": 116,
       "x-pii": false
     },
-    "R0_HighestWght_Lbs": {
+    "R0_HighestWeight_Lbs": {
       "title": "Greatest non-pregnant weight since age 18: pounds (part of the stones and pounds weight)",
       "description": "Participant's highest non-pregnant weight in pounds since age 18.",
       "x-provenance": {
@@ -393,7 +393,7 @@
       "x-questionID": 117,
       "x-pii": false
     },
-    "R0_HighestWght_Kg": {
+    "R0_HighestWeight_Kg": {
       "title": "Greatest non-pregnant weight since age 18: kilograms",
       "description": "Participant's highest non-pregnant weight in kilograms since age 18.",
       "x-provenance": {
@@ -415,7 +415,7 @@
       "x-questionID": 118,
       "x-pii": false
     },
-    "R0_HighestWght_Age": {
+    "R0_HighestWeight_Age": {
       "title": "Age at the greatest weight since age 18",
       "description": "Age when participant weighed the highest.",
       "x-provenance": {
@@ -437,7 +437,7 @@
       "x-questionID": 119,
       "x-pii": false
     },
-    "R0_CurrentWght_When": {
+    "R0_CurrentWeight_When": {
       "title": "When the current weight was measured",
       "description": "Timing of current weight measurement.",
       "x-provenance": {
@@ -493,7 +493,7 @@
       "items": {
         "type": "object",
         "properties": {
-          "R0_HghtComp_Num": {
+          "R0_HeightComp_Num": {
             "x-role": "entity key",
             "title": "Age this answer refers to (years)",
             "x-provenance": {
@@ -511,7 +511,7 @@
             ],
             "x-pii": false
           },
-          "R0_HghtComp": {
+          "R0_HeightComp": {
             "title": "Shorter, about the same or taller than other girls",
             "description": "Participant's height comparison to peers.",
             "x-provenance": {
@@ -550,11 +550,11 @@
                 "$comment": "local code 6 (Don't remember) recoded by the ETL sentinel step"
               },
               {
-                "const": "A",
+                "const": 7,
                 "title": "Little shorter and about the same"
               },
               {
-                "const": "B",
+                "const": 8,
                 "title": "Little taller and about the same"
               },
               {
@@ -574,15 +574,15 @@
               "4": 217,
               "5": 218,
               "-777": 5,
-              "A": 269,
-              "B": 270
+              "7": 269,
+              "8": 270
             },
             "x-pii": false
           }
         },
         "required": [
-          "R0_HghtComp_Num",
-          "R0_HghtComp"
+          "R0_HeightComp_Num",
+          "R0_HeightComp"
         ],
         "additionalProperties": false
       },
@@ -611,10 +611,10 @@
       "x-questionID": 126,
       "x-pii": false
     },
-    "R0_GrowthStopped_Unkn": {
+    "R0_GrowthStopped_Unknown": {
       "title": "Does not remember when growth stopped",
       "description": "Participant does not remember when growth stopped.",
-      "$comment": "Source coding: 1 = Don't remember (a tick box). Titled \"Doesn't remember\" so the sentinel step's title match leaves it a flag, as for the 'Don't know' tick boxes in Birth Details.",
+      "$comment": "Source coding: 1 = Don't remember (a tick box).",
       "x-provenance": {
         "default": [
           "S01:Questions row 109",
@@ -639,7 +639,7 @@
     },
     "RecordedHeights": {
       "title": "Height now and at age 20",
-      "description": "Always two entries; old names are listed in the key's order Cur, 20.",
+      "description": "Always two entries, in the order Cur, 20.",
       "x-provenance": {
         "default": [
           "S01:ArrayDef row 49",
@@ -654,10 +654,10 @@
       "items": {
         "type": "object",
         "properties": {
-          "R0_RecHght_Num": {
+          "R0_RecHeight_Num": {
             "x-role": "entity key",
             "title": "Which height this entry is (Cur = current; 20 = at age 20)",
-            "$comment": "Dictionary values Cur and 20 (ArrayDef row 49). 20 is asked only of those older than 20.",
+            "$comment": "Entries are Cur and 20. 20 is asked only of those older than 20.",
             "x-provenance": {
               "default": "S01:ArrayDef row 49"
             },
@@ -673,7 +673,7 @@
             ],
             "x-pii": false
           },
-          "R0_HghtAge_Ft": {
+          "R0_HeightAge_Ft": {
             "title": "Height: feet",
             "description": "Participant's height in feet at age 20 or at study entry.",
             "x-provenance": {
@@ -698,7 +698,7 @@
             "x-questionID": 128,
             "x-pii": false
           },
-          "R0_HghtAge_In": {
+          "R0_HeightAge_In": {
             "title": "Height: inches (part of the feet and inches height)",
             "description": "Participant's height in inches at age 20 or at study entry.",
             "x-provenance": {
@@ -723,7 +723,7 @@
             "x-questionID": 129,
             "x-pii": false
           },
-          "R0_HghtAge_Cm": {
+          "R0_HeightAge_Cm": {
             "title": "Height: centimetres",
             "description": "Participant's height in centimeters at age 20 or at study entry.",
             "x-provenance": {
@@ -750,16 +750,16 @@
           }
         },
         "required": [
-          "R0_RecHght_Num",
-          "R0_HghtAge_Ft",
-          "R0_HghtAge_In",
-          "R0_HghtAge_Cm"
+          "R0_RecHeight_Num",
+          "R0_HeightAge_Ft",
+          "R0_HeightAge_In",
+          "R0_HeightAge_Cm"
         ],
         "additionalProperties": false
       },
       "x-pii": false
     },
-    "R0_ChildhoodHghtRec": {
+    "R0_ChildhoodHeightRec": {
       "title": "Has records of measured height in childhood",
       "description": "Existence of childhood height records.",
       "x-provenance": {
@@ -808,7 +808,7 @@
       "type": "array",
       "minItems": 0,
       "maxItems": 3,
-      "x-universe": "Only completed when R0_ChildhoodHghtRec = 1 (Yes); 3:14 says 'If yes, please list below any recorded height you know under age 16'.",
+      "x-universe": "Only completed when R0_ChildhoodHeightRec = 1 (Yes); 3:14 says 'If yes, please list below any recorded height you know under age 16'.",
       "items": {
         "type": "object",
         "properties": {
@@ -824,8 +824,8 @@
             "maximum": 3,
             "x-pii": false
           },
-          "R0_RecordedHeight_Shifted": {
-            "title": "R0_RecordedHeight_Shifted (date shifted for pseudonymisation)",
+          "R0_RecHeight_Date_Shifted": {
+            "title": "R0_RecHeight_Date_Shifted (date shifted for pseudonymisation)",
             "anyOf": [
               {
                 "type": "string",
@@ -836,13 +836,13 @@
               }
             ],
             "x-shiftedFrom": [
-              "R0_RecHght_Day",
-              "R0_RecHght_Mnth",
-              "R0_RecHght_Yr"
+              "R0_RecHeight_Day",
+              "R0_RecHeight_Month",
+              "R0_RecHeight_Year"
             ],
             "x-pii": false
           },
-          "R0_RecHght_AgeYr": {
+          "R0_RecHeight_AgeYear": {
             "title": "Age at the recorded height: years",
             "description": "Age in years when height was recorded.",
             "x-provenance": {
@@ -868,7 +868,7 @@
             "x-questionID": 138,
             "x-pii": false
           },
-          "R0_RecHght_AgeMnth": {
+          "R0_RecHeight_AgeMonth": {
             "title": "Age at the recorded height: months (part of years and months)",
             "description": "Age in months when height was recorded.",
             "x-provenance": {
@@ -894,7 +894,7 @@
             "x-questionID": 139,
             "x-pii": false
           },
-          "R0_RecHght_Ft": {
+          "R0_RecHeight_Ft": {
             "title": "Recorded height: feet",
             "description": "Height in feet.",
             "x-provenance": {
@@ -920,7 +920,7 @@
             "x-questionID": 140,
             "x-pii": false
           },
-          "R0_RecHght_In": {
+          "R0_RecHeight_In": {
             "title": "Recorded height: inches (part of the feet and inches height)",
             "description": "Height in inches.",
             "x-provenance": {
@@ -946,7 +946,7 @@
             "x-questionID": 141,
             "x-pii": false
           },
-          "R0_RecHght_Cm": {
+          "R0_RecHeight_Cm": {
             "title": "Recorded height: centimetres",
             "description": "Height in centimeters.",
             "x-provenance": {
@@ -975,18 +975,18 @@
         },
         "required": [
           "R0_RecHeightU16_Num",
-          "R0_RecordedHeight_Shifted",
-          "R0_RecHght_AgeYr",
-          "R0_RecHght_AgeMnth",
-          "R0_RecHght_Ft",
-          "R0_RecHght_In",
-          "R0_RecHght_Cm"
+          "R0_RecHeight_Date_Shifted",
+          "R0_RecHeight_AgeYear",
+          "R0_RecHeight_AgeMonth",
+          "R0_RecHeight_Ft",
+          "R0_RecHeight_In",
+          "R0_RecHeight_Cm"
         ],
         "additionalProperties": false
       },
       "x-pii": false
     },
-    "R0_RecHght_Institution": {
+    "R0_RecHeight_Institution": {
       "title": "Institutions may hold records of childhood height",
       "description": "Existence of institutions with childhood height records.",
       "x-provenance": {
@@ -1035,7 +1035,7 @@
       "type": "array",
       "minItems": 0,
       "maxItems": 2,
-      "x-universe": "Only completed when R0_RecHght_Institution = 1 (Yes); 3:15 says 'If yes, please state what the institutions were'.",
+      "x-universe": "Only completed when R0_RecHeight_Institution = 1 (Yes); 3:15 says 'If yes, please state what the institutions were'.",
       "items": {
         "type": "object",
         "properties": {
@@ -1184,10 +1184,10 @@
       "x-questionID": 170,
       "x-pii": false
     },
-    "R0_AgeBreastDev_Unkn": {
+    "R0_AgeBreastDev_Unknown": {
       "title": "Does not remember when breasts started to develop",
       "description": "Participant does not remember age of breast development.",
-      "$comment": "Source coding: 1 = Don't remember (a tick box). Titled \"Doesn't remember\" so the sentinel step's title match leaves it a flag, as for the 'Don't know' tick boxes in Birth Details.",
+      "$comment": "Source coding: 1 = Don't remember (a tick box).",
       "x-provenance": {
         "default": [
           "S01:Questions row 153",
@@ -1212,7 +1212,7 @@
     },
     "BraSize": {
       "title": "Bra cup size now and at age 20",
-      "description": "Always two entries; old names are listed in the key's order Cur, 20.",
+      "description": "Always two entries, in the order Cur, 20.",
       "x-provenance": {
         "default": [
           "S01:ArrayDef row 24",
@@ -1230,7 +1230,7 @@
           "R0_BraSize_Num": {
             "x-role": "entity key",
             "title": "Which cup size this entry is (Cur = current; 20 = at age 20)",
-            "$comment": "Dictionary values Cur and 20 (ArrayDef row 24). 20 is asked only of those over age 20.",
+            "$comment": "Entries are Cur and 20. 20 is asked only of those over age 20.",
             "x-provenance": {
               "default": "S01:ArrayDef row 24"
             },
@@ -1317,15 +1317,15 @@
                 "title": "Other"
               },
               {
-                "const": "AB",
+                "const": 15,
                 "title": "A & B"
               },
               {
-                "const": "BC",
+                "const": 16,
                 "title": "B & C"
               },
               {
-                "const": "DD",
+                "const": 17,
                 "title": "D & DD"
               },
               {
@@ -1353,9 +1353,9 @@
               "12": 248,
               "13": 249,
               "14": 13,
-              "AB": 265,
-              "BC": 266,
-              "DD": 267
+              "15": 265,
+              "16": 266,
+              "17": 267
             },
             "x-pii": false
           },
@@ -1418,9 +1418,9 @@
                     11,
                     12,
                     13,
-                    "AB",
-                    "BC",
-                    "DD"
+                    15,
+                    16,
+                    17
                   ]
                 }
               }
@@ -1673,7 +1673,7 @@
           "title": "Not measured, it is an estimate"
         },
         {
-          "const": "A",
+          "const": 4,
           "title": "Use with caution"
         },
         {
@@ -1687,7 +1687,7 @@
         "1": 211,
         "2": 212,
         "3": 213,
-        "A": 268
+        "4": 268
       },
       "x-pii": false
     },
@@ -1787,25 +1787,25 @@
     "TCode",
     "WeightComparison",
     "RecordedWeights",
-    "R0_LowestWght_St",
-    "R0_LowestWght_Lbs",
-    "R0_LowestWght_Kg",
-    "R0_LowestWght_Age",
-    "R0_HighestWght_St",
-    "R0_HighestWght_Lbs",
-    "R0_HighestWght_Kg",
-    "R0_HighestWght_Age",
-    "R0_CurrentWght_When",
+    "R0_LowestWeight_St",
+    "R0_LowestWeight_Lbs",
+    "R0_LowestWeight_Kg",
+    "R0_LowestWeight_Age",
+    "R0_HighestWeight_St",
+    "R0_HighestWeight_Lbs",
+    "R0_HighestWeight_Kg",
+    "R0_HighestWeight_Age",
+    "R0_CurrentWeight_When",
     "HeightComparison",
     "R0_GrowthStopped_Age",
-    "R0_GrowthStopped_Unkn",
+    "R0_GrowthStopped_Unknown",
     "RecordedHeights",
-    "R0_ChildhoodHghtRec",
+    "R0_ChildhoodHeightRec",
     "U16RecordedHeights",
-    "R0_RecHght_Institution",
+    "R0_RecHeight_Institution",
     "Institutions",
     "R0_AgeBreastDev",
-    "R0_AgeBreastDev_Unkn",
+    "R0_AgeBreastDev_Unknown",
     "BraSize",
     "R0_Dif_LeftRight_Breast",
     "R0_BreastDif_Size",
@@ -1828,10 +1828,10 @@
       },
       "if": {
         "required": [
-          "R0_ChildhoodHghtRec"
+          "R0_ChildhoodHeightRec"
         ],
         "properties": {
-          "R0_ChildhoodHghtRec": {
+          "R0_ChildhoodHeightRec": {
             "enum": [
               0,
               2
@@ -1854,10 +1854,10 @@
       },
       "if": {
         "required": [
-          "R0_RecHght_Institution"
+          "R0_RecHeight_Institution"
         ],
         "properties": {
-          "R0_RecHght_Institution": {
+          "R0_RecHeight_Institution": {
             "enum": [
               0,
               2

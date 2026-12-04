@@ -133,8 +133,8 @@
       },
       "x-pii": false
     },
-    "R0_Mammogram_Year_Shifted": {
-      "title": "R0_Mammogram_Year_Shifted (date shifted for pseudonymisation)",
+    "R0_Mammogram_Date_Shifted": {
+      "title": "R0_Mammogram_Date_Shifted (date shifted for pseudonymisation)",
       "anyOf": [
         {
           "type": "string",
@@ -145,7 +145,7 @@
         }
       ],
       "x-shiftedFrom": [
-        "R0_Mammogram_Yr"
+        "R0_Mammogram_Year"
       ],
       "x-pii": false
     },
@@ -240,14 +240,14 @@
     "R0_Mammogram_Number",
     "R0_Mammogram_Age1",
     "R0_Mammogram_Details",
-    "R0_Mammogram_Year_Shifted",
+    "R0_Mammogram_Date_Shifted",
     "R0_Mammogram_Abnormal",
     "R0_Mammogram_AbnormalAge",
     "R0_Mammogram_AbnormalDesc"
   ],
   "allOf": [
     {
-      "$comment": "Skip pattern R050: the participant did not answer Yes to ever having had a mammogram (0 or 2), so questions 7:1 (number and age), 7:2 and 7:3 are not asked -- the counts, ages, year and answers carry the missing-numeric sentinel and the places and description carry the missing-string sentinel. Questionnaire p.20 Q7:1: 'If no, go to question 7:4'.",
+      "$comment": "Skip pattern R050: the participant did not answer Yes to ever having had a mammogram (0 or 2), so questions 7:1 (number and age), 7:2 and 7:3 are not asked -- their numeric fields carry the missing-numeric sentinel and their text fields carry the missing-string sentinel. Questionnaire p.20 Q7:1: 'If no, go to question 7:4'.",
       "x-provenance": {
         "default": [
           "S02:p.20 Q7:1 If 'no', go to question 7:4"
@@ -276,6 +276,9 @@
           },
           "R0_Mammogram_Details": {
             "const": -999
+          },
+          "R0_Mammogram_Date_Shifted": {
+            "const": "MISSING"
           },
           "R0_Mammogram_Abnormal": {
             "const": -999

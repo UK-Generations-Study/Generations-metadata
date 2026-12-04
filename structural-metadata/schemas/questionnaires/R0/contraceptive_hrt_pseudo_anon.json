@@ -111,7 +111,7 @@
           "R0_ContracepPill_Unknown": {
             "title": "Cannot remember the name of the pill",
             "description": "Participant's inability to recall pill name.",
-            "$comment": "Tick box. Source coding: 1 = Don't remember (AnswerID 5). Titled \"Doesn't remember\" so the sentinel step's title match leaves it a flag, as for the other 'Don't remember' tick boxes.",
+            "$comment": "Tick box. Source coding: 1 = Don't remember (AnswerID 5).",
             "x-provenance": {
               "default": [
                 "S01:Questions row 506",
@@ -294,7 +294,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 4th to 9th pill have it (the dictionary block ContracepPillExtra).",
+            "x-universe": "Only the 4th to 9th pill have it.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -311,8 +311,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_ContracepPill_StartMnth",
-                    "R0_ContracepPill_StartYr"
+                    "R0_ContracepPill_StartMonth",
+                    "R0_ContracepPill_StartYear"
                   ],
                   "x-pii": false
                 },
@@ -328,8 +328,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_ContracepPill_StopMnth",
-                    "R0_ContracepPill_StopYr"
+                    "R0_ContracepPill_StopMonth",
+                    "R0_ContracepPill_StopYear"
                   ],
                   "x-pii": false
                 }
@@ -357,8 +357,8 @@
     },
     "R0_ContracepPill_MoreThanThree": {
       "title": "More than 3 episodes of the contraceptive pill",
-      "description": "Participant's indication of multiple contraceptive pill uses.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText).",
+      "description": "Whether the participant had more than 3 episodes of contraceptive pill use.",
+      "$comment": "Tick box. Source coding: 1 Flagged.",
       "x-provenance": {
         "default": [
           "S01:Questions row 520",
@@ -383,8 +383,8 @@
     },
     "R0_ContracepPill_MoreThanNine": {
       "title": "More than 9 episodes of the contraceptive pill",
-      "description": "Participant's indication of extensive contraceptive pill use.",
-      "$comment": "Not printed on the questionnaire pages 17 to 20; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "description": "Whether the participant had more than 9 episodes of contraceptive pill use.",
+      "$comment": "Not printed on the questionnaire pages 17 to 20; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 610"
@@ -629,7 +629,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 3rd to 5th contraception have it (the dictionary block OtherContracepExtra).",
+            "x-universe": "Only the 3rd to 5th contraception have it.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -646,8 +646,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OtherContracep_StartMnth",
-                    "R0_OtherContracep_StartYr"
+                    "R0_OtherContracep_StartMonth",
+                    "R0_OtherContracep_StartYear"
                   ],
                   "x-pii": false
                 },
@@ -663,8 +663,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OtherContracep_StopMnth",
-                    "R0_OtherContracep_StopYr"
+                    "R0_OtherContracep_StopMonth",
+                    "R0_OtherContracep_StopYear"
                   ],
                   "x-pii": false
                 }
@@ -691,8 +691,8 @@
     },
     "R0_OtherContracep_MoreThanTwo": {
       "title": "More than 2 episodes of other hormonal contraception",
-      "description": "Participant's indication of multiple contraceptive method uses.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText).",
+      "description": "Whether the participant had more than 2 episodes of other hormonal contraception.",
+      "$comment": "Tick box. Source coding: 1 Flagged.",
       "x-provenance": {
         "default": [
           "S01:Questions row 530",
@@ -717,8 +717,8 @@
     },
     "R0_OtherContracep_MoreThan5": {
       "title": "More than 5 episodes of other hormonal contraception",
-      "description": "Whether the participant has had more than 5 episodes of hormonal contraceptive use.",
-      "$comment": "Not printed on the questionnaire pages 17 to 20; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "description": "Whether the participant had more than 5 episodes of other hormonal contraception.",
+      "$comment": "Not printed on the questionnaire pages 17 to 20; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 635"
@@ -748,7 +748,7 @@
     "R0_OtherContracep5_Still": {
       "title": "Whether the participant is still using the new 5th contraception",
       "description": "Whether the participant is still using their 5th hormonal contraceptive.",
-      "$comment": "Not printed on the questionnaire; a stand-alone dictionary question besides the 5th entry's own 'still using' answer. Source coding: 0 No; 1 Yes.",
+      "$comment": "Not printed on the questionnaire; a stand-alone question besides the 5th entry's own 'still using' answer. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 718"
@@ -1013,7 +1013,7 @@
                 1
               ]
             ],
-            "x-universe": "Only the 4th to 8th preparation have it (the dictionary block HRTExtra).",
+            "x-universe": "Only the 4th to 8th preparation have it.",
             "x-pii": false,
             "items": {
               "type": "object",
@@ -1030,8 +1030,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_HRT_StartMnth",
-                    "R0_HRT_StartYr"
+                    "R0_HRT_StartMonth",
+                    "R0_HRT_StartYear"
                   ],
                   "x-pii": false
                 },
@@ -1047,8 +1047,8 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_HRT_StopMnth",
-                    "R0_HRT_StopYr"
+                    "R0_HRT_StopMonth",
+                    "R0_HRT_StopYear"
                   ],
                   "x-pii": false
                 }
@@ -1075,8 +1075,8 @@
     },
     "R0_HRT_MoreThanThree": {
       "title": "More than 3 episodes of HRT",
-      "description": "Participant's indication of multiple HRT preparations.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText).",
+      "description": "Whether the participant had more than 3 episodes of HRT.",
+      "$comment": "Tick box. Source coding: 1 Flagged.",
       "x-provenance": {
         "default": [
           "S01:Questions row 544",
@@ -1101,8 +1101,8 @@
     },
     "R0_HRT_MoreThanEight": {
       "title": "More than 8 episodes of HRT",
-      "description": "Participant's indication of extensive HRT use.",
-      "$comment": "Not printed on the questionnaire pages 17 to 20; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "description": "Whether the participant had more than 8 episodes of HRT.",
+      "$comment": "Not printed on the questionnaire pages 17 to 20; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 676"
@@ -1132,7 +1132,6 @@
     "R0_HRT_HrmnLevelsChecked": {
       "title": "Whether a doctor measured the hormone levels when HRT was being considered",
       "description": "Participant's recollection of pre-HRT testing.",
-      "$comment": "Source coding: 0 More than one option chosen; 1 Yes; 2 No; 3 Don't know.",
       "x-provenance": {
         "default": [
           "S01:Questions row 545",
@@ -1404,13 +1403,13 @@
                 1
               ]
             ],
-            "x-universe": "Only the 3rd to 7th treatment have it (the dictionary block OtherSexHrmnExtra).",
+            "x-universe": "Only the 3rd to 7th treatment have it.",
             "x-pii": false,
             "items": {
               "type": "object",
               "properties": {
-                "R0_OtherSexHormones_Start_Shifted": {
-                  "title": "R0_OtherSexHormones_Start_Shifted (date shifted for pseudonymisation)",
+                "R0_OtherSexHrmn_Start_Shifted": {
+                  "title": "R0_OtherSexHrmn_Start_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -1421,13 +1420,13 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OtherSexHrmn_StartMnth",
-                    "R0_OtherSexHrmn_StartYr"
+                    "R0_OtherSexHrmn_StartMonth",
+                    "R0_OtherSexHrmn_StartYear"
                   ],
                   "x-pii": false
                 },
-                "R0_OtherSexHormones_End_Shifted": {
-                  "title": "R0_OtherSexHormones_End_Shifted (date shifted for pseudonymisation)",
+                "R0_OtherSexHrmn_End_Shifted": {
+                  "title": "R0_OtherSexHrmn_End_Shifted (date shifted for pseudonymisation)",
                   "anyOf": [
                     {
                       "type": "string",
@@ -1438,15 +1437,15 @@
                     }
                   ],
                   "x-shiftedFrom": [
-                    "R0_OtherSexHrmn_StopMnth",
-                    "R0_OtherSexHrmn_StopYr"
+                    "R0_OtherSexHrmn_StopMonth",
+                    "R0_OtherSexHrmn_StopYear"
                   ],
                   "x-pii": false
                 }
               },
               "required": [
-                "R0_OtherSexHormones_Start_Shifted",
-                "R0_OtherSexHormones_End_Shifted"
+                "R0_OtherSexHrmn_Start_Shifted",
+                "R0_OtherSexHrmn_End_Shifted"
               ],
               "additionalProperties": false
             }
@@ -1466,8 +1465,8 @@
     },
     "R0_OtherSexHrmn_MoreThanTwo": {
       "title": "More than 2 episodes of other sex hormone treatment",
-      "description": "Participant's indication of multiple hormone treatments.",
-      "$comment": "Tick box. Source coding: 1 Flagged (dictionary AnswerText).",
+      "description": "Whether the participant had more than 2 episodes of other sex hormone treatment.",
+      "$comment": "Tick box. Source coding: 1 Flagged.",
       "x-provenance": {
         "default": [
           "S01:Questions row 555",
@@ -1492,8 +1491,8 @@
     },
     "R0_OtherSexHrmn_MoreSeven": {
       "title": "More than 7 episodes of other sex hormone treatment",
-      "description": "Participant's indication of extensive hormone treatments.",
-      "$comment": "Not printed on the questionnaire pages 17 to 20; the dictionary's box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
+      "description": "Whether the participant had more than 7 episodes of other sex hormone treatment.",
+      "$comment": "Not printed on the questionnaire pages 17 to 20; box for the extra page 15:1. Source coding: 0 No; 1 Yes.",
       "x-provenance": {
         "default": [
           "S01:Questions row 717"
@@ -1544,7 +1543,7 @@
   ],
   "allOf": [
     {
-      "$comment": "Skip pattern R026: the participant did not answer Yes to ever using the contraceptive pill (0 or 2), so the pill episodes are not asked and the 'more than 3 episodes' box is structurally not applicable -- ContracepPill is empty and R0_ContracepPill_MoreThanThree carries the missing-numeric sentinel. The dictionary's 'more than 9 episodes' box (R0_ContracepPill_MoreThanNine) is also not applicable. Questionnaire p.17 Q6:1: 'If no go to question 6:2'.",
+      "$comment": "Skip pattern R026: the participant did not answer Yes to ever using the contraceptive pill (0 or 2), so the pill episodes are not asked and the 'more than 3 episodes' box is structurally not applicable -- ContracepPill is empty and R0_ContracepPill_MoreThanThree carries the missing-numeric sentinel. The 'more than 9 episodes' box (R0_ContracepPill_MoreThanNine) is also not applicable. Questionnaire p.17 Q6:1: 'If no go to question 6:2'.",
       "x-provenance": {
         "default": [
           "S02:p.17 Q6:1 If 'no' go to question 6:2"
@@ -1578,7 +1577,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R027: the participant did not answer Yes to ever using another type of hormonal contraception (0 or 2), so the episodes are not asked and the 'more than 2 episodes' box is structurally not applicable -- OtherContracep is empty and R0_OtherContracep_MoreThanTwo carries the missing-numeric sentinel. The dictionary's 'more than 5 episodes' box (R0_OtherContracep_MoreThan5) is also not applicable. Questionnaire p.18 Q6:2: 'If no, go to question 6:3'.",
+      "$comment": "Skip pattern R027: the participant did not answer Yes to ever using another type of hormonal contraception (0 or 2), so the episodes are not asked and the 'more than 2 episodes' box is structurally not applicable -- OtherContracep is empty and R0_OtherContracep_MoreThanTwo carries the missing-numeric sentinel. The 'more than 5 episodes' box (R0_OtherContracep_MoreThan5) is also not applicable. Questionnaire p.18 Q6:2: 'If no, go to question 6:3'.",
       "x-provenance": {
         "default": [
           "S02:p.18 Q6:2 If 'no', go to question 6:3"
@@ -1612,7 +1611,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R028: the participant did not answer Yes to ever having hormone replacement therapy (0 or 2), so the episodes, the 'more than 3 episodes' box and the hormone-level question are structurally not applicable -- HRT is empty and R0_HRT_MoreThanThree and R0_HRT_HrmnLevelsChecked carry the missing-numeric sentinel. The dictionary's 'more than 8 episodes' box (R0_HRT_MoreThanEight) is also not applicable. Questionnaire p.19 Q6:3: 'If no, go to question 6:5' (question 6:4 is skipped).",
+      "$comment": "Skip pattern R028: the participant did not answer Yes to ever having hormone replacement therapy (0 or 2), so the episodes, the 'more than 3 episodes' box and the hormone-level question are structurally not applicable -- HRT is empty and R0_HRT_MoreThanThree and R0_HRT_HrmnLevelsChecked carry the missing-numeric sentinel. The 'more than 8 episodes' box (R0_HRT_MoreThanEight) is also not applicable. Questionnaire p.19 Q6:3: 'If no, go to question 6:5' (question 6:4 is skipped).",
       "x-provenance": {
         "default": [
           "S02:p.19 Q6:3 If 'no', go to question 6:5"
@@ -1649,7 +1648,7 @@
       }
     },
     {
-      "$comment": "Skip pattern R030: the participant did not answer Yes to having had other sex hormone treatment (0 or 2), so the episodes are not asked and both 'more than' boxes (more than 2, and the dictionary's more than 7) are structurally not applicable -- OtherSexHrmn is empty and R0_OtherSexHrmn_MoreThanTwo and R0_OtherSexHrmn_MoreSeven carry the missing-numeric sentinel. Questionnaire p.20 Q6:5: 'If yes, please give the name of the treatment or preparation'.",
+      "$comment": "Skip pattern R030: the participant did not answer Yes to having had other sex hormone treatment (0 or 2), so the episodes are not asked and both 'more than' boxes (more than 2 and more than 7) are structurally not applicable -- OtherSexHrmn is empty and R0_OtherSexHrmn_MoreThanTwo and R0_OtherSexHrmn_MoreSeven carry the missing-numeric sentinel. Questionnaire p.20 Q6:5: 'If yes, please give the name of the treatment or preparation'.",
       "x-provenance": {
         "default": [
           "S02:p.20 Q6:5 If yes, please give the name of the treatment or preparation"

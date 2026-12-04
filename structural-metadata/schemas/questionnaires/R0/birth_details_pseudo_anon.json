@@ -762,10 +762,10 @@
       "x-questionID": 75,
       "x-pii": false
     },
-    "R0_MatPregWks_Unkn": {
+    "R0_MatPregWks_Unknown": {
       "title": "Does not know how many weeks the mother was pregnant",
       "description": "Participant does not know the weeks of maternal pregnancy.",
-      "$comment": "Source coding: 1 = Don't know (a tick box). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Source coding: 1 = Don't know (a tick box).",
       "x-provenance": {
         "default": [
           "S01:Questions row 67",
@@ -833,7 +833,7 @@
       },
       "x-pii": false
     },
-    "R0_Lbs_BirthWght": {
+    "R0_Lbs_BirthWeight": {
       "title": "Birth weight: pounds",
       "description": "Participant's birth weight in pounds.",
       "x-provenance": {
@@ -855,7 +855,7 @@
       "x-questionID": 78,
       "x-pii": false
     },
-    "R0_Oz_BirthWght": {
+    "R0_Oz_BirthWeight": {
       "title": "Birth weight: ounces (part of the pounds and ounces weight)",
       "description": "Participant's birth weight in ounces. This variable works in conjunction with pounds. Every increase of 16 ounces is another pound.",
       "x-provenance": {
@@ -877,7 +877,7 @@
       "x-questionID": 79,
       "x-pii": false
     },
-    "R0_G_BirthWght": {
+    "R0_G_BirthWeight": {
       "title": "Birth weight: grams",
       "description": "Participant's birth weight in grams.",
       "x-provenance": {
@@ -899,7 +899,7 @@
       "x-questionID": 80,
       "x-pii": false
     },
-    "R0_BirthWght_Cat": {
+    "R0_BirthWeight_Cat": {
       "title": "Birth weight category, if the weight is not known",
       "description": "Participant's categorical birth weight description.",
       "x-provenance": {
@@ -966,10 +966,10 @@
       "x-questionID": 82,
       "x-pii": false
     },
-    "R0_MatPrevPreg_Unkn": {
+    "R0_MatPrevPreg_Unknown": {
       "title": "Does not know how many pregnancies the mother had before",
       "description": "Participant does not know the number of maternal pregnancies.",
-      "$comment": "Source coding: 1 = Don't know (a tick box). Titled \"Doesn't know\" so the sentinel step's title match leaves it a flag, as for R0_GPdk.",
+      "$comment": "Source coding: 1 = Don't know (a tick box).",
       "x-provenance": {
         "default": [
           "S01:Questions row 74",
@@ -1259,14 +1259,14 @@
     "R0_TwinMist_Clssmts",
     "R0_TwinSimilarity",
     "R0_MatPregWks",
-    "R0_MatPregWks_Unkn",
+    "R0_MatPregWks_Unknown",
     "R0_BirthExpEarlyLate",
-    "R0_Lbs_BirthWght",
-    "R0_Oz_BirthWght",
-    "R0_G_BirthWght",
-    "R0_BirthWght_Cat",
+    "R0_Lbs_BirthWeight",
+    "R0_Oz_BirthWeight",
+    "R0_G_BirthWeight",
+    "R0_BirthWeight_Cat",
     "R0_MatPrevPreg",
-    "R0_MatPrevPreg_Unkn",
+    "R0_MatPrevPreg_Unknown",
     "R0_Delivery_Caesarean",
     "R0_Caesarean_Reason",
     "R0_Mother_PreEclampsia",
