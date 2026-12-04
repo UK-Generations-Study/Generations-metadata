@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Administration/schemas/pseudo_anon/admin_events_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/tree/main/structural-metadata/schemas/administration/admin_events_pseudo_anon.json",
   "title": "Administrative event years (pseudonymised)",
   "description": "Participant-level administrative events/years with pseudo-anonymised identifier, shifted entry date and date of birth.",
   "type": "object",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Administration/schemas/defs.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/tree/main/structural-metadata/schemas/administration/defs.json",
   "title": "Shared definitions for UK Generations Study administrative event years and pseudonymised study id codes",
   "$defs": {
     "missing_numeric": {

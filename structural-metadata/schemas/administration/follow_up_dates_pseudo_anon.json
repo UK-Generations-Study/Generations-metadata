@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/FollowupDates/schemas/pseudo_anon/follow_up_dates_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/tree/main/structural-metadata/schemas/administration/follow_up_dates_pseudo_anon.json",
   "title": "Pseudonymised Follow-up dates (v8)",
   "description": "Shifted follow-up dates derived using flagging datasets. Follow-up dates to cover cancers notified by whole cohort flagging in England, and for participants in Scotland, Wales, NI, etc, end of follow-up is determined using questionnaire and partial flagging dates available",
   "type": "object",
