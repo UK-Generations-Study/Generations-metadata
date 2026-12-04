@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/tree/main/structural-metadata/schemas/administration/follow_up_dates_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/administration/follow_up_dates_pseudo_anon.json",
   "title": "Pseudonymised Follow-up dates (v8)",
   "description": "Shifted follow-up dates derived using flagging datasets. Follow-up dates to cover cancers notified by whole cohort flagging in England, and for participants in Scotland, Wales, NI, etc, end of follow-up is determined using questionnaire and partial flagging dates available",
   "type": "object",
@@ -22,7 +22,7 @@
           "format": "date-time"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_datetime"
+          "$ref": "defs.json#/$defs/missing_datetime"
         }
       ],
       "x-pii": false,
@@ -42,7 +42,7 @@
           "format": "date-time"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_datetime"
+          "$ref": "defs.json#/$defs/missing_datetime"
         }
       ],
       "x-pii": false,
@@ -107,7 +107,7 @@
           "description": "Participant died before latest questionnaire date confirmed by flagging for non England"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_numeric"
+          "$ref": "defs.json#/$defs/missing_numeric"
         }
       ],
       "x-pii": false
