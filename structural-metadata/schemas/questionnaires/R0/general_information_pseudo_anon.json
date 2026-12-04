@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/general_information_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/general_information_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — General Information (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from general_information.json containing Contact details, demographics, and identifying information collected at baseline.",
   "type": "object",
@@ -34,7 +34,7 @@
           "title": "No, address not changed"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "AddrChanged_1",
@@ -85,7 +85,7 @@
           "title": "Day, evening, or either"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "DayEvn1_1",
@@ -140,7 +140,7 @@
           "title": "Day, evening, or either"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "DayEvn2_1",
@@ -183,7 +183,7 @@
           "title": "No email"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "EmailYN_1",
@@ -211,7 +211,7 @@
           "title": "Doesn't know"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "All participants; companion flag to R0_GP.",
@@ -237,7 +237,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_9",
@@ -283,7 +283,7 @@
           "title": "Other"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_10_1",
@@ -313,7 +313,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_MaritalStatus = 6 (Other).",
@@ -335,7 +335,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_MaritalStatus = 2 (Married) or 4 (Cohabiting).",
@@ -390,7 +390,7 @@
           "title": "Bangladeshi"
         },
         {
-          "$ref": "../../../defs.json#/$defs/none_of_these",
+          "$ref": "../defs.json#/$defs/none_of_these",
           "$comment": "local code 9 (None of these) recoded by the ETL sentinel step"
         },
         {
@@ -418,7 +418,7 @@
           "title": "Jewish — other or not specified"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_1_fast",
@@ -462,7 +462,7 @@
           "title": "White — UK ancestry"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_1",
@@ -502,7 +502,7 @@
           "title": "Indian"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_2",
@@ -546,7 +546,7 @@
           "title": "Jewish — other or not specified"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_3",
@@ -586,7 +586,7 @@
           "title": "Black-Caribbean"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_4",
@@ -626,7 +626,7 @@
           "title": "Pakistani"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_5",
@@ -666,7 +666,7 @@
           "title": "Jewish-Sephardi"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_6",
@@ -706,7 +706,7 @@
           "title": "Black-African"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_7",
@@ -746,7 +746,7 @@
           "title": "Bangladeshi"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_8",
@@ -782,7 +782,7 @@
       },
       "oneOf": [
         {
-          "$ref": "../../../defs.json#/$defs/none_of_these",
+          "$ref": "../defs.json#/$defs/none_of_these",
           "$comment": "local code 9 (None of these) recoded by the ETL sentinel step"
         },
         {
@@ -794,7 +794,7 @@
           "title": "None of these — non-white (other)"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_9",
@@ -834,7 +834,7 @@
           "title": "Black-Other"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_10",
@@ -874,7 +874,7 @@
           "title": "Chinese"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q1_11_11",
@@ -913,7 +913,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_EthnGroup is one of the 'None of these' answers.",

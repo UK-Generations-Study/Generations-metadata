@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/mh_drugs_supplements_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/mh_drugs_supplements_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Medical history: drugs and supplements (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from mh_drugs_supplements.json containing Tamoxifen and raloxifene, growth hormone, acne treatment, antibiotics, aspirin, ibuprofen and other painkillers (current and regular use), vitamin and other supplements, melatonin and statins, collected at baseline.",
   "type": "object",
@@ -35,7 +35,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_11_1_1",
@@ -67,7 +67,7 @@
           "title": "Raloxifene"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when tamoxifen or raloxifene was used other than for breast cancer (R0_NonBCTamoxRaloxUse = 1); the form says 'If yes, what was the drug?'.",
@@ -95,7 +95,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when tamoxifen or raloxifene was used other than for breast cancer (R0_NonBCTamoxRaloxUse = 1); the form says 'If yes, what was the drug?'.",
@@ -120,7 +120,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when tamoxifen or raloxifene was used other than for breast cancer (R0_NonBCTamoxRaloxUse = 1); the form says 'If yes, what was the drug?'.",
@@ -145,7 +145,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when tamoxifen or raloxifene was used other than for breast cancer (R0_NonBCTamoxRaloxUse = 1); the form says 'If yes, what was the drug?'.",
@@ -170,7 +170,7 @@
           "title": "Still using"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when tamoxifen or raloxifene was used other than for breast cancer (R0_NonBCTamoxRaloxUse = 1); the form says 'If yes, what was the drug?'.",
@@ -197,7 +197,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when tamoxifen or raloxifene was used other than for breast cancer (R0_NonBCTamoxRaloxUse = 1); the form says 'If yes, what was the drug?'.",
@@ -228,7 +228,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_12_1",
@@ -263,7 +263,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_13_1_1",
@@ -291,7 +291,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when acne tablets were prescribed (R0_AcneMedsPrescribed = 1); the form says 'If yes, at what age did you start treatment?'.",
@@ -324,7 +324,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_14_1_1",
@@ -352,7 +352,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when antibiotics were taken (R0_AntibioticsRecentUse = 1); the form says 'If yes, on how many days in the last 12 months?'.",
@@ -385,7 +385,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_15_1_1",
@@ -415,7 +415,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when aspirin was taken in the last 7 days (R0_AspirinRecentUse = 1); the form says 'If yes, on how many days'.",
@@ -478,7 +478,7 @@
                 "title": "No"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -525,7 +525,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken aspirin or products containing aspirin regularly (the entry's own yes/no is 1); 8:16 says 'If yes, please fill in details of any periods'.",
@@ -556,7 +556,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken aspirin or products containing aspirin regularly (the entry's own yes/no is 1); 8:16 says 'If yes, please fill in details of any periods'.",
@@ -591,7 +591,7 @@
                 "title": "Still taking"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken aspirin or products containing aspirin regularly (the entry's own yes/no is 1); 8:16 says 'If yes, please fill in details of any periods'.",
@@ -625,7 +625,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed for the 3rd to 5th period of regular aspirin use; the form does not print it.",
@@ -686,7 +686,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -703,7 +703,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -750,7 +750,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when aspirin was taken regularly (the first occasion's yes/no is 1).",
@@ -780,7 +780,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "morethan5Aspirin",
@@ -815,7 +815,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_17_1_1",
@@ -845,7 +845,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when ibuprofen was taken in the last 7 days (R0_IbuprofenRecentUse = 1); the form says 'If yes, on how many days'.",
@@ -908,7 +908,7 @@
                 "title": "No"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -955,7 +955,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken ibuprofen or medication containing ibuprofen regularly (the entry's own yes/no is 1); 8:18 says 'If yes, please fill in details of any periods'.",
@@ -986,7 +986,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken ibuprofen or medication containing ibuprofen regularly (the entry's own yes/no is 1); 8:18 says 'If yes, please fill in details of any periods'.",
@@ -1021,7 +1021,7 @@
                 "title": "Still taking"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken ibuprofen or medication containing ibuprofen regularly (the entry's own yes/no is 1); 8:18 says 'If yes, please fill in details of any periods'.",
@@ -1055,7 +1055,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed for the 3rd to 5th period of regular ibuprofen use; the form does not print it.",
@@ -1116,7 +1116,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -1133,7 +1133,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -1180,7 +1180,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when ibuprofen was taken regularly (the first occasion's yes/no is 1).",
@@ -1210,7 +1210,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "morethan5Ibuprofen",
@@ -1241,7 +1241,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_19_1_1",
@@ -1270,7 +1270,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when other painkillers were taken in the last 7 days (R0_OtherPainkillersRecentUse = 1); the form says 'If yes, on how many days'.",
@@ -1293,7 +1293,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when other painkillers were taken in the last 7 days (R0_OtherPainkillersRecentUse = 1); the form says 'If yes, on how many days'.",
@@ -1355,7 +1355,7 @@
                 "title": "No"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -1402,7 +1402,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken other painkillers regularly (the entry's own yes/no is 1); 8:20 says 'If yes, please fill in details of any periods'.",
@@ -1433,7 +1433,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken other painkillers regularly (the entry's own yes/no is 1); 8:20 says 'If yes, please fill in details of any periods'.",
@@ -1468,7 +1468,7 @@
                 "title": "Still taking"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has taken other painkillers regularly (the entry's own yes/no is 1); 8:20 says 'If yes, please fill in details of any periods'.",
@@ -1500,7 +1500,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when the participant has taken other painkillers regularly (the entry's own yes/no is 1); 8:20 says 'If yes, please fill in details of any periods'.",
@@ -1552,7 +1552,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -1569,7 +1569,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -1616,7 +1616,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when other painkillers were taken regularly (the first occasion's yes/no is 1).",
@@ -1646,7 +1646,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "morethan5Painkillers",
@@ -1677,7 +1677,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_21_A_1_1",
@@ -1704,7 +1704,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when folic acid or folate was taken (R0_FolicAcidSuppUse = 1); the form says 'If yes, total number of years'.",
@@ -1733,7 +1733,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_21_A_2_1",
@@ -1760,7 +1760,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when vitamin D was taken (R0_VitaminDSuppUse = 1); the form says 'If yes, total number of years'.",
@@ -1789,7 +1789,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_21_A_3_1",
@@ -1816,7 +1816,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when calcium was taken (R0_CalciumSuppUse = 1); the form says 'If yes, total number of years'.",
@@ -1849,7 +1849,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_22_1_1",
@@ -1877,7 +1877,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when a supplement was taken in the last 7 days (R0_VitaminSuppRecentUse = 1); the form says 'If yes, what was it?'.",
@@ -1904,7 +1904,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when a supplement was taken in the last 7 days (R0_VitaminSuppRecentUse = 1); the form says 'If yes, what was it?'.",
@@ -1931,7 +1931,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when a supplement was taken in the last 7 days (R0_VitaminSuppRecentUse = 1); the form says 'If yes, what was it?'.",
@@ -1985,7 +1985,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only when the 'Other' box is ticked (R0_VitaminSuppOther = 1); the form says 'Other, specify'.",
@@ -2025,7 +2025,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_23_1",
@@ -2060,7 +2060,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q8_24_1",

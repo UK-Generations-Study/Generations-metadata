@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/birth_details_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/birth_details_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Birth Details (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from birth_details.json containing Date and place of birth, twin status, and the mother's pregnancy and the participant's birth, collected at baseline.",
   "type": "object",
@@ -34,7 +34,7 @@
           "title": "Other country"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Country_1",
@@ -60,7 +60,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_CountryBorn = 2 (Other country); 2:2 says 'If not UK, please specify'.",
@@ -99,11 +99,11 @@
           "title": "Other"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 5 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_4_1_1",
@@ -132,7 +132,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_BornHosp_Other = 4 (Other); 2:4 says 'If other, please specify'.",
@@ -167,11 +167,11 @@
           "title": "Triplet/higher"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 4 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_5_1",
@@ -208,7 +208,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed by twins (R0_Single_Twin = 2); 2:6 to 2:8 are headed 'Twins only'.",
@@ -244,11 +244,11 @@
           "title": "Non-identical"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -285,7 +285,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -321,7 +321,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -357,7 +357,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -393,7 +393,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -429,7 +429,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -465,7 +465,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -501,11 +501,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -542,11 +542,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -583,11 +583,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -624,11 +624,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -665,11 +665,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -714,11 +714,11 @@
           "title": "Not alike"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 5 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_TwinFemale = 1 (Yes); 2:6 says 'If no, go to question 2:9'.",
@@ -755,7 +755,7 @@
           "x-value-kind": "value"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_9_1",
@@ -778,7 +778,7 @@
           "title": "Doesn't know"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_9_2",
@@ -815,11 +815,11 @@
           "title": "Late"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 4 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_9_3_1",
@@ -848,7 +848,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_10_lbs",
@@ -870,7 +870,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_10_oz",
@@ -892,7 +892,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_10_grams",
@@ -926,11 +926,11 @@
           "title": "Unusually heavy/large"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 4 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_10_told_1",
@@ -959,7 +959,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_11_preg",
@@ -982,7 +982,7 @@
           "title": "Doesn't know"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_11_dn",
@@ -1015,11 +1015,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_12_1_1",
@@ -1046,7 +1046,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_Delivery_Caesarean = 1 (Yes); 2:12 says 'If yes, please specify the reason'.",
@@ -1077,11 +1077,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_13_1",
@@ -1117,11 +1117,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_14_1_1",
@@ -1148,7 +1148,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_Mother_PregComp = 1 (Yes); 2:14 says 'If yes, please specify'.",
@@ -1179,11 +1179,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_15_1",
@@ -1219,11 +1219,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q2_16_1_1",

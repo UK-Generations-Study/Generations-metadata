@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/contraceptive_hrt_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/contraceptive_hrt_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Contraceptive and HRT (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from contraceptive_hrt.json containing Use of the contraceptive pill, other hormonal contraception, hormone replacement therapy (HRT) and other sex hormone treatments, collected at baseline.",
   "type": "object",
@@ -35,7 +35,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_1_1",
@@ -90,7 +90,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when R0_ContracepPillUse = 1 (Yes); 6:1 says 'If no go to question 6:2'.",
@@ -124,7 +124,7 @@
                 "title": "Doesn't remember"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_ContracepPillUse = 1 (Yes); 6:1 says 'If no go to question 6:2'.",
@@ -161,7 +161,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_ContracepPillUse = 1 (Yes); 6:1 says 'If no go to question 6:2'.",
@@ -196,7 +196,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_ContracepPillUse = 1 (Yes); 6:1 says 'If no go to question 6:2'.",
@@ -235,7 +235,7 @@
                 "title": "Yes"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_ContracepPillUse = 1 (Yes); 6:1 says 'If no go to question 6:2'.",
@@ -307,7 +307,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -324,7 +324,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -371,7 +371,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_1_more",
@@ -400,7 +400,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "ocmore9",
@@ -435,7 +435,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_2_1",
@@ -490,7 +490,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when R0_OtherHormonalContracep = 1 (Yes); 6:2 says 'If no, go to question 6:3'.",
@@ -520,7 +520,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_OtherHormonalContracep = 1 (Yes); 6:2 says 'If no, go to question 6:3'.",
@@ -551,7 +551,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_OtherHormonalContracep = 1 (Yes); 6:2 says 'If no, go to question 6:3'.",
@@ -586,7 +586,7 @@
                 "title": "Yes"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_OtherHormonalContracep = 1 (Yes); 6:2 says 'If no, go to question 6:3'.",
@@ -642,7 +642,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -659,7 +659,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -705,7 +705,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_2_more",
@@ -734,7 +734,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "hcmore5",
@@ -764,7 +764,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "hccurr5new",
@@ -799,7 +799,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_3_1",
@@ -854,7 +854,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when R0_HRT_Use = 1 (Yes); 6:3 says 'If no, go to question 6:5'.",
@@ -887,7 +887,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_HRT_Use = 1 (Yes); 6:3 says 'If no, go to question 6:5'.",
@@ -921,7 +921,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_HRT_Use = 1 (Yes); 6:3 says 'If no, go to question 6:5'.",
@@ -959,7 +959,7 @@
                 "title": "Yes"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_HRT_Use = 1 (Yes); 6:3 says 'If no, go to question 6:5'.",
@@ -1026,7 +1026,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -1043,7 +1043,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -1089,7 +1089,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_3_more",
@@ -1118,7 +1118,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "hrtmore8",
@@ -1152,11 +1152,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_4_1",
@@ -1193,7 +1193,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_5_1",
@@ -1248,7 +1248,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when R0_OtherSexHrmnUse = 1 (Yes); 6:5 says 'If yes, please give the name of the treatment or preparation'.",
@@ -1280,7 +1280,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_OtherSexHrmnUse = 1 (Yes); 6:5 says 'If yes, please give the name of the treatment or preparation'.",
@@ -1313,7 +1313,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_OtherSexHrmnUse = 1 (Yes); 6:5 says 'If yes, please give the name of the treatment or preparation'.",
@@ -1350,7 +1350,7 @@
                 "title": "Yes"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_OtherSexHrmnUse = 1 (Yes); 6:5 says 'If yes, please give the name of the treatment or preparation'.",
@@ -1416,7 +1416,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -1433,7 +1433,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -1479,7 +1479,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q6_5_more",
@@ -1508,7 +1508,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "otherhormonesmore7",

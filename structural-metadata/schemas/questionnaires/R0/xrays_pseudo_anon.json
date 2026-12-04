@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/xrays_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/xrays_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — X-rays (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from xrays.json containing Chest X-rays by age range, special X-ray examinations, radiation treatments to the chest or neck, and the details of each examination or treatment, collected at baseline.",
   "type": "object",
@@ -35,7 +35,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_1_1_1",
@@ -105,7 +105,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_ChestLungXray = 1 (Yes); 9:1 says 'If yes, please state below the number of chest X-rays'.",
@@ -151,7 +151,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_1_1",
@@ -187,7 +187,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_2_1",
@@ -223,7 +223,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_3_1",
@@ -259,7 +259,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_4_1",
@@ -295,7 +295,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_5_1",
@@ -331,7 +331,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_6_1",
@@ -367,7 +367,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_7_1",
@@ -403,7 +403,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_8_1",
@@ -439,7 +439,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_9_1",
@@ -475,7 +475,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_10_1",
@@ -511,7 +511,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_2_11_1",
@@ -547,7 +547,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_3_1_1",
@@ -583,7 +583,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q9_3_2_1",
@@ -639,7 +639,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when the participant answered Yes to at least one of the X-ray examinations or treatments in 9:2 and 9:3; 9:4 says 'If you answered yes to any of the questions in 9:2 or 9:3, please fill in details here'.",
@@ -668,7 +668,7 @@
                 "pattern": "^[0-9]{4}-[0-9]{2}$"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-shiftedFrom": [
@@ -746,7 +746,7 @@
                       "minimum": 0
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only the 4th to 12th examination or treatment have it; page 15:1 of the form, not in the questionnaire.",
@@ -780,7 +780,7 @@
                       "minimum": 0
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only the 4th to 12th examination or treatment have it; page 15:1 of the form, not in the questionnaire.",
@@ -814,7 +814,7 @@
                       "minimum": 0
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only the 4th to 12th examination or treatment have it; page 15:1 of the form, not in the questionnaire.",
@@ -841,7 +841,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -858,7 +858,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -905,7 +905,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when the participant answered Yes to at least one of the X-ray examinations or treatments in 9:2 and 9:3; 9:4 says 'If you answered yes to any of the questions in 9:2 or 9:3, please fill in details here'.",
@@ -931,7 +931,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "xradmorethan",

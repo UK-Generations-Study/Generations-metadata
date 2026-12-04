@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/other_breast_surgery_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/other_breast_surgery_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Other Breast Surgery (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from other_breast_surgery.json containing Surgery to the breasts for cosmetic or other non-cancer reasons (up to four operations), collected at baseline.",
   "type": "object",
@@ -63,11 +63,11 @@
                 "title": "No"
               },
               {
-                "$ref": "../../../defs.json#/$defs/not_sure",
+                "$ref": "../defs.json#/$defs/not_sure",
                 "$comment": "local code 8 (Not sure) recoded by the ETL sentinel step"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -101,7 +101,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -153,7 +153,7 @@
                       "pattern": "^[0-9]{4}-[0-9]{2}$"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-shiftedFrom": [
@@ -182,7 +182,7 @@
                       "title": "Yes"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -218,7 +218,7 @@
                       "title": "Yes"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -254,7 +254,7 @@
                       "title": "Yes"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -290,7 +290,7 @@
                       "title": "Yes"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -326,7 +326,7 @@
                       "title": "Yes"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -362,7 +362,7 @@
                       "title": "Yes"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -398,7 +398,7 @@
                       "title": "Yes"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -434,7 +434,7 @@
                       "title": "Yes"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_numeric"
+                      "$ref": "../defs.json#/$defs/missing_numeric"
                     }
                   ],
                   "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -513,7 +513,7 @@
                 "title": "Other"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -547,7 +547,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when R0_CosmeticOther_Type = 8 (Other) or R0_CosmeticOther_Other = 1; 7:9 says 'If other, please specify'.",
@@ -588,7 +588,7 @@
                 "title": "Both"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when R0_CosmeticOther_Surgery = 1 (Yes); 7:9 says 'If no, go to question 7:10'.",
@@ -679,7 +679,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q7_9_8",
@@ -708,7 +708,7 @@
           "title": "Yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "brsurgmorex",

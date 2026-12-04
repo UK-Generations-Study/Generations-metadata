@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/physical_activity_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/physical_activity_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Physical Activity (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from physical_activity.json containing Exercise in childhood and as an adult, exercise in the last year, winter comparisons and resting pulse collected at baseline.",
   "type": "object",
@@ -38,7 +38,7 @@
           "title": "assumed yes"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_1_1_1",
@@ -67,7 +67,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_ChildhoodSportParticipation is Yes or Assumed yes; 12:1 says 'If yes'.",
@@ -90,7 +90,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_ChildhoodSportParticipation is Yes or Assumed yes; 12:1 says 'If yes'.",
@@ -113,7 +113,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_ChildhoodSportParticipation is Yes or Assumed yes; 12:1 says 'If yes'.",
@@ -176,7 +176,7 @@
                 "maximum": 7
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -202,7 +202,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -228,7 +228,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -305,7 +305,7 @@
                 "maximum": 7
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -331,7 +331,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -357,7 +357,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -395,7 +395,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_D_1",
@@ -417,7 +417,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_H_1",
@@ -439,7 +439,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_M_1",
@@ -462,7 +462,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_D_2",
@@ -484,7 +484,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_H_2",
@@ -506,7 +506,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_M_2",
@@ -529,7 +529,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_D_3",
@@ -551,7 +551,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_H_3",
@@ -573,7 +573,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_4_M_3",
@@ -608,7 +608,7 @@
           "title": "Less"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_5_1",
@@ -637,7 +637,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_D_1",
@@ -659,7 +659,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_H_1",
@@ -681,7 +681,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_M_1",
@@ -704,7 +704,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_D_2",
@@ -726,7 +726,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_H_2",
@@ -748,7 +748,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_M_2",
@@ -771,7 +771,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_D_3",
@@ -793,7 +793,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_H_3",
@@ -815,7 +815,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_M_3",
@@ -838,7 +838,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_D_4",
@@ -860,7 +860,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_H_4",
@@ -882,7 +882,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_M_4",
@@ -905,7 +905,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_D_5",
@@ -927,7 +927,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_H_5",
@@ -949,7 +949,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_M_5",
@@ -972,7 +972,7 @@
           "maximum": 7
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_D_6",
@@ -994,7 +994,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_H_6",
@@ -1016,7 +1016,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_6_M_6",
@@ -1050,7 +1050,7 @@
           "title": "Less"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_7_1",
@@ -1079,7 +1079,7 @@
           "maximum": 200
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_8",
@@ -1109,11 +1109,11 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/dont_know",
+          "$ref": "../defs.json#/$defs/dont_know",
           "$comment": "local code 3 (Don't know) recoded by the ETL sentinel step"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q12_9_1",

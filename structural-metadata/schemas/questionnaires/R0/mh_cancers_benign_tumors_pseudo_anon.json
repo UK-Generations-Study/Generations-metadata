@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/mh_cancers_benign_tumors_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/mh_cancers_benign_tumors_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Medical history: cancers and benign tumours (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from mh_cancers_benign_tumors.json containing Cancers and benign tumours other than in the breasts, including leukaemia, Hodgkin's disease and other lymphoma, collected at baseline.",
   "type": "object",
@@ -64,7 +64,7 @@
                 "title": "No"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -88,7 +88,7 @@
                 "pattern": "^[0-9]{4}$"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-shiftedFrom": [
@@ -112,7 +112,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-universe": "Only completed when the participant has been diagnosed with another cancer or benign tumour (the entry's own yes/no is 1); 8:1 says 'If yes, when was this diagnosed?'.",
@@ -139,7 +139,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when the participant has been diagnosed with another cancer or benign tumour (the entry's own yes/no is 1); 8:1 says 'If yes, when was this diagnosed?'.",
@@ -165,7 +165,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-universe": "Only completed when the participant has been diagnosed with another cancer or benign tumour (the entry's own yes/no is 1); 8:1 says 'If yes, when was this diagnosed?'.",
@@ -216,7 +216,7 @@
                       "type": "string"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-universe": "Only the 2nd and 3rd cancer have it; page 15:1 of the form, not in the questionnaire.",
@@ -240,7 +240,7 @@
                       "type": "string"
                     },
                     {
-                      "$ref": "../../../defs.json#/$defs/missing_string"
+                      "$ref": "../defs.json#/$defs/missing_string"
                     }
                   ],
                   "x-universe": "Only the 2nd and 3rd cancer have it; page 15:1 of the form, not in the questionnaire.",
@@ -289,7 +289,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when another cancer or benign tumour was reported (the first entry's yes/no is 1); the box is under 'If yes'.",

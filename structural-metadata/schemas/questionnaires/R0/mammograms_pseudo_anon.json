@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/mammograms_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/mammograms_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Mammograms (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from mammograms.json containing Whether the participant has had a mammogram, how many and when, details of the most recent one, and any abnormal result, collected at baseline.",
   "type": "object",
@@ -35,7 +35,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q7_1_1_1",
@@ -63,7 +63,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_Mammogram = 1 (Yes); 7:1 says 'If no, go to question 7:4'.",
@@ -87,7 +87,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_Mammogram = 1 (Yes); 7:1 says 'If no, go to question 7:4'.",
@@ -120,7 +120,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_Mammogram = 1 (Yes); 7:1 says 'If no, go to question 7:4'.",
@@ -141,7 +141,7 @@
           "pattern": "^[0-9]{4}$"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-shiftedFrom": [
@@ -173,7 +173,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_Mammogram = 1 (Yes); 7:1 says 'If no, go to question 7:4'.",
@@ -202,7 +202,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_Mammogram_Abnormal = 1 (Yes); 7:3 says 'If yes, at what age?'.",
@@ -225,7 +225,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when a mammogram result was abnormal (R0_Mammogram_Abnormal = 1).",

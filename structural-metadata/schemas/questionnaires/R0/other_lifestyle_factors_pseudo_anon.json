@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/other_lifestyle_factors_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/other_lifestyle_factors_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Other Lifestyle Factors (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from other_lifestyle_factors.json containing Sleep, light at night, stress, air travel and underarm product use collected at baseline.",
   "type": "object",
@@ -26,7 +26,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_1_H",
@@ -48,7 +48,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_1_M",
@@ -98,7 +98,7 @@
           "title": "AM, PM and Midnight"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_1_ampm_1",
@@ -130,7 +130,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_2_H",
@@ -152,7 +152,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_2_M",
@@ -202,7 +202,7 @@
           "title": "AM, PM and Noon"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_2_ampm_1",
@@ -234,7 +234,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_3_H",
@@ -256,7 +256,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_3_M",
@@ -314,7 +314,7 @@
           "title": "Light enough to read AND too dark to see your hand, or you wear a mask"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_4_1",
@@ -384,7 +384,7 @@
           "title": "Light enough to see across the room, but not read AND too dark to see your hand, or you wear a mask"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_5_1",
@@ -456,7 +456,7 @@
                 "minimum": 0
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -506,7 +506,7 @@
           "title": "Continuously"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_8_1",
@@ -536,7 +536,7 @@
           "title": "Death of a husband or long-term partner"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_9_1",
@@ -561,7 +561,7 @@
           "title": "Serious personal illness or injury"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_9_2",
@@ -586,7 +586,7 @@
           "title": "Death of a child, parent or other close relative"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_9_3",
@@ -611,7 +611,7 @@
           "title": "Loss of a job"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_9_4",
@@ -636,7 +636,7 @@
           "title": "Divorce or separation"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_9_5",
@@ -661,7 +661,7 @@
           "title": "Other life event that was very stressful"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_9_6",
@@ -686,7 +686,7 @@
           "title": "Death of a close friend"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_9_7",
@@ -719,7 +719,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_10_1",
@@ -739,7 +739,7 @@
           "pattern": "^[0-9]{4}$"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-shiftedFrom": [
@@ -755,7 +755,7 @@
           "pattern": "^[0-9]{4}$"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-shiftedFrom": [
@@ -778,7 +778,7 @@
           "title": "Still working as aircrew or travelling frequently by air"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'.",
@@ -804,7 +804,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'. The participant gives hours per week or per month.",
@@ -827,7 +827,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'. The participant gives hours per week or per month.",
@@ -850,7 +850,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'.",
@@ -873,7 +873,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'.",
@@ -896,7 +896,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'.",
@@ -919,7 +919,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'.",
@@ -942,7 +942,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'.",
@@ -965,7 +965,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'.",
@@ -988,7 +988,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_AircrewTravelHistory = 1 (Yes); 13:10 says 'If no go to question 13:15'.",
@@ -1012,7 +1012,7 @@
           "title": "Anti-perspirant deodorant used regularly"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_15_1",
@@ -1037,7 +1037,7 @@
           "title": "Anti-perspirant only used regularly"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_15_2",
@@ -1062,7 +1062,7 @@
           "title": "Deodorant only used regularly"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_15_3",
@@ -1087,7 +1087,7 @@
           "title": "Talc products used regularly"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q13_15_4",

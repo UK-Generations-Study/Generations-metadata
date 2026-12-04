@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R0/schemas/pseudo_anon/jobs_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R0/jobs_pseudo_anon.json",
   "title": "R0_QUESTIONNAIRE — Jobs (pseudonymised)",
   "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from jobs.json containing Jobs involving ionising radiation and jobs involving late evening or night work, collected at baseline.",
   "type": "object",
@@ -34,7 +34,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q10_1_1_1",
@@ -54,7 +54,7 @@
           "pattern": "^[0-9]{4}$"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-shiftedFrom": [
@@ -70,7 +70,7 @@
           "pattern": "^[0-9]{4}$"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-shiftedFrom": [
@@ -101,7 +101,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_IonizingRadiationJob = 1 (Yes); 10:1 says 'If no, go to question 10:2'.",
@@ -129,7 +129,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_IonizingRadiationJob = 1 (Yes); 10:1 says 'If no, go to question 10:2'.",
@@ -152,7 +152,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_IonizingRadiationJob = 1 (Yes); 10:1 says 'If no, go to question 10:2'.",
@@ -174,7 +174,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_IonizingRadiationJob = 1 (Yes); 10:1 says 'If no, go to question 10:2'.",
@@ -196,7 +196,7 @@
           "type": "string"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_string"
+          "$ref": "../defs.json#/$defs/missing_string"
         }
       ],
       "x-universe": "Only completed when R0_IonizingRadiationJob = 1 (Yes); 10:1 says 'If no, go to question 10:2'.",
@@ -219,7 +219,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_IonizingRadiationJob = 1 (Yes); 10:1 says 'If no, go to question 10:2'.",
@@ -253,7 +253,7 @@
           "title": "No"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-formerName": "Q10_2_1",
@@ -309,7 +309,7 @@
                 "type": "string"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-formerName": [
@@ -332,7 +332,7 @@
                 "pattern": "^[0-9]{4}$"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-shiftedFrom": [
@@ -348,7 +348,7 @@
                 "pattern": "^[0-9]{4}$"
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_string"
+                "$ref": "../defs.json#/$defs/missing_string"
               }
             ],
             "x-shiftedFrom": [
@@ -372,7 +372,7 @@
                 "maximum": 7
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -403,7 +403,7 @@
                 "maximum": 9
               },
               {
-                "$ref": "../../../defs.json#/$defs/missing_numeric"
+                "$ref": "../defs.json#/$defs/missing_numeric"
               }
             ],
             "x-formerName": [
@@ -446,7 +446,7 @@
           "title": "Flagged"
         },
         {
-          "$ref": "../../../defs.json#/$defs/missing_numeric"
+          "$ref": "../defs.json#/$defs/missing_numeric"
         }
       ],
       "x-universe": "Only completed when R0_NightWorkRecentTenYears = 1 (Yes); 10:2 says 'If yes, please fill in details for each job'.",
