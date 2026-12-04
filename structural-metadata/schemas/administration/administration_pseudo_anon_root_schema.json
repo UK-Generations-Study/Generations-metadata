@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/tree/main/structural-metadata/schemas/administration/administration_pseudo_anon_root_schema.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/administration/administration_pseudo_anon_root_schema.json",
   "title": "Administrative event years and Study ID codes (pseudonymised)",
   "description": "Array of pseudonymised records. One element is one participant: the administrative events and the pseudo-anonymised ID codes side by side, joined on TCode.",
   "$comment": "All twelve codes are required together; TCode is declared in the administrative-events topic.",

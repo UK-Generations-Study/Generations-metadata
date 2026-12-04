@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/tree/main/structural-metadata/schemas/administration/sid_codes_pseudo_anon.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/administration/sid_codes_pseudo_anon.json",
   "title": "Study ID codes (pseudonymised)",
   "description": "The pseudo-anonymised ID codes of each participant, without the raw study ID or the date shifts.",
   "type": "object",

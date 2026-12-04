@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/tree/main/structural-metadata/schemas/linkage/defs.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/linkage/defs.json",
   "title": "Shared definitions for UK Generations Study cancer summary",
   "$defs": {
     "missing_numeric": {

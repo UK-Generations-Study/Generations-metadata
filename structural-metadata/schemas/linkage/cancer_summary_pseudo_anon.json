@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/tree/main/structural-metadata/schemas/linkage/cancer_summary_pseudo.json",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/linkage/cancer_summary_pseudo_anon.json",
   "title": "Cancer summary (pseudonymised)",
   "description": "Pseudonymised cancer summary: as the cancer summary, with the study identifier replaced by TCode, the tumour identifier left out and the diagnosis date shifted.",
   "type": "object",
@@ -79,7 +79,7 @@
           "maxLength": 4
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -92,7 +92,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -113,7 +113,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../defs.json#/$defs/missing_numeric"
+          "$ref": "defs.json#/$defs/missing_numeric"
         }
       ],
       "x-pii": false
@@ -126,7 +126,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -139,7 +139,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -152,7 +152,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -224,7 +224,7 @@
           "title": "Grade recorded without further specification"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -237,7 +237,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -258,7 +258,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../defs.json#/$defs/missing_numeric"
+          "$ref": "defs.json#/$defs/missing_numeric"
         }
       ],
       "x-pii": false
@@ -271,7 +271,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -291,7 +291,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../defs.json#/$defs/missing_numeric"
+          "$ref": "defs.json#/$defs/missing_numeric"
         }
       ],
       "x-pii": false
@@ -304,7 +304,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -324,7 +324,7 @@
           "minimum": 0
         },
         {
-          "$ref": "../defs.json#/$defs/missing_numeric"
+          "$ref": "defs.json#/$defs/missing_numeric"
         }
       ],
       "x-pii": false
@@ -337,7 +337,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -823,7 +823,7 @@
           "x-value-kind": "sentinel"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -836,7 +836,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -874,7 +874,7 @@
           "x-value-kind": "sentinel"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -887,7 +887,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -925,7 +925,7 @@
           "x-value-kind": "sentinel"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -938,7 +938,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -976,7 +976,7 @@
           "x-value-kind": "sentinel"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -989,7 +989,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1028,7 +1028,7 @@
           "x-value-kind": "sentinel"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1046,7 +1046,7 @@
           "maximum": 100
         },
         {
-          "$ref": "../defs.json#/$defs/missing_numeric"
+          "$ref": "defs.json#/$defs/missing_numeric"
         }
       ],
       "x-pii": false
@@ -1080,7 +1080,7 @@
           "x-value-kind": "sentinel"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1093,7 +1093,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1140,7 +1140,7 @@
           "x-value-kind": "sentinel"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1182,7 +1182,7 @@
           "x-value-kind": "sentinel"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1195,7 +1195,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1214,7 +1214,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1227,7 +1227,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1246,7 +1246,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1259,7 +1259,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1278,7 +1278,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1291,7 +1291,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
@@ -1308,7 +1308,7 @@
           "minimum": 1
         },
         {
-          "$ref": "../defs.json#/$defs/missing_numeric"
+          "$ref": "defs.json#/$defs/missing_numeric"
         }
       ],
       "x-pii": false
@@ -1325,7 +1325,7 @@
           "minimum": 1
         },
         {
-          "$ref": "../defs.json#/$defs/missing_numeric"
+          "$ref": "defs.json#/$defs/missing_numeric"
         }
       ],
       "x-pii": false
@@ -1352,7 +1352,7 @@
           "type": "string"
         },
         {
-          "$ref": "../defs.json#/$defs/missing_string"
+          "$ref": "defs.json#/$defs/missing_string"
         }
       ],
       "x-pii": false
