@@ -1,0 +1,1573 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/linkage/cancer_summary_pseudo_anon.json",
+  "title": "Cancer summary (pseudonymised)",
+  "description": "Pseudonymised cancer summary: as the cancer summary, with the study identifier replaced by TCode, the tumour identifier left out and the diagnosis date shifted.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "T code (RDS work)",
+      "description": "Pseudo-anonymised ID for RDS datasets.",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-pii": false
+    },
+    "S_TCode": {
+      "title": "Source of T code",
+      "description": "Source from which TCode is selected in the target dataset.",
+      "type": "string",
+      "x-pii": false
+    },
+    "DIAGNOSIS_DATE_SHIFTED": {
+      "title": "Diagnosis date (shifted)",
+      "description": "Best estimate of the tumour diagnosis date-time (YYYY-MM-DDTHH:MM:SSZ) per tumour, shifted by a random shift from the SIDCodes table in the Mailing database to pseudonymise it.",
+      "type": "string",
+      "format": "date-time",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.DIAGNOSIS_DATE",
+          "FlaggingCancers.DIAGNOSIS_DATE",
+          "HistoPath_BrCa.DIAGNOSIS_DATE",
+          "HistoPath_OvCa.DIAGNOSIS_DATE",
+          "Mailing.SIDCodes.Random"
+        ]
+      },
+      "x-pii": false
+    },
+    "S_DIAGNOSIS_DATE_SHIFTED": {
+      "title": "Source of shifted diagnosis date",
+      "description": "Source from which shifted Diagnosis Date is selected in the target dataset.",
+      "type": "string",
+      "x-pii": false
+    },
+    "DIAGNOSIS_YEAR": {
+      "title": "Diagnosis year",
+      "description": "Best estimate of the tumour diagnosis year: the real year, calculated separately for each tumour from its diagnosis date (DIAGNOSIS_DATE).",
+      "type": "integer",
+      "minimum": 1900,
+      "x-pii": false
+    },
+    "AGE_AT_DIAGNOSIS": {
+      "title": "Age at diagnosis (years)",
+      "description": "Age of the participant in whole years when diagnosed with the tumour, calculated separately for each tumour from the date of birth in the People table and that tumour's DIAGNOSIS_DATE: floor((DIAGNOSIS_DATE - DOB) / 365.25), with DOB = DATEFROMPARTS(DOBYear, DOBMonth, DOBDay) cast as a date.",
+      "x-provenance": {
+        "default": [
+          "Mailing.People.DOBYear",
+          "Mailing.People.DOBMonth",
+          "Mailing.People.DOBDay",
+          "DIAGNOSIS_DATE"
+        ]
+      },
+      "type": "integer",
+      "minimum": 0,
+      "x-pii": false
+    },
+    "ICD_CODE": {
+      "title": "Tumour site (ICD-10 code)",
+      "description": "Primary ICD-10-O2 site code (4-character) describing the site of origin of the neoplasm, per tumour . Source priority: 1) CancerRegistry.SITE_ICD10_O2 (\"Describes site of origin of the neoplasm\"); 2) FlaggingCancers.CancerICD (\"Cancer ICD code\"); 3) derived in the pathology report data (HistoPath_BrCa, HistoPath_OvCa) to link tumours across sources. The code is used as provided by the source, without recoding. ICD-9 codes are converted to ICD-10 using https://seer.cancer.gov/tools/conversion/2022/ICD9CM%20to%20ICD10CM.FY2023.11.18.22.pdf (last accessed 23/10/2025).",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.SITE_ICD10_O2",
+          "FlaggingCancers.CancerICD",
+          "HistoPath_BrCa.ICD_CODE",
+          "HistoPath_OvCa.ICD_CODE"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 4
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_ICD_CODE": {
+      "title": "Source of tumour site (ICD-10 code)",
+      "description": "Source from which ICD Code is selected in the target dataset. It will be one of the sources from x-provenance for ICD_CODE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "MORPH_CODE": {
+      "title": "Morphology code (ICD-O)",
+      "description": "ICD-O morphology code describing the histological type and behaviour of the tumour, per tumour, stored exactly as provided by the source (no recoding). Source priority: 1) CancerRegistry.HISTOLOGY_CODED; 2) FlaggingCancers.Histology; 3) HistoPath_BrCa.ICDMorphologyCode. Renamed to MORPH_CODE to link across sources.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.MORPH_CODE",
+          "FlaggingCancers.MORPH_CODE",
+          "HistoPath_BrCa.MORPH_CODE"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_MORPH_CODE": {
+      "title": "Source of morphology code (ICD-O)",
+      "description": "Source from which ICD Morph Code is selected in the target dataset. It will be one of the sources from x-provenance for MORPH_CODE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "CANCER_SITE": {
+      "title": "Cancer site",
+      "description": "Text description of the anatomical site, derived from ICD_CODE (ICD-10) as per the IARC standards; the ICD codes are grouped into sites (e.g. breast and ovarian). Reference: https://icd.who.int/browse10/2019/en#/II (last accessed 09/10/2025).",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "GROUPED_SITE": {
+      "title": "Grouped cancer site (GLOBOCAN 2020)",
+      "description": "Combined site for cancers as per the GLOBOCAN 2020 database, using ICD-10 codes C00-C97 (reference: https://pubmed.ncbi.nlm.nih.gov/33538338/, last accessed 17/11/2025), with 3 additional groups for in-situ, benign and unknown tumours.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "GRADE": {
+      "title": "Tumour grade",
+      "description": "Tumour histological grade, harmonised to Cancer Registry coding; registry values take precedence when present. Source priority: 1) CancerRegistry.GRADE (registry codes kept exactly: GX, G0-G7, GL/GH/GI/G); 2) breast: HistoPath_BrCa.InvasiveGrade mapped 1 to G1, 2 to G2, 3 to G3, or, if InvasiveGrade is missing, HistoPath_BrCa.ISGrade (in situ low, intermediate and high mapped to GL, GI and GH); 3) ovarian: HistoPath_OvCa.Grade_I_II_III mapped I to G1, II to G2, III to G3.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.GRADE",
+          "HistoPath_BrCa.InvasiveGrade",
+          "HistoPath_BrCa.ISGrade",
+          "HistoPath_OvCa.Grade_I_II_III"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": "GX",
+          "title": "Grade cannot be assessed",
+          "description": "Grade of differentiation is not appropriate or cannot be assessed.",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "G0",
+          "title": "Borderline malignancy"
+        },
+        {
+          "const": "G1",
+          "title": "Well differentiated"
+        },
+        {
+          "const": "G2",
+          "title": "Moderately differentiated"
+        },
+        {
+          "const": "G3",
+          "title": "Poorly differentiated"
+        },
+        {
+          "const": "G4",
+          "title": "Undifferentiated / anaplastic"
+        },
+        {
+          "const": "G5",
+          "title": "T Cell"
+        },
+        {
+          "const": "G6",
+          "title": "B Cell"
+        },
+        {
+          "const": "G7",
+          "title": "Null cell"
+        },
+        {
+          "const": "GL",
+          "title": "Low"
+        },
+        {
+          "const": "GH",
+          "title": "High"
+        },
+        {
+          "const": "GI",
+          "title": "Intermediate"
+        },
+        {
+          "const": "G",
+          "title": "Grade recorded without further specification"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_GRADE": {
+      "title": "Source of tumour grade",
+      "description": "Source from which Grade is selected in the target dataset. It will be one of the sources from x-provenance for GRADE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "TUMOUR_SIZE": {
+      "title": "Tumour size (mm)",
+      "description": "Largest tumour dimension in millimetres, harmonised to Cancer Registry coding. Source priority: 1) CancerRegistry.TUMOURSIZE (registry values take precedence; numeric size only, missing if text or ambiguous); 2) breast pathology: HistoPath_BrCa.SizeInvasiveTumour, or HistoPath_BrCa.SizeDCISOnly if the invasive size is missing and the tumour is DCIS only.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.TUMOURSIZE",
+          "HistoPath_BrCa.SizeInvasiveTumour",
+          "HistoPath_BrCa.SizeDCISOnly"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_TUMOUR_SIZE": {
+      "title": "Source of tumour size (mm)",
+      "description": "Source from which size of the tumour is selected in the target dataset. It will be one of the sources from x-provenance for TUMOUR_SIZE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "NODES_TOTAL": {
+      "title": "Lymph nodes examined",
+      "description": "Total number of local and regional lymph nodes examined, per tumour. Source priority: 1) CancerRegistry.NODESEXCISED (\"number of local and regional nodes examined\"); 2) breast pathology: HistoPath_BrCa.AxillaryNodesTotal + HistoPath_BrCa.OtherNodesTotal (a missing component counts as 0 only if at least one component is present). Ovarian pathology does not provide node counts.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.NODESEXCISED",
+          "HistoPath_BrCa.NodesTotal"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_NODES_TOTAL": {
+      "title": "Source of lymph nodes examined",
+      "description": "Source from which total nodes are selected in the target dataset. It will be one of the sources from x-provenance for NODES_TOTAL.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "NODES_POSITIVE": {
+      "title": "Lymph nodes positive",
+      "description": "Number of local and regional lymph nodes positive for metastasis, per tumour . Source priority: 1) CancerRegistry.NODESINVOLVED (\"number of local and regional nodes reported as being positive\"); 2) breast pathology: HistoPath_BrCa.AxillaryNodesPositive + HistoPath_BrCa.OtherNodesPositive (a missing component counts as 0 only if at least one component is present). Ovarian pathology does not provide node counts.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.NODESINVOLVED",
+          "HistoPath_BrCa.NodesPositive"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_NODES_POSITIVE": {
+      "title": "Source of lymph nodes positive",
+      "description": "Source from which positive nodes are selected in the target dataset. It will be one of the sources from x-provenance for NODES_POSITIVE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "STAGE": {
+      "title": "Tumour stage",
+      "description": "Best tumour stage at diagnosis, harmonised to Cancer Registry coding; registry stage takes precedence when available and all values are expressed in the registry coding system. Source priority: 1) CancerRegistry.STAGE_BEST; 2) pathology staging mapped to the registry stage format: breast HistoPath_BrCa.Stage (derived from Tstage, Nstage and Mstage), ovarian HistoPath_OvCa.Stage_FIGO.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.STAGE_BEST",
+          "HistoPath_BrCa.Stage",
+          "HistoPath_OvCa.Stage_FIGO"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": "0",
+          "title": "0 (stage 0)"
+        },
+        {
+          "const": "0A",
+          "title": "0A (stage 0)"
+        },
+        {
+          "const": "0B",
+          "title": "0B (stage 0)"
+        },
+        {
+          "const": "0C",
+          "title": "0C (stage 0)"
+        },
+        {
+          "const": "0IS",
+          "title": "0IS (stage 0)"
+        },
+        {
+          "const": "1",
+          "title": "1 (stage 1)"
+        },
+        {
+          "const": "1C3",
+          "title": "1C3 (stage 1)"
+        },
+        {
+          "const": "1A",
+          "title": "1A (stage 1)"
+        },
+        {
+          "const": "1A1",
+          "title": "1A1 (stage 1)"
+        },
+        {
+          "const": "1A2",
+          "title": "1A2 (stage 1)"
+        },
+        {
+          "const": "1A3",
+          "title": "1A3 (stage 1)"
+        },
+        {
+          "const": "1AE",
+          "title": "1AE (stage 1)"
+        },
+        {
+          "const": "1AES",
+          "title": "1AES (stage 1)"
+        },
+        {
+          "const": "1AEX",
+          "title": "1AEX (stage 1)"
+        },
+        {
+          "const": "1AEXS",
+          "title": "1AEXS (stage 1)"
+        },
+        {
+          "const": "1AS",
+          "title": "1AS (stage 1)"
+        },
+        {
+          "const": "1AX",
+          "title": "1AX (stage 1)"
+        },
+        {
+          "const": "1B",
+          "title": "1B (stage 1)"
+        },
+        {
+          "const": "1B1",
+          "title": "1B1 (stage 1)"
+        },
+        {
+          "const": "1B2",
+          "title": "1B2 (stage 1)"
+        },
+        {
+          "const": "1BE",
+          "title": "1BE (stage 1)"
+        },
+        {
+          "const": "1BES",
+          "title": "1BES (stage 1)"
+        },
+        {
+          "const": "1BEX",
+          "title": "1BEX (stage 1)"
+        },
+        {
+          "const": "1BS",
+          "title": "1BS (stage 1)"
+        },
+        {
+          "const": "1BX",
+          "title": "1BX (stage 1)"
+        },
+        {
+          "const": "1C",
+          "title": "1C (stage 1)"
+        },
+        {
+          "const": "1C1",
+          "title": "1C1 (stage 1)"
+        },
+        {
+          "const": "1C2",
+          "title": "1C2 (stage 1)"
+        },
+        {
+          "const": "1E",
+          "title": "1E (stage 1)"
+        },
+        {
+          "const": "1ES",
+          "title": "1ES (stage 1)"
+        },
+        {
+          "const": "1EX",
+          "title": "1EX (stage 1)"
+        },
+        {
+          "const": "1S",
+          "title": "1S (stage 1)"
+        },
+        {
+          "const": "1X",
+          "title": "1X (stage 1)"
+        },
+        {
+          "const": "1XS",
+          "title": "1XS (stage 1)"
+        },
+        {
+          "const": "2",
+          "title": "2 (stage 2)"
+        },
+        {
+          "const": "2A",
+          "title": "2A (stage 2)"
+        },
+        {
+          "const": "2A1",
+          "title": "2A1 (stage 2)"
+        },
+        {
+          "const": "2A2",
+          "title": "2A2 (stage 2)"
+        },
+        {
+          "const": "2AE",
+          "title": "2AE (stage 2)"
+        },
+        {
+          "const": "2AES",
+          "title": "2AES (stage 2)"
+        },
+        {
+          "const": "2AEX",
+          "title": "2AEX (stage 2)"
+        },
+        {
+          "const": "2AS",
+          "title": "2AS (stage 2)"
+        },
+        {
+          "const": "2AX",
+          "title": "2AX (stage 2)"
+        },
+        {
+          "const": "2B",
+          "title": "2B (stage 2)"
+        },
+        {
+          "const": "2BE",
+          "title": "2BE (stage 2)"
+        },
+        {
+          "const": "2BEX",
+          "title": "2BEX (stage 2)"
+        },
+        {
+          "const": "2BS",
+          "title": "2BS (stage 2)"
+        },
+        {
+          "const": "2BX",
+          "title": "2BX (stage 2)"
+        },
+        {
+          "const": "2C",
+          "title": "2C (stage 2)"
+        },
+        {
+          "const": "2E",
+          "title": "2E (stage 2)"
+        },
+        {
+          "const": "2ES",
+          "title": "2ES (stage 2)"
+        },
+        {
+          "const": "2EX",
+          "title": "2EX (stage 2)"
+        },
+        {
+          "const": "2S",
+          "title": "2S (stage 2)"
+        },
+        {
+          "const": "2X",
+          "title": "2X (stage 2)"
+        },
+        {
+          "const": "3",
+          "title": "3 (stage 3)"
+        },
+        {
+          "const": "3A",
+          "title": "3A (stage 3)"
+        },
+        {
+          "const": "3A1",
+          "title": "3A1 (stage 3)"
+        },
+        {
+          "const": "3A1i",
+          "title": "3A1i (stage 3)"
+        },
+        {
+          "const": "3A1ii",
+          "title": "3A1ii (stage 3)"
+        },
+        {
+          "const": "3A2",
+          "title": "3A2 (stage 3)"
+        },
+        {
+          "const": "3AE",
+          "title": "3AE (stage 3)"
+        },
+        {
+          "const": "3AES",
+          "title": "3AES (stage 3)"
+        },
+        {
+          "const": "3AEX",
+          "title": "3AEX (stage 3)"
+        },
+        {
+          "const": "3AS",
+          "title": "3AS (stage 3)"
+        },
+        {
+          "const": "3AX",
+          "title": "3AX (stage 3)"
+        },
+        {
+          "const": "3B",
+          "title": "3B (stage 3)"
+        },
+        {
+          "const": "3BE",
+          "title": "3BE (stage 3)"
+        },
+        {
+          "const": "3BES",
+          "title": "3BES (stage 3)"
+        },
+        {
+          "const": "3BEX",
+          "title": "3BEX (stage 3)"
+        },
+        {
+          "const": "3BEXS",
+          "title": "3BEXS (stage 3)"
+        },
+        {
+          "const": "3BS",
+          "title": "3BS (stage 3)"
+        },
+        {
+          "const": "3BX",
+          "title": "3BX (stage 3)"
+        },
+        {
+          "const": "3BXS",
+          "title": "3BXS (stage 3)"
+        },
+        {
+          "const": "3C",
+          "title": "3C (stage 3)"
+        },
+        {
+          "const": "3C1",
+          "title": "3C1 (stage 3)"
+        },
+        {
+          "const": "3C2",
+          "title": "3C2 (stage 3)"
+        },
+        {
+          "const": "3D",
+          "title": "3D (stage 3)"
+        },
+        {
+          "const": "3E",
+          "title": "3E (stage 3)"
+        },
+        {
+          "const": "3ES",
+          "title": "3ES (stage 3)"
+        },
+        {
+          "const": "3EX",
+          "title": "3EX (stage 3)"
+        },
+        {
+          "const": "3S",
+          "title": "3S (stage 3)"
+        },
+        {
+          "const": "3X",
+          "title": "3X (stage 3)"
+        },
+        {
+          "const": "3XS",
+          "title": "3XS (stage 3)"
+        },
+        {
+          "const": "4",
+          "title": "4 (stage 4)"
+        },
+        {
+          "const": "4A",
+          "title": "4A (stage 4)"
+        },
+        {
+          "const": "4AE",
+          "title": "4AE (stage 4)"
+        },
+        {
+          "const": "4AES",
+          "title": "4AES (stage 4)"
+        },
+        {
+          "const": "4AEX",
+          "title": "4AEX (stage 4)"
+        },
+        {
+          "const": "4AEXS",
+          "title": "4AEXS (stage 4)"
+        },
+        {
+          "const": "4AS",
+          "title": "4AS (stage 4)"
+        },
+        {
+          "const": "4AX",
+          "title": "4AX (stage 4)"
+        },
+        {
+          "const": "4AXS",
+          "title": "4AXS (stage 4)"
+        },
+        {
+          "const": "4B",
+          "title": "4B (stage 4)"
+        },
+        {
+          "const": "4BE",
+          "title": "4BE (stage 4)"
+        },
+        {
+          "const": "4BES",
+          "title": "4BES (stage 4)"
+        },
+        {
+          "const": "4BEX",
+          "title": "4BEX (stage 4)"
+        },
+        {
+          "const": "4BEXS",
+          "title": "4BEXS (stage 4)"
+        },
+        {
+          "const": "4BS",
+          "title": "4BS (stage 4)"
+        },
+        {
+          "const": "4BX",
+          "title": "4BX (stage 4)"
+        },
+        {
+          "const": "4BXS",
+          "title": "4BXS (stage 4)"
+        },
+        {
+          "const": "4C",
+          "title": "4C (stage 4)"
+        },
+        {
+          "const": "4E",
+          "title": "4E (stage 4)"
+        },
+        {
+          "const": "4ES",
+          "title": "4ES (stage 4)"
+        },
+        {
+          "const": "4EX",
+          "title": "4EX (stage 4)"
+        },
+        {
+          "const": "4EXS",
+          "title": "4EXS (stage 4)"
+        },
+        {
+          "const": "4S",
+          "title": "4S (stage 4)"
+        },
+        {
+          "const": "4X",
+          "title": "4X (stage 4)"
+        },
+        {
+          "const": "A",
+          "title": "RaiBinet stage"
+        },
+        {
+          "const": "B",
+          "title": "RaiBinet stage"
+        },
+        {
+          "const": "C",
+          "title": "RaiBinet stage"
+        },
+        {
+          "const": "5",
+          "title": "Outdated or invalid code"
+        },
+        {
+          "const": "6",
+          "title": "Not stageable",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "NA",
+          "title": "Insufficient information",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "?",
+          "title": "Insufficient information",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "U",
+          "title": "Unstageable",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "X",
+          "title": "Not staged",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_STAGE": {
+      "title": "Source of tumour stage",
+      "description": "Source from which Stage is selected in the target dataset. It will be one of the sources from x-provenance for STAGE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "ER_STATUS": {
+      "title": "Oestrogen receptor status",
+      "description": "Oestrogen receptor (ER) status, breast tumours only, harmonised to Cancer Registry coding; registry values take precedence when available. Source priority: 1) CancerRegistry.ER_STATUS (registry codes P/N/B/X/U kept); 2) HistoPath_BrCa.ER_Status (NP mapped to X; P/N kept; borderline, if present, mapped to B).",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.ER_STATUS",
+          "HistoPath_BrCa.ER_Status"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": "N",
+          "title": "Negative"
+        },
+        {
+          "const": "P",
+          "title": "Positive"
+        },
+        {
+          "const": "X",
+          "title": "Not Performed",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "B",
+          "title": "Borderline"
+        },
+        {
+          "const": "U",
+          "title": "Unknown",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_ER_STATUS": {
+      "title": "Source of oestrogen receptor status",
+      "description": "Source from which ER Status is selected in the target dataset. It will be one of the sources from x-provenance for ER_STATUS.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "PR_STATUS": {
+      "title": "Progesterone receptor status",
+      "description": "Progesterone receptor (PR) status, breast tumours only, harmonised to Cancer Registry coding; registry values take precedence when available. Source priority: 1) CancerRegistry.PR_STATUS (registry codes P/N/B/X/U kept); 2) HistoPath_BrCa.PR_Status (NP mapped to X; P/N kept; borderline, if present, mapped to B).",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.PR_STATUS",
+          "HistoPath_BrCa.PR_Status"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": "N",
+          "title": "Negative"
+        },
+        {
+          "const": "P",
+          "title": "Positive"
+        },
+        {
+          "const": "X",
+          "title": "Not Performed",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "B",
+          "title": "Borderline"
+        },
+        {
+          "const": "U",
+          "title": "Unknown",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_PR_STATUS": {
+      "title": "Source of progesterone receptor status",
+      "description": "Source from which PR Status is selected in the target dataset. It will be one of the sources from x-provenance for PR_STATUS.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "HER2_STATUS": {
+      "title": "HER2 status",
+      "description": "HER2 receptor status, breast tumours only, harmonised to Cancer Registry coding; registry values take precedence when available. Source priority: 1) CancerRegistry.HER2_STATUS (registry codes P/N/B/X/U kept); 2) HistoPath_BrCa.HER2_Status (NP mapped to X; P/N/B kept). If both IHC and FISH are available in pathology, the definitive integrated result is used.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.HER2_STATUS",
+          "HistoPath_BrCa.HER2_Status"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": "N",
+          "title": "Negative"
+        },
+        {
+          "const": "P",
+          "title": "Positive"
+        },
+        {
+          "const": "X",
+          "title": "Not Performed",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "B",
+          "title": "Borderline"
+        },
+        {
+          "const": "U",
+          "title": "Unknown",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_HER2_STATUS": {
+      "title": "Source of HER2 status",
+      "description": "Source from which HER2 Status is selected in the target dataset. It will be one of the sources from x-provenance for HER2_STATUS.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "HER2_FISH": {
+      "title": "HER2 FISH test",
+      "description": "Fluorescence in situ hybridisation (FISH) test for HER2 as reported in the breast cancer histopathology report (HistoPath_BrCa.HER2_FISH).",
+      "x-provenance": {
+        "default": "HistoPath_BrCa.HER2_FISH"
+      },
+      "oneOf": [
+        {
+          "const": "A",
+          "title": "Amplified",
+          "description": "If the HER2 FISH/ISH test result/significance is described as Amplified in the report."
+        },
+        {
+          "const": "N",
+          "title": "Non-amplified",
+          "description": "If the HER2 FISH/ISH test result/significance is described as Non-Amplified in the report."
+        },
+        {
+          "const": "POS",
+          "title": "Positive",
+          "description": "If the HER2 FISH/ISH test result/significance is described as Positive in the report."
+        },
+        {
+          "const": "NEG",
+          "title": "Negative or normal",
+          "description": "If the HER2 FISH/ISH test result/significance is described as Negative or Normal in the report."
+        },
+        {
+          "const": "NP",
+          "title": "Not performed",
+          "description": "If the HER2 FISH/ISH test is explicitly specified as Not Performed in the report.",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "Ki67": {
+      "title": "Ki67 proliferation index (%)",
+      "description": "Ki67 proliferation index: percentage of tumour nuclei positive, breast only, recorded as a whole number from 1 to 100 without the % sign. Source: HistoPath_BrCa.Ki67 only, stored as reported; missing if not reported. One value per tumour .",
+      "x-provenance": {
+        "default": "HistoPath_BrCa.Ki67"
+      },
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-pii": false
+    },
+    "SCREEN_DETECTED": {
+      "title": "Screen detected",
+      "description": "Whether the tumour was detected through a screening programme. Source priority: 1) CancerRegistry.SCREENDETECTED; 2) HistoPath_BrCa.ScreenDetected (Y/N kept, NK mapped to 9).",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.SCREENDETECTED",
+          "HistoPath_BrCa.ScreenDetected"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": "N",
+          "title": "No"
+        },
+        {
+          "const": "Y",
+          "title": "Yes"
+        },
+        {
+          "const": "8",
+          "title": "Not applicable",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "9",
+          "title": "Not known",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_SCREEN_DETECTED": {
+      "title": "Source of screen detected",
+      "description": "Source from which screen detection value is selected in the target dataset. It will be one of the sources from x-provenance for SCREEN_DETECTED.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "SCREENINGSTATUSCOSD_CODE": {
+      "title": "Screening status (COSD code)",
+      "description": "Screening status code of the tumour, from CancerRegistry.SCREENINGSTATUSCOSD_CODE.",
+      "x-provenance": {
+        "default": "CancerRegistry.SCREENINGSTATUSCOSD_CODE"
+      },
+      "oneOf": [
+        {
+          "const": "1",
+          "title": "Screen-detected"
+        },
+        {
+          "const": "2",
+          "title": "Interval Cancer"
+        },
+        {
+          "const": "4",
+          "title": "Lapsed Attender"
+        },
+        {
+          "const": "5",
+          "title": "Never Attended"
+        },
+        {
+          "const": "6",
+          "title": "Never Invited"
+        },
+        {
+          "const": "7",
+          "title": "Other"
+        },
+        {
+          "const": "9",
+          "title": "Not Known",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "NM",
+          "title": "Not Mapped",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "LATERALITY": {
+      "title": "Laterality",
+      "description": "Side of the body affected by the tumour, per tumour , harmonised to registry coding; registry values take precedence when available. Source priority: 1) CancerRegistry.LATERALITY (registry codes L, R, M, B, 8, 9 kept); 2) HistoPath_BrCa.Side (L/R kept, U mapped to 9). Renamed to LATERALITY to link across sources.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.LATERALITY",
+          "HistoPath_BrCa.LATERALITY"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": "L",
+          "title": "Left"
+        },
+        {
+          "const": "R",
+          "title": "Right"
+        },
+        {
+          "const": "M",
+          "title": "Midline"
+        },
+        {
+          "const": "B",
+          "title": "Bilateral"
+        },
+        {
+          "const": "8",
+          "title": "Not applicable",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "const": "9",
+          "title": "Not Known",
+          "x-value-kind": "sentinel"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_LATERALITY": {
+      "title": "Source of laterality",
+      "description": "Source from which laterality of the tumour is selected in the target dataset. It will be one of the sources from x-provenance for LATERALITY.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "T_STAGE": {
+      "title": "TNM T stage",
+      "description": "TNM T component: extent (size) of the primary tumour, per tumour , harmonised to Cancer Registry coding; registry values take precedence when available. Source priority: 1) CancerRegistry.T_BEST; 2) HistoPath_BrCa.Tstage.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.T_BEST",
+          "HistoPath_BrCa.Tstage"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_T_STAGE": {
+      "title": "Source of TNM T stage",
+      "description": "Source from which T Stage of the tumour is selected in the target dataset. It will be one of the sources from x-provenance for T_STAGE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "N_STAGE": {
+      "title": "TNM N stage",
+      "description": "TNM N component: lymph node staging, per tumour , harmonised to Cancer Registry coding; registry values take precedence when available. Source priority: 1) CancerRegistry.N_BEST; 2) HistoPath_BrCa.NStage. For ovarian cancers, use STAGE rather than TNM.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.N_BEST",
+          "HistoPath_BrCa.NStage"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_N_STAGE": {
+      "title": "Source of TNM N stage",
+      "description": "Source from which N Stage of the tumour is selected in the target dataset. It will be one of the sources from x-provenance for N_STAGE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "M_STAGE": {
+      "title": "TNM M stage",
+      "description": "TNM M component: distant metastasis staging, whether the cancer has spread to a different part of the body, per tumour , harmonised to Cancer Registry coding; registry values take precedence when available. Source priority: 1) CancerRegistry.M_BEST; 2) HistoPath_BrCa.MStage. For ovarian cancers, use STAGE rather than TNM.",
+      "x-provenance": {
+        "default": [
+          "CancerRegistry.M_BEST",
+          "HistoPath_BrCa.MStage"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "S_M_STAGE": {
+      "title": "Source of TNM M stage",
+      "description": "Source from which M Stage of the tumour is selected in the target dataset. It will be one of the sources from x-provenance for M_STAGE.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    },
+    "REPORT_COUNT": {
+      "title": "Pathology report number",
+      "description": "Pathology report identifier, coded sequentially from 1 to the number of pathology reports per individual (HistoPath_BrCa.ReportCount). The dataset has one row per tumour diagnostic episode, so a single report is considered; the field is carried to match the tissue blocks received as part of the pathology process.",
+      "x-provenance": {
+        "default": "HistoPath_BrCa.ReportCount"
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-pii": false
+    },
+    "TUMOUR_COUNT": {
+      "title": "Tumour focus number",
+      "description": "Tumour focus identifier, coded sequentially from 1 to the number of tumour foci per pathology report (HistoPath_BrCa.TumourCount); a tumour diagnosis episode may have more than one focus. The dataset has one row per tumour diagnostic episode, so only one focus is considered; the field is carried to match the tissue blocks received as part of the pathology process.",
+      "x-provenance": {
+        "default": "HistoPath_BrCa.TumourCount"
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-pii": false
+    },
+    "TUMOUR_KEY": {
+      "title": "Tumour key",
+      "description": "Identifier of the primary tumour per side (if applicable) per diagnosis episode. The derivation logic is in the ETL script (Generate_CaSummary.py).",
+      "type": "string",
+      "x-pii": false,
+      "x-role": "primary key"
+    },
+    "LAST_MODIFIED_TIME": {
+      "title": "Record last updated",
+      "description": "Timestamp (YYYY-MM-DDTHH:MM:SSZ) when this cancer summary record was last updated; set by the integration process, not sourced from clinical data.",
+      "type": "string",
+      "format": "date-time",
+      "x-pii": false
+    },
+    "COMMENTS": {
+      "title": "Comments",
+      "description": "Free-text notes about data integration decisions or anomalies for this tumour record.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "S_TCode",
+    "DIAGNOSIS_DATE_SHIFTED",
+    "S_DIAGNOSIS_DATE_SHIFTED",
+    "DIAGNOSIS_YEAR",
+    "AGE_AT_DIAGNOSIS",
+    "ICD_CODE",
+    "S_ICD_CODE",
+    "MORPH_CODE",
+    "S_MORPH_CODE",
+    "CANCER_SITE",
+    "GROUPED_SITE",
+    "GRADE",
+    "S_GRADE",
+    "TUMOUR_SIZE",
+    "S_TUMOUR_SIZE",
+    "NODES_TOTAL",
+    "S_NODES_TOTAL",
+    "NODES_POSITIVE",
+    "S_NODES_POSITIVE",
+    "STAGE",
+    "S_STAGE",
+    "ER_STATUS",
+    "S_ER_STATUS",
+    "PR_STATUS",
+    "S_PR_STATUS",
+    "HER2_STATUS",
+    "S_HER2_STATUS",
+    "HER2_FISH",
+    "Ki67",
+    "SCREEN_DETECTED",
+    "S_SCREEN_DETECTED",
+    "SCREENINGSTATUSCOSD_CODE",
+    "LATERALITY",
+    "S_LATERALITY",
+    "T_STAGE",
+    "S_T_STAGE",
+    "N_STAGE",
+    "S_N_STAGE",
+    "M_STAGE",
+    "S_M_STAGE",
+    "REPORT_COUNT",
+    "TUMOUR_COUNT",
+    "TUMOUR_KEY",
+    "LAST_MODIFIED_TIME",
+    "COMMENTS"
+  ],
+  "allOf": [
+    {
+      "$comment": "Receptor routing: a tumour whose ICD_CODE is not a breast code (C50, D05) has no ER, PR or HER2 status, HER2 FISH result or Ki67 index. The descriptions say \"breast tumours only\" and \"breast only\", and HER2_FISH and Ki67 come only from the breast histopathology reports.",
+      "if": {
+        "required": [
+          "ICD_CODE"
+        ],
+        "properties": {
+          "ICD_CODE": {
+            "not": {
+              "enum": [
+                 "C50"
+                ,"C500"
+                ,"C501"
+                ,"C502"
+                ,"C503"
+                ,"C504"
+                ,"C505"
+                ,"C506"
+                ,"C508"
+                ,"C509"
+                ,"C50R"
+                ,"D05"
+                ,"D050"
+                ,"D051"
+                ,"D057"
+                ,"D059"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ER_STATUS": {
+           "enum": [
+              "X",
+              "MISSING"
+            ]
+          },
+          "PR_STATUS": {
+            "enum": [
+              "X",
+              "MISSING"
+            ]
+          },
+          "HER2_STATUS": {
+            "enum": [
+              "X",
+              "MISSING"
+            ]
+          },
+          "HER2_FISH": {
+            "enum": [
+              "X",
+              "MISSING"
+            ]
+          },
+          "Ki67": {
+            "enum": [
+              -999,
+              "MISSING"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Nodes routing: when no lymph node was examined (NODES_TOTAL = 0), none is positive (NODES_POSITIVE is 0 or -999). Inferred by the agent; not stated in any source; confirm with the data steward.",
+      "if": {
+        "required": [
+          "NODES_TOTAL"
+        ],
+        "properties": {
+          "NODES_TOTAL": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "NODES_POSITIVE": {
+            "enum": [
+              0,
+              -999
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Screening routing: a screen-detected tumour (SCREENINGSTATUSCOSD_CODE = 1) is never recorded as not screen detected (SCREEN_DETECTED is Y, 9 or MISSING).",
+      "if": {
+        "required": [
+          "SCREENINGSTATUSCOSD_CODE"
+        ],
+        "properties": {
+          "SCREENINGSTATUSCOSD_CODE": {
+            "const": "1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "SCREEN_DETECTED": {
+            "enum": [
+              "Y",
+              "9",
+              "MISSING"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Screening routing: an interval cancer, lapsed attender, never attended or never invited (SCREENINGSTATUSCOSD_CODE = 2, 4, 5, 6) is never recorded as screen detected (SCREEN_DETECTED is N, 9 or MISSING).",
+      "if": {
+        "required": [
+          "SCREENINGSTATUSCOSD_CODE"
+        ],
+        "properties": {
+          "SCREENINGSTATUSCOSD_CODE": {
+            "enum": [
+              "2",
+              "4",
+              "5",
+              "6"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "SCREEN_DETECTED": {
+            "enum": [
+              "N",
+              "9",
+              "MISSING"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Site routing: with no ICD code (ICD_CODE = MISSING) there is no cancer site (CANCER_SITE = MISSING), as the site is derived from the ICD code. Inferred by the agent; not stated in any source; confirm with the data steward.",
+      "if": {
+        "required": [
+          "ICD_CODE"
+        ],
+        "properties": {
+          "ICD_CODE": {
+            "const": "MISSING"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "CANCER_SITE": {
+            "const": "MISSING"
+          }
+        }
+      }
+    }
+  ]
+}

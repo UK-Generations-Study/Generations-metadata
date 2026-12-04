@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/linkage/cancer_summary_pseudo_anon_root_schema.json",
+  "title": "Cancer summary (pseudonymised)",
+  "description": "Array of records. One element is one tumour diagnosis episode. Pseudonymised cancer summary: as the cancer summary, with the study identifier replaced by TCode, the tumour identifier left out and the diagnosis date shifted.",
+  "$comment": "TUMOUR_KEY unique across records",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "title": "Cancer summary (pseudonymised) record",
+    "allOf": [
+      {
+        "$ref": "cancer_summary_pseudo_anon.json"
+      }
+    ],
+    "unevaluatedProperties": false
+  },
+  "x-version": "1.2.0",
+  "x-dataVersion": "v20261124",
+  "x-schemaProvenance": {
+    "x-lastModified": "2026-12-04",
+    "x-repository": "https://github.com/UK-Generations-Study/Schema_and_Derivation_Utils",
+    "x-maintainer": "UK Generations Study"
+  }
+}
