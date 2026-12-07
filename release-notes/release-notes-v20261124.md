@@ -7,10 +7,10 @@
 
 | Table | Source folder | Schema version | Data version | Rows |
 |---|---|---|---|---|
-| Administrative event years and Study ID codes (pseudonymised) | `administration/` | 1.2.0 | v20261124 | [to confirm] |
-| Shifted follow-up dates (v8) for cancer incidence in whole cohort | `administration/` | 1.2.0 | v20261124 | [to confirm] |
-| Cancer summary (pseudonymised) | `linkage/` | 1.2.0 | v20261124 | [to confirm] |
-| R0 Questionnaire table (pseudonymised) | `questionnaires/R0/` | 1.2.0 | v20261124 | [to confirm] |
+| Administrative event years and Study ID codes (pseudonymised) | `administration/` | 1.2.0 | v20261124 | 113,766 |
+| Shifted follow-up dates (v8) for cancer incidence in whole cohort | `administration/` | 1.2.0 | v20261124 | 113,766 |
+| Cancer summary (pseudonymised) | `linkage/` | 1.2.0 | v20261124 | 40,004 |
+| R0 Questionnaire table (pseudonymised) | `questionnaires/R0/` | 1.2.0 | v20261124 | 113,766 |
 
 ## Changes since the previous release
 
