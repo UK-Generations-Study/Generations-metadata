@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/mammograms_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Mammograms (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from mammograms.json containing Participant's most recent mammogram since the recruitment questionnaire.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_Mammogram": {
+      "title": "Had a mammogram since recruitment",
+      "description": "Whether the participant has had a mammogram (breast X-ray) since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 203",
+          "S02:Source question (5:1) Since 1st January 20XX, have you had a mammogram?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q5_1_1",
+      "x-questionID": 1101,
+      "x-pii": false
+    },
+    "R2_MammogramScreening": {
+      "title": "Most recent mammogram was for screening",
+      "description": "Whether the most recent mammogram was for screening.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 204",
+          "S02:Source question (5:2) Was your most recent mammogram for screening?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_Mammogram = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q5_2_1",
+      "x-questionID": 1104,
+      "x-pii": false
+    },
+    "R2_Mammogram_Date_Shifted": {
+      "title": "R2_Mammogram_Date_Shifted (date shifted for pseudonymisation)",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-shiftedFrom": [
+        "R2_Mammogram_Year"
+      ],
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_Mammogram",
+    "R2_MammogramScreening",
+    "R2_Mammogram_Date_Shifted"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R006: the form says '5.2 If yes, please give details of the mammogram you had most recently'. When the participant answers No to having had a mammogram (R2_Mammogram), whether it was for screening, its year, hospital and town are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (5:2) Since 1st January 20XX, have you had a mammogram?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_Mammogram"
+        ],
+        "properties": {
+          "R2_Mammogram": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_MammogramScreening": {
+            "const": -999
+          },
+          "R2_Mammogram_Date_Shifted": {
+            "const": "MISSING"
+          }
+        }
+      }
+    }
+  ]
+}

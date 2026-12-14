@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R1/general_information_pseudo_anon.json",
+  "title": "R1_QUESTIONNAIRE — General Information (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from general_information.json containing Participant's name, address, date of birth, country of birth and contact telephone number as confirmed in the first follow-up questionnaire.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R1_InfoCorrect": {
+      "title": "Name and address on the letter are correct",
+      "description": "Whether the participant confirms that the name and address on the covering letter are correct (Yes/No). If No, the correct details are given in the name and address fields.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 2",
+          "S02:Source question (1) i) Is your name and address on the letter correct?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2,
+        "0": 10
+      },
+      "x-formerName": "InfoCorrect_1",
+      "x-questionID": 45,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R1_InfoCorrect"
+  ]
+}

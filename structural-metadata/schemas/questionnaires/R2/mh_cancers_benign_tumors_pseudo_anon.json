@@ -1,0 +1,818 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/mh_cancers_benign_tumors_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Medical History of Cancers or Benign Tumors (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from mh_cancers_benign_tumors.json containing Participant's other (non-breast) cancers or benign tumours, drug treatments for cancer and radiotherapy since the recruitment questionnaire.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_OtherCancerBenignTumor": {
+      "title": "Diagnosed with another cancer or benign tumour",
+      "description": "Whether the participant was diagnosed with this other (non-breast) cancer or benign tumour.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 284",
+          "S02:Source question (6:1) Since 1st January 20XX, have you been diagnosed with any other type of cancer, or a benign tumour (other than in the breasts), including leukaemia, Hodgkin’s disease or other lymphoma?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q6_1_1_1",
+      "x-questionID": 1400,
+      "x-pii": false
+    },
+    "OtherCancersBenignTumors": {
+      "title": "Details of each other cancer or tumour",
+      "description": "Other (non-breast) cancers or benign tumours diagnosed since the recruitment questionnaire (one entry each).",
+      "x-provenance": {
+        "default": "S01:ArrayDef row 7",
+        "minItems": "S01:ArrayDef row 7",
+        "maxItems": "S01:ArrayDef row 7"
+      },
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "R2_OtherCancerBenignTumors_Num": {
+            "x-role": "entity key",
+            "title": "Which other cancer or benign tumour this entry refers to (1st to 3rd)",
+            "x-provenance": {
+              "default": "S01:ArrayDef row 7"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3,
+            "x-pii": false
+          },
+          "R2_OtherCancerDiagnosis_Date_Shifted": {
+            "title": "R2_OtherCancerDiagnosis_Date_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R2_OtherCancerDiagnosisMonth",
+              "R2_OtherCancerDiagnosisYear"
+            ],
+            "x-pii": false
+          },
+          "R2_OtherCancerBodyPart": {
+            "title": "Part of the body affected",
+            "description": "Body site affected by this other (non-breast) cancer or benign tumour, as described by the participant.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 287",
+                "S02:Source question (6:1) Part of the body affected by cancer (other than in the breasts)/benign tumour"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Ovary(s)"
+              },
+              {
+                "const": 2,
+                "title": "Skin"
+              },
+              {
+                "const": 3,
+                "title": "Cervix"
+              },
+              {
+                "const": 4,
+                "title": "Uterus(womb)"
+              },
+              {
+                "const": 5,
+                "title": "Colon or rectum (large bowel)"
+              },
+              {
+                "const": 6,
+                "title": "Thyroid"
+              },
+              {
+                "const": 7,
+                "title": "Other"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only completed when R2_OtherCancerBenignTumor = 1 (Yes).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 10200,
+              "2": 10201,
+              "3": 10202,
+              "4": 10203,
+              "5": 10204,
+              "6": 10205,
+              "7": 13
+            },
+            "x-formerName": [
+              "Q6_1_4_1",
+              "R2otherca_part2",
+              "R2otherca_part3"
+            ],
+            "x-questionID": 1403,
+            "x-pii": false
+          },
+          "R2_OtherCancerBodyPartOther": {
+            "title": "Other body part, written in",
+            "description": "Other part of the body affected, written in.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 288",
+                "S02:Source question (6:1) Specify the other part of the body affected by cancer (other than in the breasts)/benign tumour"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-universe": "Only completed when R2_OtherCancerBodyPart = 7 (Other).",
+            "x-formerName": [
+              "Q6_1_5",
+              "R2otherca_otherpart2",
+              "R2otherca_otherpart3"
+            ],
+            "x-questionID": 10401,
+            "x-pii": false
+          },
+          "R2_OtherCancerType": {
+            "title": "Type of cancer or benign tumour",
+            "description": "Type of cancer or benign tumour for this other (non-breast) diagnosis, as described by the participant.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 289",
+                "S02:Source question (6:1) What type of cancer (other than in the breasts)/benign tumour was it?"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Cancer"
+              },
+              {
+                "const": 2,
+                "title": "Hodgkin's disease"
+              },
+              {
+                "const": 3,
+                "title": "Non-Hodgkin's lymphoma"
+              },
+              {
+                "const": 4,
+                "title": "Basal cell carcinoma (bcc; rodent ulcer)"
+              },
+              {
+                "const": 5,
+                "title": "Leukaemia"
+              },
+              {
+                "const": 6,
+                "title": "Malignant melanoma"
+              },
+              {
+                "const": 7,
+                "title": "Squamous cell carcinoma"
+              },
+              {
+                "const": 8,
+                "title": "Benign tumour"
+              },
+              {
+                "const": 9,
+                "title": "Cancer in-situ"
+              },
+              {
+                "const": 10,
+                "title": "Other"
+              },
+              {
+                "$ref": "../defs.json#/$defs/dont_know",
+                "$comment": "local code 11 (Don't know) recoded by the ETL sentinel step"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only completed when R2_OtherCancerBenignTumor = 1 (Yes).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 10206,
+              "2": 1264,
+              "3": 1265,
+              "4": 10207,
+              "5": 1266,
+              "6": 1262,
+              "7": 10208,
+              "8": 10209,
+              "9": 10210,
+              "10": 13,
+              "-888": 3
+            },
+            "x-formerName": [
+              "Q6_1_6_1",
+              "R2otherca_type2",
+              "R2otherca_type3"
+            ],
+            "x-questionID": 1404,
+            "x-pii": false
+          },
+          "R2_OtherCancerTypeOther": {
+            "title": "Other cancer type, written in",
+            "description": "Other type of cancer or tumour, written in.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 290",
+                "S02:Source question (6:1) Specify other type of cancer (other than in the breasts)/benign tumour (other than breast)"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-universe": "Only completed when R2_OtherCancerType = 10 (Other).",
+            "x-formerName": [
+              "Q6_1_7",
+              "R2otherca_othertype2",
+              "R2otherca_othertype3"
+            ],
+            "x-questionID": 10402,
+            "x-pii": false
+          }
+        },
+        "required": [
+          "R2_OtherCancerBenignTumors_Num",
+          "R2_OtherCancerDiagnosis_Date_Shifted",
+          "R2_OtherCancerBodyPart",
+          "R2_OtherCancerBodyPartOther",
+          "R2_OtherCancerType",
+          "R2_OtherCancerTypeOther"
+        ],
+        "additionalProperties": false
+      },
+      "x-pii": false,
+      "x-universe": "Only completed when R2_OtherCancerBenignTumor = 1 (Yes)."
+    },
+    "R2_MoreNonBreastCancers": {
+      "title": "More than 1 non-breast cancer or tumour",
+      "description": "Flag indicating the participant has had more than one non-breast cancer/benign tumour diagnosis.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 295",
+          "S02:Source question (6:1) If you have been diagnosed with a non-breast cancer or tumour more than once since 1st January 20XX, please cross this box"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_OtherCancerBenignTumor = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 1206
+      },
+      "x-formerName": "Q6_1_more",
+      "x-questionID": 1407,
+      "x-pii": false
+    },
+    "R2_TamoxifenUse": {
+      "title": "Treated with tamoxifen",
+      "description": "Whether the participant has been treated with tamoxifen since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 312",
+          "S02:Source question (6:2) Since 1st January 20XX, have you been treated with Tamoxifen?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q6_2_1_1",
+      "x-questionID": 1744,
+      "x-pii": false
+    },
+    "R2_RaloxifeneUse": {
+      "title": "Treated with raloxifene",
+      "description": "Whether the participant has been treated with raloxifene since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 313",
+          "S02:Source question (6:2) Since 1st January 20XX, have you been treated with Raloxifene?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q6_2_2_1",
+      "x-questionID": 1745,
+      "x-pii": false
+    },
+    "R2_OtherCancerDrugUse": {
+      "title": "Had other drug treatment for cancer",
+      "description": "Whether the participant has had any other drug treatment for cancer or pre-cancer since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 314",
+          "S02:Source question (6:2) Since 1st January 20XX, have you been treated with any other cancer/pre-cancer drugs?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q6_2_3_1",
+      "x-questionID": 1200,
+      "x-pii": false
+    },
+    "R2_BCDrugRegimenName": {
+      "title": "Name of the drug regimen",
+      "description": "Name of the drug regimen used for the participant's treatment.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 315",
+          "S02:Source question (6:2) Name of the drug or regimen for cancer/pre-cancer"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-universe": "Only completed when a drug treatment in 6.2 is answered Yes (R2_TamoxifenUse, R2_RaloxifeneUse or R2_OtherCancerDrugUse = 1).",
+      "x-formerName": "Q6_2_other",
+      "x-questionID": 1203,
+      "x-pii": false
+    },
+    "R2_BCDrugRegimen_Start_Shifted": {
+      "title": "R2_BCDrugRegimen_Start_Shifted (date shifted for pseudonymisation)",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-shiftedFrom": [
+        "R2_BCDrugRegimenStartMonth",
+        "R2_BCDrugRegimenStartYear"
+      ],
+      "x-pii": false
+    },
+    "R2_BCDrugRegimen_End_Shifted": {
+      "title": "R2_BCDrugRegimen_End_Shifted (date shifted for pseudonymisation)",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-shiftedFrom": [
+        "R2_BCDrugRegimenStopMonth",
+        "R2_BCDrugRegimenStopYear"
+      ],
+      "x-pii": false
+    },
+    "R2_BCDrugRegimenOngoing": {
+      "title": "Still using the drug regimen",
+      "description": "Flag whether the participant is still using the drug or regimen for drug therapy of cancer or pre-cancer.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 320",
+          "S02:Source question (6:2) Select if you are still using the drug for cancer/pre-cancer"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when a drug treatment in 6.2 is answered Yes (R2_TamoxifenUse, R2_RaloxifeneUse or R2_OtherCancerDrugUse = 1).",
+      "x-answerIDs": {
+        "1": 804
+      },
+      "x-formerName": "Q6_2_still",
+      "x-questionID": 1221,
+      "x-pii": false
+    },
+    "R2_MoreDrugEpisodes": {
+      "title": "More than 1 episode of these drugs",
+      "description": "Tick box: more than one episode of treatment with these drugs, described on the back page.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 323",
+          "S02:Source question (6:2) If you have had more than one episode of treatment with the above drugs for cancer/pre-cancer since 1st January 20XX, please cross this box"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when a drug treatment in 6.2 is answered Yes (R2_TamoxifenUse, R2_RaloxifeneUse or R2_OtherCancerDrugUse = 1).",
+      "x-answerIDs": {
+        "1": 810
+      },
+      "x-formerName": "Q6_2_more",
+      "x-questionID": 1213,
+      "x-pii": false
+    },
+    "R2_RadiotherapyUse": {
+      "title": "Had radiotherapy to the breast, chest or neck",
+      "description": "Whether the participant has had radiotherapy to the breasts, chest, neck or axilla since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 324",
+          "S02:Source question (6:3) Since 1st January 20XX, have you had radiotherapy to the breast/chest/neck/axilla?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q6_3_1_1",
+      "x-questionID": 1900,
+      "x-pii": false
+    },
+    "R2_RadiotherapyCondition": {
+      "title": "Condition treated with radiotherapy",
+      "description": "Condition treated with radiotherapy: breast cancer, Hodgkin's disease, other cancer, benign breast disease, thyroid disease or other.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 325",
+          "S02:Source question (6:3) What condition was treated with radiotherapy?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Breast cancer"
+        },
+        {
+          "const": 2,
+          "title": "Hodgkin's disease"
+        },
+        {
+          "const": 3,
+          "title": "Other cancer"
+        },
+        {
+          "const": 4,
+          "title": "Benign breast disease (including mastitis)"
+        },
+        {
+          "const": 5,
+          "title": "Thyroid disease"
+        },
+        {
+          "const": 6,
+          "title": "Other"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_RadiotherapyUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2011,
+        "2": 201,
+        "3": 2013,
+        "4": 2014,
+        "5": 2015,
+        "6": 13
+      },
+      "x-formerName": "Q6_3_2_1",
+      "x-questionID": 1901,
+      "x-pii": false
+    },
+    "R2_RadiotherapyCancerOther": {
+      "title": "Other cancer treated, written in",
+      "description": "Other cancer treated with radiotherapy, written in.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 326",
+          "S02:Source question (6:3) Other cancer condition treated with radiotherapy"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-universe": "Only completed when R2_RadiotherapyCondition = 3 (Other cancer).",
+      "x-formerName": "Q6_3_otherc",
+      "x-questionID": 1902,
+      "x-pii": false
+    },
+    "R2_RadiotherapyOther": {
+      "title": "Other condition treated, written in",
+      "description": "Other condition treated with radiotherapy, written in.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 327",
+          "S02:Source question (6:3) Other condition treated with radiotherapy"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-universe": "Only completed when R2_RadiotherapyCondition = 6 (Other).",
+      "x-formerName": "Q6_3_other",
+      "x-questionID": 1903,
+      "x-pii": false
+    },
+    "R2_Radiotherapy_Start_Shifted": {
+      "title": "R2_Radiotherapy_Start_Shifted (date shifted for pseudonymisation)",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-shiftedFrom": [
+        "R2_RadiotherapyStartMonth",
+        "R2_RadiotherapyStartYear"
+      ],
+      "x-pii": false
+    },
+    "R2_Radiotherapy_End_Shifted": {
+      "title": "R2_Radiotherapy_End_Shifted (date shifted for pseudonymisation)",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-shiftedFrom": [
+        "R2_RadiotherapyStopMonth",
+        "R2_RadiotherapyStopYear"
+      ],
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_OtherCancerBenignTumor",
+    "OtherCancersBenignTumors",
+    "R2_MoreNonBreastCancers",
+    "R2_TamoxifenUse",
+    "R2_RaloxifeneUse",
+    "R2_OtherCancerDrugUse",
+    "R2_BCDrugRegimenName",
+    "R2_BCDrugRegimen_Start_Shifted",
+    "R2_BCDrugRegimen_End_Shifted",
+    "R2_BCDrugRegimenOngoing",
+    "R2_MoreDrugEpisodes",
+    "R2_RadiotherapyUse",
+    "R2_RadiotherapyCondition",
+    "R2_RadiotherapyCancerOther",
+    "R2_RadiotherapyOther",
+    "R2_Radiotherapy_Start_Shifted",
+    "R2_Radiotherapy_End_Shifted"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R004: the form says 'If no, go to Question 6.2'. When the participant answers No to another cancer or benign tumour (R2_OtherCancerBenignTumor), the other cancers table and the box for more than one non-breast cancer are not asked, so those fields carry the missing sentinel and the list is empty.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (6:1) Since 1st January 20XX, have you been diagnosed with any other type of cancer, or a benign tumour (other than in the breasts), including leukaemia, Hodgkin’s disease or other lymphoma?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_OtherCancerBenignTumor"
+        ],
+        "properties": {
+          "R2_OtherCancerBenignTumor": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_MoreNonBreastCancers": {
+            "const": -999
+          },
+          "OtherCancersBenignTumors": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R008: the form says 'If 'yes' (to any of tamoxifen, raloxifene or another cancer drug), give the name, dates and hospital'. When the participant answers No to tamoxifen, raloxifene and any other cancer or pre-cancer drug, the drug name, start and stop dates, still using box, hospital, town and the box for more than one episode are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (6:2) Since 1st January 20XX, have you been treated with Tamoxifen?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_TamoxifenUse",
+          "R2_RaloxifeneUse",
+          "R2_OtherCancerDrugUse"
+        ],
+        "properties": {
+          "R2_TamoxifenUse": {
+            "const": 2
+          },
+          "R2_RaloxifeneUse": {
+            "const": 2
+          },
+          "R2_OtherCancerDrugUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_BCDrugRegimenName": {
+            "const": "MISSING"
+          },
+          "R2_BCDrugRegimen_Start_Shifted": {
+            "const": "MISSING"
+          },
+          "R2_BCDrugRegimen_End_Shifted": {
+            "const": "MISSING"
+          },
+          "R2_BCDrugRegimenOngoing": {
+            "const": -999
+          },
+          "R2_MoreDrugEpisodes": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R009: the form says 'If yes, what condition was treated, and when and where'. When the participant answers No to radiotherapy (R2_RadiotherapyUse), the condition treated, the dates, hospital and town are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (6:3) Since 1st January 20XX, have you had radiotherapy to the breast/chest/neck/axilla?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_RadiotherapyUse"
+        ],
+        "properties": {
+          "R2_RadiotherapyUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_RadiotherapyCondition": {
+            "const": -999
+          },
+          "R2_RadiotherapyCancerOther": {
+            "const": "MISSING"
+          },
+          "R2_RadiotherapyOther": {
+            "const": "MISSING"
+          },
+          "R2_Radiotherapy_Start_Shifted": {
+            "const": "MISSING"
+          },
+          "R2_Radiotherapy_End_Shifted": {
+            "const": "MISSING"
+          }
+        }
+      }
+    }
+  ]
+}

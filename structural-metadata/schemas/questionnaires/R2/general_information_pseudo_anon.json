@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/general_information_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — General Information (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from general_information.json containing Participant's date of birth, occupation and marital status as confirmed in the second follow-up questionnaire.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_NotCurrentlyEmployed": {
+      "title": "Not currently employed",
+      "description": "Tick box: the participant is not currently employed.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 6",
+          "S02:Source question (1:5) Select if currently not employed"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 133
+      },
+      "x-formerName": "Q1_5_not",
+      "x-questionID": 23,
+      "x-pii": false
+    },
+    "R2_MaritalStatus": {
+      "title": "Current marital status",
+      "description": "Current marital status.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 7",
+          "S02:Source question (1:6) What is your current marital status?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Single, never married"
+        },
+        {
+          "const": 2,
+          "title": "Married"
+        },
+        {
+          "const": 3,
+          "title": "Cohabiting"
+        },
+        {
+          "const": 4,
+          "title": "Widowed"
+        },
+        {
+          "const": 5,
+          "title": "Separated/divorced"
+        },
+        {
+          "const": 6,
+          "title": "Other"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 39,
+        "2": 40,
+        "3": 42,
+        "4": 43,
+        "5": 41,
+        "6": 13
+      },
+      "x-formerName": "Q1_6_1",
+      "x-questionID": 25,
+      "x-pii": false
+    },
+    "R2_MaritalStatusOther": {
+      "title": "Other marital status, written in",
+      "description": "Other marital status explanation.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 8",
+          "S02:Source question (1:6) Specify if your current marital status is other"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-universe": "Only completed when R2_MaritalStatus = 6 (Other).",
+      "x-formerName": "Q1_6_other",
+      "x-questionID": 26,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_NotCurrentlyEmployed",
+    "R2_MaritalStatus",
+    "R2_MaritalStatusOther"
+  ]
+}

@@ -1,0 +1,699 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/physical_activity_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Physical Activity (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from physical_activity.json containing Participant's strenuous, moderate and light exercise in a normal week between April and September of the last year.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_SportsSweatDays": {
+      "title": "Days per week of sweat-inducing sports",
+      "description": "Weekly days of sweat-inducing sports.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 363",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), sports or training sufficient that get you out of breath and make you sweat considerably? - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_D_1",
+      "x-questionID": 2322,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_SportsSweatHours": {
+      "title": "Hours per week of sweat-inducing sports",
+      "description": "Weekly hours of sweat-inducing sports.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 364",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), sports or training sufficient that get you out of breath and make you sweat considerably? - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_H_1",
+      "x-questionID": 2323,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_SportsSweatMinutes": {
+      "title": "Extra minutes per week of sweat-inducing sports",
+      "description": "Weekly minutes of sweat-inducing sports.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 365",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), sports or training sufficient that get you out of breath and make you sweat considerably? - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_M_1",
+      "x-questionID": 2324,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_WorkSweatDays": {
+      "title": "Days per week of sweat-inducing work",
+      "description": "Weekly days of sweat-inducing work.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 366",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), lifting/climbing ladders/building work that get you out of breath and make you sweat considerably? - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_D_2",
+      "x-questionID": 2325,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_WorkSweatHours": {
+      "title": "Hours per week of sweat-inducing work",
+      "description": "Weekly hours of sweat-inducing work.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 367",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), lifting/climbing ladders/building work that get you out of breath and make you sweat considerably? - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_H_2",
+      "x-questionID": 2326,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_WorkSweatMinutes": {
+      "title": "Extra minutes per week of sweat-inducing work",
+      "description": "Weekly minutes of sweat-inducing work.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 368",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), lifting/climbing ladders/building work that get you out of breath and make you sweat considerably? - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_M_2",
+      "x-questionID": 2327,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_OtherSweatDays": {
+      "title": "Days per week of other sweat-inducing activity",
+      "description": "Weekly days of sweat-inducing other activities.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 369",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), other activities that get you out of breath and make you sweat considerably? - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_D_3",
+      "x-questionID": 2328,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_OtherSweatHours": {
+      "title": "Hours per week of other sweat-inducing activity",
+      "description": "Weekly hours of sweat-inducing other activities.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 370",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), other activities that get you out of breath and make you sweat considerably? - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_H_3",
+      "x-questionID": 2329,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_OtherSweatMinutes": {
+      "title": "Extra minutes per week of other sweat-inducing activity",
+      "description": "Weekly minutes of sweat-inducing other activities.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 371",
+          "S02:Source question (10:1) In a typical week last year (Apr–Sep), other activities that get you out of breath and make you sweat considerably? - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_1_M_3",
+      "x-questionID": 2330,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_RunningMilesWeek": {
+      "title": "Miles run or jogged per week",
+      "description": "Miles per week the participant usually runs or jogs.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 372",
+          "S02:Source question (10:2) How many miles per week do you run or jog?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_2",
+      "x-questionID": 2356,
+      "x-pii": false,
+      "x-unit": "miles"
+    },
+    "R2_ActiveHouseworkDays": {
+      "title": "Days per week of active housework",
+      "description": "Weekly days of active housework.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 373",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent for active house work - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_D_1",
+      "x-questionID": 2332,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_ActiveHouseworkHours": {
+      "title": "Hours per week of active housework",
+      "description": "Weekly hours of active housework.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 374",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent for active house work - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_H_1",
+      "x-questionID": 2333,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_ActiveHouseworkMinutes": {
+      "title": "Extra minutes per week of active housework",
+      "description": "Weekly minutes of active housework.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 375",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent for active house work - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_M_1",
+      "x-questionID": 2334,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_ManualLaborDays": {
+      "title": "Days per week of manual labour",
+      "description": "Weekly days spent on manual labor.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 376",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent during gardening, decorating, washing car - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_D_2",
+      "x-questionID": 2335,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_ManualLaborHours": {
+      "title": "Hours per week of manual labour",
+      "description": "Weekly hours spent on manual labor.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 377",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent during gardening, decorating, washing car - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_H_2",
+      "x-questionID": 2336,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_ManualLaborMinutes": {
+      "title": "Extra minutes per week of manual labour",
+      "description": "Weekly minutes spent on manual labor.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 378",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent during gardening, decorating, washing car - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_M_2",
+      "x-questionID": 2337,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_WalkingDays": {
+      "title": "Days per week of walking",
+      "description": "Weekly days spent walking.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 379",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent walking, including to and from work, for your work, to the shops, and for pleasure - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_D_3",
+      "x-questionID": 2338,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_WalkingHours": {
+      "title": "Hours per week of walking",
+      "description": "Weekly hours spent walking.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 380",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent walking, including to and from work, for your work, to the shops, and for pleasure - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_H_3",
+      "x-questionID": 2339,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_WalkingMinutes": {
+      "title": "Extra minutes per week of walking",
+      "description": "Weekly minutes spent walking.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 381",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent walking, including to and from work, for your work, to the shops, and for pleasure - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_M_3",
+      "x-questionID": 2340,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_CyclingDays": {
+      "title": "Days per week of cycling",
+      "description": "Weekly days spent cycling.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 382",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent Cycling, including to and from work, for your work, and for pleasure - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_D_4",
+      "x-questionID": 2341,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_CyclingHours": {
+      "title": "Hours per week of cycling",
+      "description": "Weekly hours spent cycling.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 383",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent Cycling, including to and from work, for your work, and for pleasure - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_H_4",
+      "x-questionID": 2342,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_CyclingMinutes": {
+      "title": "Extra minutes per week of cycling",
+      "description": "Weekly minutes spent cycling.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 384",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), time spent Cycling, including to and from work, for your work, and for pleasure - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_M_4",
+      "x-questionID": 2343,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_ModerateWorkExerciseDays": {
+      "title": "Days per week of moderate or light exercise at work",
+      "description": "Days per week usually spent on moderate or light exercise at work not covered elsewhere, in a normal week between April and September of the last year.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 385",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), Moderate or light exercise at work not covered above - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_D_5",
+      "x-questionID": 2357,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_ModerateWorkExerciseHours": {
+      "title": "Hours per week of moderate or light exercise at work",
+      "description": "Hours (part of the weekly total) spent on moderate or light exercise at work not covered elsewhere.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 386",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), Moderate or light exercise at work not covered above - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_H_5",
+      "x-questionID": 2358,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_ModerateWorkExerciseMinutes": {
+      "title": "Extra minutes per week of moderate or light exercise at work",
+      "description": "Minutes (part of the weekly total) spent on moderate or light exercise at work not covered elsewhere.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 387",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), Moderate or light exercise at work not covered above - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_M_5",
+      "x-questionID": 2359,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_OtherModerateExerciseDays": {
+      "title": "Days per week of other moderate exercise",
+      "description": "Weekly days of other moderate exercise.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 388",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep),Other moderate or light exercise e.g. non-strenuous recreations - Days per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_D_6",
+      "x-questionID": 2347,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_OtherModerateExerciseHours": {
+      "title": "Hours per week of other moderate exercise",
+      "description": "Weekly hours of other moderate exercise.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 389",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), Other moderate or light exercise e.g. non-strenuous recreations - Hours per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_H_6",
+      "x-questionID": 2348,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_OtherModerateExerciseMinutes": {
+      "title": "Extra minutes per week of other moderate exercise",
+      "description": "Weekly minutes of other moderate exercise.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 390",
+          "S02:Source question (10:3) In a typical week last year (Apr–Sep), Other moderate or light exercise e.g. non-strenuous recreations - Minutes per week"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q10_3_M_6",
+      "x-questionID": 2349,
+      "x-pii": false,
+      "x-unit": "minutes"
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_SportsSweatDays",
+    "R2_SportsSweatHours",
+    "R2_SportsSweatMinutes",
+    "R2_WorkSweatDays",
+    "R2_WorkSweatHours",
+    "R2_WorkSweatMinutes",
+    "R2_OtherSweatDays",
+    "R2_OtherSweatHours",
+    "R2_OtherSweatMinutes",
+    "R2_RunningMilesWeek",
+    "R2_ActiveHouseworkDays",
+    "R2_ActiveHouseworkHours",
+    "R2_ActiveHouseworkMinutes",
+    "R2_ManualLaborDays",
+    "R2_ManualLaborHours",
+    "R2_ManualLaborMinutes",
+    "R2_WalkingDays",
+    "R2_WalkingHours",
+    "R2_WalkingMinutes",
+    "R2_CyclingDays",
+    "R2_CyclingHours",
+    "R2_CyclingMinutes",
+    "R2_ModerateWorkExerciseDays",
+    "R2_ModerateWorkExerciseHours",
+    "R2_ModerateWorkExerciseMinutes",
+    "R2_OtherModerateExerciseDays",
+    "R2_OtherModerateExerciseHours",
+    "R2_OtherModerateExerciseMinutes"
+  ]
+}

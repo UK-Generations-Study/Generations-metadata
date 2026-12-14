@@ -1,0 +1,706 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/other_lifestyle_factors_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Other Lifestyle Factors (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from other_lifestyle_factors.json containing Participant's sleep, handedness, hair colour and sun exposure.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_SleepTimeWeekdayHour": {
+      "title": "Hour of going to sleep on weekdays",
+      "description": "Usual hour of going to sleep on weekdays in the last year.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 456",
+          "S02:Source question (9:1) Over the last year, at what time have you usually gone to sleep on weekdays? - Hours"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q9_1_H",
+      "x-questionID": 2400,
+      "x-pii": false
+    },
+    "R2_SleepTimeWeekdayMinute": {
+      "title": "Minute of going to sleep on weekdays",
+      "description": "Usual minute of going to sleep on weekdays in the last year.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 457",
+          "S02:Source question (9:1) Over the last year, at what time have you usually gone to sleep on weekdays? - Minutes"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q9_1_M",
+      "x-questionID": 2401,
+      "x-pii": false
+    },
+    "R2_SleepTimeAMPM": {
+      "title": "Am, pm or midnight for the bedtime",
+      "description": "Clock period (AM, PM, or midnight) for usual weekday bedtime in the last year.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 458",
+          "S02:Source question (9:1) Over the last year, at what time have you usually gone to sleep on weekdays? - am, pm, midnight"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Am"
+        },
+        {
+          "const": 2,
+          "title": "Pm"
+        },
+        {
+          "const": 3,
+          "title": "Midnight"
+        },
+        {
+          "const": 4,
+          "title": "Am + pm"
+        },
+        {
+          "const": 5,
+          "title": "Am + midnight"
+        },
+        {
+          "const": 6,
+          "title": "Pm + midnight"
+        },
+        {
+          "const": 7,
+          "title": "Am + pm + midnight"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2352,
+        "2": 2353,
+        "3": 2354,
+        "4": 2355,
+        "5": 2356,
+        "6": 2357,
+        "7": 2358
+      },
+      "x-formerName": "Q9_1_ampm_1",
+      "x-questionID": 2402,
+      "x-pii": false
+    },
+    "R2_SleepDurationHours": {
+      "title": "Hours slept per night",
+      "description": "Typical number of hours slept per night over the last year.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 459",
+          "S02:Source question (9:2) Over the last year, how many hours per night have you usually slept (including naps)? - Hours"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q9_2_hrs",
+      "x-questionID": 2406,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_SleepDurationMinutes": {
+      "title": "Extra minutes slept per night",
+      "description": "Additional minutes slept per night over the last year, beyond whole hours.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 460",
+          "S02:Source question (9:2) Over the last year, how many hours per night have you usually slept (including naps)? - Minutes"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q9_2_mins",
+      "x-questionID": 2407,
+      "x-pii": false,
+      "x-unit": "minutes"
+    },
+    "R2_Handedness": {
+      "title": "Handedness",
+      "description": "Whether the participant is naturally right-handed, left-handed or ambidextrous.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 461",
+          "S02:Source question (9:3) Are you naturally right-handed, left-handed or ambidextrous?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Right handed"
+        },
+        {
+          "const": 2,
+          "title": "Left handed"
+        },
+        {
+          "const": 3,
+          "title": "Ambidextrous"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2411,
+        "2": 2412,
+        "3": 2413
+      },
+      "x-formerName": "Q9_3_1",
+      "x-questionID": 2434,
+      "x-pii": false
+    },
+    "R2_HairColour15": {
+      "title": "Natural hair colour at age 15",
+      "description": "The participant's natural hair colour at age 15.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 462",
+          "S02:Source question (9:4) What was your natural hair colour at age 15?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Blond"
+        },
+        {
+          "const": 2,
+          "title": "Red/Auburn"
+        },
+        {
+          "const": 3,
+          "title": "Pale brown"
+        },
+        {
+          "const": 4,
+          "title": "Medium brown"
+        },
+        {
+          "const": 5,
+          "title": "Dark brown"
+        },
+        {
+          "const": 6,
+          "title": "Black"
+        },
+        {
+          "const": 7,
+          "title": "Other"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2414,
+        "2": 2415,
+        "3": 2416,
+        "4": 2417,
+        "5": 2418,
+        "6": 2419,
+        "7": 13
+      },
+      "x-formerName": "Q9_4_1",
+      "x-questionID": 2435,
+      "x-pii": false
+    },
+    "R2_HairColour15Other": {
+      "title": "Other hair colour at age 15, written in",
+      "description": "Other natural hair colour at age 15, written in.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 463",
+          "S02:Source question (9:4) Specify other natural har colour"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-universe": "Only completed when R2_HairColour15 = 7 (Other).",
+      "x-formerName": "Q9_4_other",
+      "x-questionID": 2436,
+      "x-pii": false
+    },
+    "R2_SunReaction": {
+      "title": "Skin reaction to sunbathing in the UK",
+      "description": "How the participant's skin would react to two hours of sunbathing at noon in the UK in summer without sunscreen.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 464",
+          "S02:Source question (9:5) How would your skin react to 2 hours of sunbathing in the UK without sunscreen?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Always burn, never tan"
+        },
+        {
+          "const": 2,
+          "title": "Burn and then tan"
+        },
+        {
+          "const": 3,
+          "title": "Burn moderately and tan gradually"
+        },
+        {
+          "const": 4,
+          "title": "Burn minimally and tan easily"
+        },
+        {
+          "const": 5,
+          "title": "Never or rarely burn, tan deeply"
+        },
+        {
+          "const": 6,
+          "title": "Never burn, naturally dark skin"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2420,
+        "2": 2421,
+        "3": 2422,
+        "4": 2423,
+        "5": 2424,
+        "6": 2425
+      },
+      "x-formerName": "Q9_5_1_1",
+      "x-questionID": 2437,
+      "x-pii": false
+    },
+    "R2_LivedHotterCountry": {
+      "title": "Lived in a hotter country for a year or more",
+      "description": "Whether the participant has lived for a year or more in a country with hotter summers than the UK.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 465",
+          "S02:Source question (9:5) Have you ever lived for a year or more in a hotter country than the UK?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q9_5_2_1",
+      "x-questionID": 2438,
+      "x-pii": false
+    },
+    "R2_HotterCountryYearsTotal": {
+      "title": "Years lived in a hotter country",
+      "description": "Total years lived in a country with hotter summers than the UK.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 466",
+          "S02:Source question (9:5) How many years in total have you lived in countries hotter than UK?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_LivedHotterCountry = 1 (Yes).",
+      "x-formerName": "Q9_5_3",
+      "x-questionID": 2439,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_HotterCountryYearsLast10": {
+      "title": "Years in the last 10 lived in a hotter country",
+      "description": "Years in the last 10 years lived in a country with hotter summers than the UK.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 467",
+          "S02:Source question (9:5) How many years in the last 10 years have you lived in countries hotter than UK?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_LivedHotterCountry = 1 (Yes).",
+      "x-formerName": "Q9_5_4",
+      "x-questionID": 2440,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_HolidayHotterCountry": {
+      "title": "Holiday in a hotter country in the last 10 years",
+      "description": "Whether the participant has been on holiday abroad in the last ten years that was hotter than a UK summer.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 468",
+          "S02:Source question (9:5) In the last 10 years, have you been on holiday abroad that was hotter than a UK summer?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q9_5_5_1",
+      "x-questionID": 2441,
+      "x-pii": false
+    },
+    "R2_HolidayHotterWksYear": {
+      "title": "Weeks per year on holiday in hotter climates",
+      "description": "Weeks per year usually spent on holiday in hotter climates.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 469",
+          "S02:Source question (9:5) How many weeks per year do you usually go abroad to hotter climates?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_HolidayHotterCountry = 1 (Yes).",
+      "x-formerName": "Q9_5_6",
+      "x-questionID": 2442,
+      "x-pii": false,
+      "x-unit": "weeks"
+    },
+    "R2_OutdoorHrsWeekday": {
+      "title": "Hours outdoors on weekdays in summer",
+      "description": "Hours per day spent out of doors in daylight in the UK in summer, on weekdays.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 470",
+          "S02:Source question (9:5) In summer in the UK, how many hours per day do you spend outdoors (weekdays)?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q9_5_7",
+      "x-questionID": 2443,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_OutdoorHrsWeekend": {
+      "title": "Hours outdoors at weekends in summer",
+      "description": "Hours per day spent out of doors in daylight in the UK in summer, at the weekend.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 471",
+          "S02:Source question (9:5) In summer in the UK, how many hours per day do you spend outdoors (weekends)?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q9_5_8",
+      "x-questionID": 2444,
+      "x-pii": false,
+      "x-unit": "hours"
+    },
+    "R2_SunbedUse": {
+      "title": "Has used a sunbed or sunlamp",
+      "description": "Whether the participant has ever used a sunlamp or sunbed to gain a tan or for medical treatment.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 472",
+          "S02:Source question (9:6) Have you ever used sunlamps or sunbeds for medical treatment (phototherapy for psoriasis)?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q9_6_1_1",
+      "x-questionID": 2445,
+      "x-pii": false
+    },
+    "R2_SunbedTimesEver": {
+      "title": "Times a sunbed or sunlamp was used, ever",
+      "description": "Number of times the participant has used a sunbed or sunlamp, ever.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 473",
+          "S02:Source question (9:6) How many times have you used sunbeds/sunlamps ever?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_SunbedUse = 1 (Yes).",
+      "x-formerName": "Q9_6_2",
+      "x-questionID": 2446,
+      "x-pii": false
+    },
+    "R2_SunbedTimesLastYear": {
+      "title": "Times a sunbed or sunlamp was used last year",
+      "description": "Number of times the participant has used a sunbed or sunlamp in the last year.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 474",
+          "S02:Source question (9:6) How many times have you used sunbeds/sunlamps in the last year?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_SunbedUse = 1 (Yes).",
+      "x-formerName": "Q9_6_3",
+      "x-questionID": 2447,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_SleepTimeWeekdayHour",
+    "R2_SleepTimeWeekdayMinute",
+    "R2_SleepTimeAMPM",
+    "R2_SleepDurationHours",
+    "R2_SleepDurationMinutes",
+    "R2_Handedness",
+    "R2_HairColour15",
+    "R2_HairColour15Other",
+    "R2_SunReaction",
+    "R2_LivedHotterCountry",
+    "R2_HotterCountryYearsTotal",
+    "R2_HotterCountryYearsLast10",
+    "R2_HolidayHotterCountry",
+    "R2_HolidayHotterWksYear",
+    "R2_OutdoorHrsWeekday",
+    "R2_OutdoorHrsWeekend",
+    "R2_SunbedUse",
+    "R2_SunbedTimesEver",
+    "R2_SunbedTimesLastYear"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R012: the form says 'If yes, for how many years in total? For how many years in the last 10 years?'. When the participant answers No to having lived in a hotter country (R2_LivedHotterCountry), the years in total and years in the last 10 are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (9:5) Have you ever lived for a year or more in a hotter country than the UK?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_LivedHotterCountry"
+        ],
+        "properties": {
+          "R2_LivedHotterCountry": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_HotterCountryYearsTotal": {
+            "const": -999
+          },
+          "R2_HotterCountryYearsLast10": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R013: the form says 'If yes, how many weeks per year usually?'. When the participant answers No to a holiday in a hotter country (R2_HolidayHotterCountry), the weeks per year are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (9:5) In the last 10 years, have you been on holiday abroad that was hotter than a UK summer?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_HolidayHotterCountry"
+        ],
+        "properties": {
+          "R2_HolidayHotterCountry": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_HolidayHotterWksYear": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R014: the form says 'If yes, how many times have you used a sunbed/sunlamp (i) ever (ii) in the last year'. When the participant answers No to ever having used a sunbed or sunlamp (R2_SunbedUse), the number of times ever and in the last year are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (9:6) Have you ever used sunlamps or sunbeds for medical treatment (phototherapy for psoriasis)?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_SunbedUse"
+        ],
+        "properties": {
+          "R2_SunbedUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_SunbedTimesEver": {
+            "const": -999
+          },
+          "R2_SunbedTimesLastYear": {
+            "const": -999
+          }
+        }
+      }
+    }
+  ]
+}

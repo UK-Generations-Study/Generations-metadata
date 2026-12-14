@@ -1,0 +1,969 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/breast_disease_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Breast Disease (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from breast_disease.json containing Participant's breast cancer and pre-cancer, benign breast disease, breast injury and breast operations since the recruitment questionnaire.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_BreastCancer": {
+      "title": "Diagnosed with breast cancer",
+      "description": "Whether a doctor has diagnosed breast cancer since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 208",
+          "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Breast Cancer"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q5_3_1_1",
+      "x-questionID": 10110,
+      "x-pii": false
+    },
+    "R2_BreastPreCancer": {
+      "title": "Diagnosed with breast pre-cancer",
+      "description": "Whether a doctor has diagnosed breast pre-cancer (in situ or DCIS) since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 211",
+          "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Breast Pre-Cancer"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q5_3_2_1",
+      "x-questionID": 10111,
+      "x-pii": false
+    },
+    "BreastCancers": {
+      "title": "Details of the breast cancer and pre-cancer",
+      "description": "Breast cancer or pre-cancer diagnosed since the recruitment questionnaire (one entry each for cancer and pre-cancer).",
+      "x-provenance": {
+        "default": "S01:ArrayDef row 6",
+        "minItems": "S01:ArrayDef row 6",
+        "maxItems": "S01:ArrayDef row 6"
+      },
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "R2_BreastCancer_Num": {
+            "x-role": "entity key",
+            "title": "Which entry this is (1 breast cancer, 2 breast pre-cancer)",
+            "x-provenance": {
+              "default": "S01:ArrayDef row 6"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "x-pii": false
+          },
+          "R2_CancerBreastLocation": {
+            "title": "Breast with the cancer or pre-cancer",
+            "description": "Location of cancer/pre-cancer in the participant's breast(s).",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 209",
+                "S02:Source question (5:3) Which breast was affected? - Breast Cancer"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Left"
+              },
+              {
+                "const": 2,
+                "title": "Right"
+              },
+              {
+                "const": 3,
+                "title": "Both"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Entry 1 only completed when R2_BreastCancer = 1 (Yes), entry 2 only when R2_BreastPreCancer = 1 (Yes).",
+            "x-answerIDs": {
+              "1": 959,
+              "2": 960,
+              "3": 961
+            },
+            "x-formerName": [
+              "Q5_3_1s_1",
+              "Q5_3_2s_1"
+            ],
+            "x-questionID": 1189,
+            "x-pii": false
+          },
+          "R2_CancerDiagnosis_Date_Shifted": {
+            "title": "R2_CancerDiagnosis_Date_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R2_CancerDiagnosisYear"
+            ],
+            "x-pii": false
+          }
+        },
+        "required": [
+          "R2_BreastCancer_Num",
+          "R2_CancerBreastLocation",
+          "R2_CancerDiagnosis_Date_Shifted"
+        ],
+        "additionalProperties": false
+      },
+      "x-pii": false
+    },
+    "BBD": {
+      "title": "Details of each breast condition",
+      "description": "Breast disease, abnormality or injury since the recruitment questionnaire. Entries 1 to 7 are the rows of question 5.3 (1 cyst, 2 lump, 3 fibroadenoma, 4 fibrocystic disease, 5 mastitis, 6 abscess, 7 serious injury), each with its own Yes/No field; entries 8 to 10 are further diseases described on the back page, with the type in BBD_Type.",
+      "x-provenance": {
+        "default": "S01:ArrayDef row 4",
+        "minItems": "S01:ArrayDef row 4",
+        "maxItems": "S01:ArrayDef row 4"
+      },
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "properties": {
+          "R2_BBD_Num": {
+            "x-role": "entity key",
+            "title": "Which breast condition this entry refers to (1 to 7 are the printed rows, 8 to 10 further ones)",
+            "x-provenance": {
+              "default": "S01:ArrayDef row 4"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "x-pii": false
+          },
+          "R2_BBD_Cyst": {
+            "title": "Diagnosed with a benign breast cyst",
+            "description": "Whether a doctor has diagnosed benign breast cyst(s) since the recruitment questionnaire.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 214",
+                "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Benign breast cyst"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Yes"
+              },
+              {
+                "const": 2,
+                "title": "No"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only entry 1 carries it (one row of question 5.3 each).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 1,
+              "2": 2
+            },
+            "x-formerName": "Q5_3_3_1",
+            "x-questionID": 1388,
+            "x-pii": false
+          },
+          "R2_BBD_Breast": {
+            "title": "Breast affected",
+            "description": "Which breast was affected by the breast disease or abnormality (left, right or both).",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 215",
+                "S02:Source question (5:3) Which breast was affected with Benign breast cyst"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Left"
+              },
+              {
+                "const": 2,
+                "title": "Right"
+              },
+              {
+                "const": 3,
+                "title": "Both"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only completed for a condition answered Yes (entries 1 to 7), or described on the back page (entries 8 to 10).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 959,
+              "2": 960,
+              "3": 961
+            },
+            "x-formerName": [
+              "Q5_3_3s_1",
+              "Q5_3_4s_1",
+              "Q5_3_5s_1",
+              "Q5_3_6s_1",
+              "Q5_3_7s_1",
+              "Q5_3_8s_1",
+              "Q5_3_9s_1",
+              "R2brside2",
+              "R2brside3",
+              "R2brside4"
+            ],
+            "x-questionID": 1114,
+            "x-pii": false
+          },
+          "R2_BBD_Date_Shifted": {
+            "title": "R2_BBD_Date_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R2_BBD_Month",
+              "R2_BBD_Year"
+            ],
+            "x-pii": false
+          },
+          "R2_BBD_Lump": {
+            "title": "Diagnosed with a benign breast lump",
+            "description": "Whether a doctor has diagnosed benign breast lump(s) since the recruitment questionnaire.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 217",
+                "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Benign breast lump"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Yes"
+              },
+              {
+                "const": 2,
+                "title": "No"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only entry 2 carries it (one row of question 5.3 each).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 1,
+              "2": 2
+            },
+            "x-formerName": "Q5_3_4_1",
+            "x-questionID": 1389,
+            "x-pii": false
+          },
+          "R2_BBD_Fibroadenoma": {
+            "title": "Diagnosed with breast fibroadenoma",
+            "description": "Whether a doctor has diagnosed breast fibroadenoma since the recruitment questionnaire.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 220",
+                "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Breast fibroadenoma"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Yes"
+              },
+              {
+                "const": 2,
+                "title": "No"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only entry 3 carries it (one row of question 5.3 each).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 1,
+              "2": 2
+            },
+            "x-formerName": "Q5_3_5_1",
+            "x-questionID": 1390,
+            "x-pii": false
+          },
+          "R2_BBD_Fibrocystic": {
+            "title": "Diagnosed with breast fibrocystic disease",
+            "description": "Whether a doctor has diagnosed breast fibrocystic disease since the recruitment questionnaire.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 223",
+                "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Breast fibrocystic disease"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Yes"
+              },
+              {
+                "const": 2,
+                "title": "No"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only entry 4 carries it (one row of question 5.3 each).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 1,
+              "2": 2
+            },
+            "x-formerName": "Q5_3_6_1",
+            "x-questionID": 1391,
+            "x-pii": false
+          },
+          "R2_BBD_Mastitis": {
+            "title": "Diagnosed with mastitis",
+            "description": "Whether a doctor has diagnosed mastitis since the recruitment questionnaire.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 226",
+                "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Mastitis"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Yes"
+              },
+              {
+                "const": 2,
+                "title": "No"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only entry 5 carries it (one row of question 5.3 each).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 1,
+              "2": 2
+            },
+            "x-formerName": "Q5_3_7_1",
+            "x-questionID": 1392,
+            "x-pii": false
+          },
+          "R2_BBD_Abscess": {
+            "title": "Diagnosed with a breast abscess",
+            "description": "Whether a doctor has diagnosed a breast abscess since the recruitment questionnaire.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 229",
+                "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Breast abscess"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Yes"
+              },
+              {
+                "const": 2,
+                "title": "No"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only entry 6 carries it (one row of question 5.3 each).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 1,
+              "2": 2
+            },
+            "x-formerName": "Q5_3_8_1",
+            "x-questionID": 1393,
+            "x-pii": false
+          },
+          "R2_BreastInjuryDisease": {
+            "title": "Diagnosed with a serious breast injury",
+            "description": "Whether a doctor has diagnosed a serious breast injury since the recruitment questionnaire.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 232",
+                "S02:Source question (5:3) Since 1st January 20XX, have you been diagnosed by a doctor with - Serious breast injury"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Yes"
+              },
+              {
+                "const": 2,
+                "title": "No"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only entry 7 carries it (one row of question 5.3 each).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 1,
+              "2": 2
+            },
+            "x-formerName": "Q5_3_9_1",
+            "x-questionID": 1366,
+            "x-pii": false
+          },
+          "R2_BBD_Type": {
+            "title": "Type of further breast condition",
+            "description": "Type of breast disease, abnormality or injury.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 237",
+                "S02:Source question (5:3) Type of breast disease"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Breast Cancer"
+              },
+              {
+                "const": 2,
+                "title": "Breast Pre-Cancer (in-situ/DCIS)"
+              },
+              {
+                "const": 3,
+                "title": "Benign breast cyst"
+              },
+              {
+                "const": 4,
+                "title": "Benign breast lump"
+              },
+              {
+                "const": 5,
+                "title": "Breast fibroadenoma"
+              },
+              {
+                "const": 6,
+                "title": "Breast fibrocystic disease"
+              },
+              {
+                "const": 7,
+                "title": "Mastitis"
+              },
+              {
+                "const": 8,
+                "title": "Breast abscess"
+              },
+              {
+                "const": 9,
+                "title": "Serious breast injury"
+              },
+              {
+                "const": 10,
+                "title": "Other"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only entries 8 to 10 have it; the back page of the form, not the 5.3 table.",
+            "x-answerIDs": {
+              "1": 1031,
+              "2": 1024,
+              "3": 1025,
+              "4": 1026,
+              "5": 1028,
+              "6": 1029,
+              "7": 1030,
+              "8": 1027,
+              "9": 1032,
+              "10": 13
+            },
+            "x-formerName": [
+              "R2brtype2",
+              "R2brtype3",
+              "R2brtype4"
+            ],
+            "x-questionID": 1112,
+            "x-pii": false
+          },
+          "R2_BBD_TypeOther": {
+            "title": "Other type of breast condition, written in",
+            "description": "Type of breast disease written in, when it is none of the listed types.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 241",
+                "S02:Source question (5:3) Specify if breast disease is other type"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-universe": "Only entries 8 to 10 have it, when the type of disease is Other; the back page of the form.",
+            "x-formerName": [
+              "R2brtypeother2",
+              "R2brtypeother3",
+              "R2brtypeother4"
+            ],
+            "x-questionID": 1387,
+            "x-pii": false
+          }
+        },
+        "required": [
+          "R2_BBD_Num",
+          "R2_BBD_Cyst",
+          "R2_BBD_Breast",
+          "R2_BBD_Date_Shifted",
+          "R2_BBD_Lump",
+          "R2_BBD_Fibroadenoma",
+          "R2_BBD_Fibrocystic",
+          "R2_BBD_Mastitis",
+          "R2_BBD_Abscess",
+          "R2_BreastInjuryDisease",
+          "R2_BBD_Type",
+          "R2_BBD_TypeOther"
+        ],
+        "additionalProperties": false
+      },
+      "x-pii": false
+    },
+    "R2_BBD_OtherCondition": {
+      "title": "Other breast condition, written in",
+      "description": "Any other breast abnormality or condition, written in under question 5.3.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 235",
+          "S02:Source question (5:3) Specify any other breast abnormality or condition"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-formerName": "Q5_3_other",
+      "x-questionID": 1387,
+      "x-pii": false
+    },
+    "R2_BBD_Further": {
+      "title": "More than 1 further breast condition",
+      "description": "Indicator for additional benign breast disease episodes.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 236",
+          "S02:Source question (5:3) If you have had more than one breast related disease since 1st January 20XX, please select"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 971
+      },
+      "x-formerName": "Q5_3_more",
+      "x-questionID": 1120,
+      "x-pii": false
+    },
+    "R2_BBD_Surgery": {
+      "title": "Had a breast operation since recruitment",
+      "description": "Whether the participant has had any breast operation since the recruitment questionnaire, including biopsies and breast reduction or enlargement.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 255",
+          "S02:Source question (5:4) Since 1st January 20XX, have you had breast operations (including biopsies/breast reduction/enlargement)"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q5_4_1",
+      "x-questionID": 1115,
+      "x-pii": false
+    },
+    "BreastOperations": {
+      "title": "Details of each breast operation",
+      "description": "Breast operations since the recruitment questionnaire (one entry per operation).",
+      "x-provenance": {
+        "default": "S01:ArrayDef row 5",
+        "minItems": "S01:ArrayDef row 5",
+        "maxItems": "S01:ArrayDef row 5"
+      },
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "R2_BreastOperation_Num": {
+            "x-role": "entity key",
+            "title": "Which breast operation this entry refers to (1st to 4th)",
+            "x-provenance": {
+              "default": "S01:ArrayDef row 5"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "x-pii": false
+          },
+          "R2_BBD_ProcedureType": {
+            "title": "Type of breast operation",
+            "description": "Type of breast operation.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 256",
+                "S02:Source question (5:4) What was the type of breast operation?"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "A cyst or fluid drained or a cyst removed"
+              },
+              {
+                "const": 2,
+                "title": "Breast reduction"
+              },
+              {
+                "const": 3,
+                "title": "Aspiration (needle) biopsy"
+              },
+              {
+                "const": 4,
+                "title": "Breast enlargement"
+              },
+              {
+                "const": 5,
+                "title": "A small sample removed by surgery (biopsy)"
+              },
+              {
+                "const": 6,
+                "title": "A whole breast removed"
+              },
+              {
+                "const": 7,
+                "title": "Part of the breast(s) or a lump removed"
+              },
+              {
+                "const": 8,
+                "title": "Both breasts removed"
+              },
+              {
+                "const": 9,
+                "title": "Breast reconstruction"
+              },
+              {
+                "const": 10,
+                "title": "Other"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only completed when R2_BBD_Surgery = 1 (Yes).",
+            "x-answerIDs": {
+              "0": 10,
+              "1": 964,
+              "2": 1002,
+              "3": 1006,
+              "4": 1004,
+              "5": 966,
+              "6": 965,
+              "7": 968,
+              "8": 967,
+              "9": 1033,
+              "10": 13
+            },
+            "x-formerName": [
+              "Q5_4_type_1",
+              "R2brsurgtype2",
+              "R2brsurgtype3",
+              "R2brsurgtype4"
+            ],
+            "x-questionID": 1118,
+            "x-pii": false
+          },
+          "R2_BBD_OtherType": {
+            "title": "Other breast operation, written in",
+            "description": "Other breast operation, written in.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 257",
+                "S02:Source question (5:4) Please specify the other breast operation"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-universe": "Only completed when R2_BBD_ProcedureType = 10 (Other).",
+            "x-formerName": [
+              "Q5_4_other",
+              "R2brsurgother2",
+              "R2brsurgother3",
+              "R2brsurgother4"
+            ],
+            "x-questionID": 1119,
+            "x-pii": false
+          },
+          "R2_BBD_Surgery_Date_Shifted": {
+            "title": "R2_BBD_Surgery_Date_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R2_BBD_SurgeryMonth",
+              "R2_BBD_SurgeryYear"
+            ],
+            "x-pii": false
+          },
+          "R2_BBD_SurgeryInfo": {
+            "title": "Further information on a later operation",
+            "description": "Further information on a later breast operation, given on the back page.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 269",
+                "S02:Source question (5:4) Info on the breast surgery"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-universe": "Only the 2nd to 4th operation have it; the back page of the form, not question 5.4.",
+            "x-formerName": [
+              "R2brsurginfo2",
+              "R2brsurginfo3",
+              "R2brsurginfo4"
+            ],
+            "x-questionID": 1396,
+            "x-pii": false
+          }
+        },
+        "required": [
+          "R2_BreastOperation_Num",
+          "R2_BBD_ProcedureType",
+          "R2_BBD_OtherType",
+          "R2_BBD_Surgery_Date_Shifted",
+          "R2_BBD_SurgeryInfo"
+        ],
+        "additionalProperties": false
+      },
+      "x-pii": false,
+      "x-universe": "Only completed when R2_BBD_Surgery = 1 (Yes)."
+    },
+    "R2_BBD_SurgeryMore": {
+      "title": "More than 1 breast operation",
+      "description": "Tick box: more than one breast operation since the recruitment questionnaire, described on the back page.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 262",
+          "S02:Source question (5:4) If you have had more than one breast operation since 1st January 20XX, please select"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_BBD_Surgery = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 971
+      },
+      "x-formerName": "Q5_4_more",
+      "x-questionID": 1397,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_BreastCancer",
+    "R2_BreastPreCancer",
+    "BreastCancers",
+    "BBD",
+    "R2_BBD_OtherCondition",
+    "R2_BBD_Further",
+    "R2_BBD_Surgery",
+    "BreastOperations",
+    "R2_BBD_SurgeryMore"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R007: the form says 'If yes, what was the type of operation?'. When the participant answers No to having had a breast operation (R2_BBD_Surgery), the breast operations table and the box for more than one operation are not asked, so those fields carry the missing sentinel and the list is empty.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (5:4) Since 1st January 20XX, have you had breast operations (including biopsies/breast reduction/enlargement)"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_BBD_Surgery"
+        ],
+        "properties": {
+          "R2_BBD_Surgery": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_BBD_SurgeryMore": {
+            "const": -999
+          },
+          "BreastOperations": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

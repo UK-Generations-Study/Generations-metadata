@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/jobs_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Jobs (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from jobs.json containing Participant's night work since the recruitment questionnaire and physical activity and outdoor exposure at work.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_NightWorkSinceLast": {
+      "title": "Had night work since recruitment",
+      "description": "Whether the participant has had any job that regularly involved work in the late evening or night (between 10 pm and 7 am) since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 334",
+          "S02:Source question (7:1) Have you had any jobs involving late evening or night work since 1st January 20XX?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q7_1_1",
+      "x-questionID": 2059,
+      "x-pii": false
+    },
+    "NightWork": {
+      "title": "Details of each night work job",
+      "description": "Jobs involving late evening or night work since the recruitment questionnaire (one entry per job).",
+      "x-provenance": {
+        "default": "S01:ArrayDef row 8",
+        "minItems": "S01:ArrayDef row 8",
+        "maxItems": "S01:ArrayDef row 8"
+      },
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "R2_NightWork_Num": {
+            "x-role": "entity key",
+            "title": "Which job this entry refers to (1st to 5th)",
+            "x-provenance": {
+              "default": "S01:ArrayDef row 8"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "x-pii": false
+          },
+          "R2_NightWorkType": {
+            "title": "Type of night work",
+            "description": "Type of night work performed.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 335",
+                "S02:Source question (7:1) Type of job"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-universe": "Only completed when R2_NightWorkSinceLast = 1 (Yes).",
+            "x-formerName": [
+              "Q7_1_type1",
+              "Q7_1_type2",
+              "R2nightwtype3",
+              "R2nightwtype4",
+              "R2nightwtype5"
+            ],
+            "x-questionID": 2060,
+            "x-pii": false
+          },
+          "R2_NightWork_Start_Shifted": {
+            "title": "R2_NightWork_Start_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R2_NightWorkStartYear"
+            ],
+            "x-pii": false
+          },
+          "R2_NightWork_End_Shifted": {
+            "title": "R2_NightWork_End_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R2_NightWorkEndYear"
+            ],
+            "x-pii": false
+          },
+          "R2_NightWorkDaysWeek": {
+            "title": "Night work days per week",
+            "description": "Weekly frequency of night work.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 338",
+                "S02:Source question (7:1) Number of days per week (late evening or at night)"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only completed when R2_NightWorkSinceLast = 1 (Yes).",
+            "x-formerName": [
+              "Q7_1_days1",
+              "Q7_1_days2",
+              "R2nightwdays3",
+              "R2nightwdays4",
+              "R2nightwdays5"
+            ],
+            "x-questionID": 2063,
+            "x-pii": false,
+            "x-unit": "days"
+          },
+          "R2_NightWorkHrsWeek": {
+            "title": "Hours worked on the night work days",
+            "description": "Duration of nightly work hours.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 339",
+                "S02:Source question (7:1) Usual number of hours per day worked between 10pm and 7am"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only completed when R2_NightWorkSinceLast = 1 (Yes).",
+            "x-formerName": [
+              "Q7_1_hrs1",
+              "Q7_1_hrs2",
+              "R2nightwhrs3",
+              "R2nightwhrs4",
+              "R2nightwhrs5"
+            ],
+            "x-questionID": 2064,
+            "x-pii": false,
+            "x-unit": "hours"
+          }
+        },
+        "required": [
+          "R2_NightWork_Num",
+          "R2_NightWorkType",
+          "R2_NightWork_Start_Shifted",
+          "R2_NightWork_End_Shifted",
+          "R2_NightWorkDaysWeek",
+          "R2_NightWorkHrsWeek"
+        ],
+        "additionalProperties": false
+      },
+      "x-pii": false,
+      "x-universe": "Only completed when R2_NightWorkSinceLast = 1 (Yes)."
+    },
+    "R2_NightWorkMore": {
+      "title": "More than 2 night work jobs",
+      "description": "Flag for additional night work episodes.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 345",
+          "S02:Source question (7:1) If you have had more jobs since 1st January 20XX involving work at night, please select"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_NightWorkSinceLast = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2112
+      },
+      "x-formerName": "Q7_1_more",
+      "x-questionID": 2070,
+      "x-pii": false
+    },
+    "R2_WorkPhysicalActivity": {
+      "title": "Physical activity at work",
+      "description": "Which best describes the participant's physical activity at work in the last 12 months: sedentary, standing or walking, strenuous or not working.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 361",
+          "S02:Source question (7:2) What best describes your physical activity at work in the last 12 months?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Sedentary (mostly sitting)"
+        },
+        {
+          "const": 2,
+          "title": "Strenuous"
+        },
+        {
+          "const": 3,
+          "title": "Standing or walking but not strenuous"
+        },
+        {
+          "$ref": "../defs.json#/$defs/not_applicable",
+          "$comment": "local code 4 (Not applicable) recoded by the ETL sentinel step"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2113,
+        "2": 2114,
+        "3": 2115,
+        "-666": 6
+      },
+      "x-formerName": "Q7_2_1",
+      "x-questionID": 2071,
+      "x-pii": false
+    },
+    "R2_WorkIndoorsOutdoors": {
+      "title": "Work indoors or outdoors",
+      "description": "Whether the participant's work in the last 10 years was all outdoors, mostly outdoors, partly outdoors, all or almost all inside, or not working.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 362",
+          "S02:Source question (7:3) In the last 10 years, has your work been mainly indoors or outdoors?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "All outdoors"
+        },
+        {
+          "const": 2,
+          "title": "Mostly outdoors"
+        },
+        {
+          "const": 3,
+          "title": "Partly outdoors, partly inside (or in vehicle)"
+        },
+        {
+          "const": 4,
+          "title": "All or almost all inside (or in a vehicle)"
+        },
+        {
+          "$ref": "../defs.json#/$defs/not_applicable",
+          "$comment": "local code 5 (Not applicable) recoded by the ETL sentinel step"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2116,
+        "2": 2117,
+        "3": 2118,
+        "4": 2119,
+        "-666": 6
+      },
+      "x-formerName": "Q7_3_1",
+      "x-questionID": 2072,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_NightWorkSinceLast",
+    "NightWork",
+    "R2_NightWorkMore",
+    "R2_WorkPhysicalActivity",
+    "R2_WorkIndoorsOutdoors"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R010: the form says 'If 'yes', type of job, years, days per week and hours'. When the participant answers No to late evening or night jobs (R2_NightWorkSinceLast), the night work jobs table and the box for more than two jobs are not asked, so those fields carry the missing sentinel and the list is empty.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (7:1) Have you had any jobs involving late evening or night work since 1st January 20XX?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_NightWorkSinceLast"
+        ],
+        "properties": {
+          "R2_NightWorkSinceLast": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_NightWorkMore": {
+            "const": -999
+          },
+          "NightWork": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

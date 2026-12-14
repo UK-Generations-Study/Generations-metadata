@@ -1,0 +1,2894 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/alcohol_smoking_diet_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Alcohol, Smoking, and Diet (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from alcohol_smoking_diet.json containing Participant's recent alcohol consumption, smoking history, diet, and use of vitamin and other supplements.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_AlcoholUse": {
+      "title": "Has drunk alcohol since recruitment",
+      "description": "Whether the participant has drunk any alcoholic drinks since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 391",
+          "S02:Source question (8:1) Since 1st January 20XX, have you drunk any alcoholic drinks?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_1_1",
+      "x-questionID": 2150,
+      "x-pii": false
+    },
+    "R2_AlcoholStopAge": {
+      "title": "Age when stopped drinking alcohol completely",
+      "description": "Age at which the participant stopped drinking alcohol completely.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 392",
+          "S02:Source question (8:1) If stopped drinking, at what age did you stop?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed by participants who have stopped drinking alcohol completely.",
+      "x-formerName": "Q8_1_age",
+      "x-questionID": 2153,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_AlcoholRedWine": {
+      "title": "Glasses of red wine per week",
+      "description": "Glasses of red wine usually drunk per week in the last 6 months.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 393",
+          "S02:Source question (8:2) In the last 6 months, how much of Red wine did you drink per week? (glasses)"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_2_1",
+      "x-questionID": 2156,
+      "x-pii": false
+    },
+    "R2_AlcoholWhiteWine": {
+      "title": "Glasses of white wine per week",
+      "description": "Glasses of white wine usually drunk per week in the last 6 months.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 394",
+          "S02:Source question (8:2) In the last 6 months, how much of White wine did you drink per week? (glasses)"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_2_2",
+      "x-questionID": 2155,
+      "x-pii": false
+    },
+    "R2_AlcoholRoseWine": {
+      "title": "Glasses of rose wine per week",
+      "description": "Glasses of rose wine usually drunk per week in the last 6 months.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 395",
+          "S02:Source question (8:2) In the last 6 months, how much of Rosé wine did you drink per week? (glasses)"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_2_3",
+      "x-questionID": 2217,
+      "x-pii": false
+    },
+    "R2_AlcoholLiqueur": {
+      "title": "Glasses of sherry, liqueurs or similar per week",
+      "description": "Glasses of sherry, liqueurs, Martini and similar drinks usually drunk per week in the last 6 months.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 396",
+          "S02:Source question (8:2) In the last 6 months, how much of Sherry, liqueurs, Martini and other similar drinks did you drink per week? (glasses)"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_2_4",
+      "x-questionID": 2157,
+      "x-pii": false
+    },
+    "R2_AlcoholBeer": {
+      "title": "Pints of beer, lager, stout or cider per week",
+      "description": "Pints of beer, lager, stout or cider usually drunk per week in the last 6 months.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 397",
+          "S02:Source question (8:2) In the last 6 months, how much of Beer, lager, stout or cider did you drink per week (pints)?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_2_5",
+      "x-questionID": 2154,
+      "x-pii": false
+    },
+    "R2_AlcoholSpirits": {
+      "title": "Glasses of spirits or alcopops per week",
+      "description": "Glasses (singles) of alcopops or spirits usually drunk per week in the last 6 months.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 398",
+          "S02:Source question (8:2) In the last 6 months, how much of Alcopops or spirits (e.g. vodka, gin, whisky, brandy)(singles) did you drink per week?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_2_6",
+      "x-questionID": 2158,
+      "x-pii": false
+    },
+    "R2_AlcoholOther": {
+      "title": "Glasses of other alcohol per week",
+      "description": "Glasses of other types of alcohol usually drunk per week in the last 6 months.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 399",
+          "S02:Source question (8:2) In the last 6 months, how much of other alcohol did you drink per week? (glasses)"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_2_7",
+      "x-questionID": 2159,
+      "x-pii": false
+    },
+    "R2_AlcoholTypeOther": {
+      "title": "Other type of alcohol, written in",
+      "description": "Other type of alcohol drunk, written in.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 400",
+          "S02:Source question (8:2) Specify the other type of alcohol"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-universe": "Only completed when other types of alcohol are given (R2_AlcoholOther).",
+      "x-formerName": "Q8_2_other",
+      "x-questionID": 2172,
+      "x-pii": false
+    },
+    "R2_AlcoholDaysRecentWeek": {
+      "title": "Days with alcohol in the last 7 days",
+      "description": "Recent alcohol consumption frequency.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 401",
+          "S02:Source question (8:3) On how many days in the last 7 days have you drunk alcohol?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_3",
+      "x-questionID": 2173,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_SmokingRegularUse": {
+      "title": "Has been a regular smoker since recruitment",
+      "description": "Whether the participant has been a regular smoker (most days for at least 6 months) since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 402",
+          "S02:Source question (8:4) Since 1st January 20XX, have you at any time been a regular smoker? (most days for at least 6 months)"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_4_1",
+      "x-questionID": 2174,
+      "x-pii": false
+    },
+    "R2_Cigarettes": {
+      "title": "Cigarettes smoked per day",
+      "description": "Cigarettes per day the participant usually smoked.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 403",
+          "S02:Source question (8:5) How many cigarettes per day did you usually smoke?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_SmokingRegularUse = 1 (Yes).",
+      "x-formerName": "Q8_5",
+      "x-questionID": 2180,
+      "x-pii": false
+    },
+    "R2_SmokingCurrentUse": {
+      "title": "Still smokes regularly",
+      "description": "Current smoking status.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 404",
+          "S02:Source question (8:6) Do you still smoke regularly?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_SmokingRegularUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_6_1",
+      "x-questionID": 2177,
+      "x-pii": false
+    },
+    "R2_SmokingStopAge": {
+      "title": "Age when stopped smoking",
+      "description": "Age participant discontinued smoking.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 405",
+          "S02:Source question (8:6) If no, at what age did you stop smoking?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_SmokingCurrentUse = 2 (No).",
+      "x-formerName": "Q8_6_age",
+      "x-questionID": 2178,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_FreshFruitFreq": {
+      "title": "How often fresh fruit is eaten",
+      "description": "How often the participant usually eats fresh fruit.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 406",
+          "S02:Source question (8:7) In recent months, how often do you usually eat Fresh fruit?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_1_1",
+      "x-questionID": 2218,
+      "x-pii": false
+    },
+    "R2_DriedFruitFreq": {
+      "title": "How often dried fruit is eaten",
+      "description": "How often the participant usually eats dried fruit.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 407",
+          "S02:Source question (8:7) In recent months, how often do you usually eat Dried fruit?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_2_1",
+      "x-questionID": 2219,
+      "x-pii": false
+    },
+    "R2_GrapefruitFreq": {
+      "title": "How often grapefruit is eaten",
+      "description": "How often the participant usually eats grapefruit.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 408",
+          "S02:Source question (8:7) In recent months, how often do you usually eat Grape fruit?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_3_1",
+      "x-questionID": 2220,
+      "x-pii": false
+    },
+    "R2_GrapefruitJuiceFreq": {
+      "title": "How often grapefruit juice is drunk",
+      "description": "How often the participant usually drinks grapefruit juice.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 409",
+          "S02:Source question (8:7) In recent months, how often do you usually eat Grape fruit juice?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_4_1",
+      "x-questionID": 2221,
+      "x-pii": false
+    },
+    "R2_BreakfastCerealFreq": {
+      "title": "How often breakfast cereal is eaten",
+      "description": "How often the participant usually eats breakfast cereal.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 410",
+          "S02:Source question (8:7) In recent months, how often do you usually eat Breakfast cereal?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_5_1",
+      "x-questionID": 2222,
+      "x-pii": false
+    },
+    "R2_SaladRawVegFreq": {
+      "title": "How often salad or raw vegetables are eaten",
+      "description": "How often the participant usually eats salad or raw vegetables.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 411",
+          "S02:Source question (8:7) In recent months, how often do you usually eat Salad or raw vegetables?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_6_1",
+      "x-questionID": 2223,
+      "x-pii": false
+    },
+    "R2_CookedVegFreq": {
+      "title": "How often cooked vegetables are eaten",
+      "description": "How often the participant usually eats cooked vegetables (not potatoes).",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 412",
+          "S02:Source question (8:7) In recent months, how often do you usually eat cooked vegetables (not potatoes)?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_7_1",
+      "x-questionID": 2224,
+      "x-pii": false
+    },
+    "R2_TunaFreq": {
+      "title": "How often tuna is eaten",
+      "description": "How often the participant usually eats tuna.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 413",
+          "S02:Source question (8:7) In recent months, how often do you usually eat Tuna?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_8_1",
+      "x-questionID": 2225,
+      "x-pii": false
+    },
+    "R2_SalmonFreq": {
+      "title": "How often salmon is eaten",
+      "description": "How often the participant usually eats salmon.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 414",
+          "S02:Source question (8:7) In recent months, how often do you usually eat Salmon?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_9_1",
+      "x-questionID": 2226,
+      "x-pii": false
+    },
+    "R2_OtherOilyFishFreq": {
+      "title": "How often other oily fish is eaten",
+      "description": "How often the participant usually eats other oily fish (e.g. mackerel, kippers, herring, sardines, pilchards).",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 415",
+          "S02:Source question (8:7) In recent months, how often do you usually eat other oily fish?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once a week"
+        },
+        {
+          "const": 3,
+          "title": "About once per week"
+        },
+        {
+          "const": 4,
+          "title": "Most days"
+        },
+        {
+          "const": 5,
+          "title": "Once per day"
+        },
+        {
+          "const": 6,
+          "title": "Twice or more per day"
+        },
+        {
+          "const": 7,
+          "title": "Most days + once per day"
+        },
+        {
+          "const": 8,
+          "title": "Most days + twice per day"
+        },
+        {
+          "const": 9,
+          "title": "Less than once + about once per week"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 2233,
+        "3": 2234,
+        "4": 2235,
+        "5": 2236,
+        "6": 2237,
+        "7": 2238,
+        "8": 2239,
+        "9": 2240
+      },
+      "x-formerName": "Q8_7_10_1",
+      "x-questionID": 2227,
+      "x-pii": false
+    },
+    "R2_FolicAcidSuppUse": {
+      "title": "Has taken folic acid since recruitment",
+      "description": "Whether the participant has taken folic acid or folate since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 416",
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Folic acid or folate?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_8_1_1",
+      "x-questionID": 1729,
+      "x-pii": false
+    },
+    "R2_FolicAcidDurationYears": {
+      "title": "Years folic acid was taken",
+      "description": "Total years the participant has taken folic acid or folate since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 417",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Folic acid or folate? - Years"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_FolicAcidSuppUse = 1 (Yes).",
+      "x-formerName": "Q8_8_1_Y",
+      "x-questionID": 1730,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_FolicAcidDurationMonths": {
+      "title": "Extra months folic acid was taken",
+      "description": "Additional months the participant has taken folic acid or folate since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 418",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Folic acid or folate? - Month"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_FolicAcidSuppUse = 1 (Yes).",
+      "x-formerName": "Q8_8_1_M",
+      "x-questionID": 2228,
+      "x-pii": false,
+      "x-unit": "months"
+    },
+    "R2_FolicAcidDurationUnder1Month": {
+      "title": "Folic acid taken for under 1 month",
+      "description": "Tick box: the participant has taken folic acid or folate for under one month in total.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 419",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Folic acid or folate? - under a month"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_FolicAcidSuppUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2241
+      },
+      "x-formerName": "Q8_8_1_less",
+      "x-questionID": 2229,
+      "x-pii": false
+    },
+    "R2_VitaminDSuppUse": {
+      "title": "Has taken vitamin D since recruitment",
+      "description": "Whether the participant has taken vitamin D since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 420",
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Vitamin D?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_8_2_1",
+      "x-questionID": 1731,
+      "x-pii": false
+    },
+    "R2_VitaminDDurationYears": {
+      "title": "Years vitamin D was taken",
+      "description": "Total years the participant has taken vitamin D since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 421",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Vitamin D? - Years"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_VitaminDSuppUse = 1 (Yes).",
+      "x-formerName": "Q8_8_2_Y",
+      "x-questionID": 1732,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_VitaminDDurationMonths": {
+      "title": "Extra months vitamin D was taken",
+      "description": "Additional months the participant has taken vitamin D since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 422",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Vitamin D? - Month"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_VitaminDSuppUse = 1 (Yes).",
+      "x-formerName": "Q8_8_2_M",
+      "x-questionID": 2230,
+      "x-pii": false,
+      "x-unit": "months"
+    },
+    "R2_VitaminDDurationUnder1Month": {
+      "title": "Vitamin D taken for under 1 month",
+      "description": "Tick box: the participant has taken vitamin D for under one month in total.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 423",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Vitamin D? - under a month"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_VitaminDSuppUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2241
+      },
+      "x-formerName": "Q8_8_2_less",
+      "x-questionID": 2231,
+      "x-pii": false
+    },
+    "R2_CalciumSuppUse": {
+      "title": "Has taken calcium since recruitment",
+      "description": "Whether the participant has taken calcium since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 424",
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Calcium?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_8_3_1",
+      "x-questionID": 1733,
+      "x-pii": false
+    },
+    "R2_CalciumDurationYears": {
+      "title": "Years calcium was taken",
+      "description": "Total years the participant has taken calcium since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 425",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Calcium? - Years"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_CalciumSuppUse = 1 (Yes).",
+      "x-formerName": "Q8_8_3_Y",
+      "x-questionID": 1734,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_CalciumDurationMonths": {
+      "title": "Extra months calcium was taken",
+      "description": "Additional months the participant has taken calcium since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 426",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Calcium? - Month"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_CalciumSuppUse = 1 (Yes).",
+      "x-formerName": "Q8_8_3_M",
+      "x-questionID": 2232,
+      "x-pii": false,
+      "x-unit": "months"
+    },
+    "R2_CalciumDurationUnder1Month": {
+      "title": "Calcium taken for under 1 month",
+      "description": "Tick box: the participant has taken calcium for under one month in total.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 427",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Calcium? - under a month"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_CalciumSuppUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2241
+      },
+      "x-formerName": "Q8_8_3_less",
+      "x-questionID": 2233,
+      "x-pii": false
+    },
+    "R2_CodLiverOilUse": {
+      "title": "Has taken cod liver oil since recruitment",
+      "description": "Whether the participant has taken cod liver oil since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 428",
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Cod liver oil?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_8_4_1",
+      "x-questionID": 2234,
+      "x-pii": false
+    },
+    "R2_CodLiverOilDurationYears": {
+      "title": "Years cod liver oil was taken",
+      "description": "Total years the participant has taken cod liver oil since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 429",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Cod liver oil? - Years"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_CodLiverOilUse = 1 (Yes).",
+      "x-formerName": "Q8_8_4_Y",
+      "x-questionID": 2235,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_CodLiverOilDurationMonths": {
+      "title": "Extra months cod liver oil was taken",
+      "description": "Additional months the participant has taken cod liver oil since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 430",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Cod liver oil? - Month"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_CodLiverOilUse = 1 (Yes).",
+      "x-formerName": "Q8_8_4_M",
+      "x-questionID": 2236,
+      "x-pii": false,
+      "x-unit": "months"
+    },
+    "R2_CodLiverOilDurationUnder1Month": {
+      "title": "Cod liver oil taken for under 1 month",
+      "description": "Tick box: the participant has taken cod liver oil for under one month in total.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 431",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Cod liver oil? - under a month"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_CodLiverOilUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2241
+      },
+      "x-formerName": "Q8_8_4_less",
+      "x-questionID": 2237,
+      "x-pii": false
+    },
+    "R2_OtherFishOilUse": {
+      "title": "Has taken other fish oil since recruitment",
+      "description": "Whether the participant has taken other fish oil since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 432",
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Other fish oil?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_8_5_1",
+      "x-questionID": 2238,
+      "x-pii": false
+    },
+    "R2_OtherFishOilDurationYears": {
+      "title": "Years other fish oil was taken",
+      "description": "Total years the participant has taken other fish oil since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 433",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken other fish oil? - Years"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_OtherFishOilUse = 1 (Yes).",
+      "x-formerName": "Q8_8_5_Y",
+      "x-questionID": 2239,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_OtherFishOilDurationMonths": {
+      "title": "Extra months other fish oil was taken",
+      "description": "Additional months the participant has taken other fish oil since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 434",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken other fish oil? - Month"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_OtherFishOilUse = 1 (Yes).",
+      "x-formerName": "Q8_8_5_M",
+      "x-questionID": 2240,
+      "x-pii": false,
+      "x-unit": "months"
+    },
+    "R2_OtherFishOilDurationUnder1Month": {
+      "title": "Other fish oil taken for under 1 month",
+      "description": "Tick box: the participant has taken other fish oil for under one month in total.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 435",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken other fish oil? - under a month"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_OtherFishOilUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2241
+      },
+      "x-formerName": "Q8_8_5_less",
+      "x-questionID": 2241,
+      "x-pii": false
+    },
+    "R2_MultivitaminUse": {
+      "title": "Has taken multivitamins since recruitment",
+      "description": "Whether the participant has taken multivitamins since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 436",
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Multivitamins?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_8_6_1",
+      "x-questionID": 2242,
+      "x-pii": false
+    },
+    "R2_MultivitaminDurationYears": {
+      "title": "Years multivitamins were taken",
+      "description": "Total years the participant has taken multivitamins since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 437",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Multivitamins? - Years"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_MultivitaminUse = 1 (Yes).",
+      "x-formerName": "Q8_8_6_Y",
+      "x-questionID": 2243,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_MultivitaminDurationMonths": {
+      "title": "Extra months multivitamins were taken",
+      "description": "Additional months the participant has taken multivitamins since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 438",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Multivitamins? - Month"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_MultivitaminUse = 1 (Yes).",
+      "x-formerName": "Q8_8_6_M",
+      "x-questionID": 2244,
+      "x-pii": false,
+      "x-unit": "months"
+    },
+    "R2_MultivitaminDurationUnder1Month": {
+      "title": "Multivitamins taken for under 1 month",
+      "description": "Tick box: the participant has taken multivitamins for under one month in total.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 439",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Multivitamins? - under a month"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_MultivitaminUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2241
+      },
+      "x-formerName": "Q8_8_6_less",
+      "x-questionID": 2245,
+      "x-pii": false
+    },
+    "R2_VitaminCUse": {
+      "title": "Has taken vitamin C since recruitment",
+      "description": "Whether the participant has taken vitamin C since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 440",
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Vitamin C?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_8_7_1",
+      "x-questionID": 2246,
+      "x-pii": false
+    },
+    "R2_VitaminCDurationYears": {
+      "title": "Years vitamin C was taken",
+      "description": "Total years the participant has taken vitamin C since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 441",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Vitamin C? - Years"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_VitaminCUse = 1 (Yes).",
+      "x-formerName": "Q8_8_7_Y",
+      "x-questionID": 2247,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_VitaminCDurationMonths": {
+      "title": "Extra months vitamin C was taken",
+      "description": "Additional months the participant has taken vitamin C since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 442",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Vitamin C? - Month"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_VitaminCUse = 1 (Yes).",
+      "x-formerName": "Q8_8_7_M",
+      "x-questionID": 2248,
+      "x-pii": false,
+      "x-unit": "months"
+    },
+    "R2_VitaminCDurationUnder1Month": {
+      "title": "Vitamin C taken for under 1 month",
+      "description": "Tick box: the participant has taken vitamin C for under one month in total.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 443",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken Vitamin C? - under a month"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_VitaminCUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2241
+      },
+      "x-formerName": "Q8_8_7_less",
+      "x-questionID": 2249,
+      "x-pii": false
+    },
+    "R2_OtherVitaminsUse": {
+      "title": "Has taken other vitamins since recruitment",
+      "description": "Whether the participant has taken other vitamins since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 444",
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken other vitamins?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q8_8_8_1",
+      "x-questionID": 1735,
+      "x-pii": false
+    },
+    "R2_OtherVitaminsDurationYears": {
+      "title": "Years other vitamins were taken",
+      "description": "Total years the participant has taken other vitamins since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 445",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken other vitamins? - Years"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_OtherVitaminsUse = 1 (Yes).",
+      "x-formerName": "Q8_8_8_Y",
+      "x-questionID": 2250,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_OtherVitaminsDurationMonths": {
+      "title": "Extra months other vitamins were taken",
+      "description": "Additional months the participant has taken other vitamins since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 446",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken other vitamins? - Month"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_OtherVitaminsUse = 1 (Yes).",
+      "x-formerName": "Q8_8_8_M",
+      "x-questionID": 2251,
+      "x-pii": false,
+      "x-unit": "months"
+    },
+    "R2_OtherVitaminsDurationUnder1Month": {
+      "title": "Other vitamins taken for under 1 month",
+      "description": "Tick box: the participant has taken other vitamins for under one month in total.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 447",
+          "S02:Source question (8:8) Since 1st January 20XX, how long you have been treated with or taken other vitamins? - under a month"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_OtherVitaminsUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 2241
+      },
+      "x-formerName": "Q8_8_8_less",
+      "x-questionID": 2252,
+      "x-pii": false
+    },
+    "R2_VitaminSuppOther": {
+      "title": "Other vitamin supplement taken",
+      "description": "Tick box: the participant took another vitamin supplement.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 448",
+          "S02:Source question (8:8) Since 1st January 20XX, specify the other vitamins taken"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-formerName": "Q8_8_other",
+      "x-questionID": 1738,
+      "x-pii": false
+    },
+    "R2_MilkType": {
+      "title": "Type of milk usually had",
+      "description": "Type of milk the participant usually has.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 449",
+          "S02:Source question (8:9) What type of milk do you usually have?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Full fat"
+        },
+        {
+          "const": 2,
+          "title": "Semi-skimmed"
+        },
+        {
+          "const": 3,
+          "title": "Skimmed"
+        },
+        {
+          "const": 4,
+          "title": "Goat's or sheep's milk"
+        },
+        {
+          "const": 5,
+          "title": "Soya milk"
+        },
+        {
+          "const": 6,
+          "title": "Other milk"
+        },
+        {
+          "const": 7,
+          "title": "Don't drink or use milk"
+        },
+        {
+          "const": 8,
+          "title": "Full + semi skimmed"
+        },
+        {
+          "const": 9,
+          "title": "Full + soya"
+        },
+        {
+          "const": 10,
+          "title": "Semi skimmed + skimmed"
+        },
+        {
+          "const": 11,
+          "title": "Semi skimmed + soya"
+        },
+        {
+          "const": 12,
+          "title": "Semi skimmed + other"
+        },
+        {
+          "const": 13,
+          "title": "Skimmed + soya"
+        },
+        {
+          "const": 14,
+          "title": "Full + Skimmed"
+        },
+        {
+          "const": 15,
+          "title": "Full + Goats"
+        },
+        {
+          "const": 16,
+          "title": "Full + Other"
+        },
+        {
+          "const": 17,
+          "title": "Semi skimmed + Goats"
+        },
+        {
+          "const": 18,
+          "title": "Skimmed + Goats"
+        },
+        {
+          "const": 19,
+          "title": "Skimmed + Other"
+        },
+        {
+          "const": 20,
+          "title": "Goats + Soya"
+        },
+        {
+          "const": 21,
+          "title": "Goats + Other"
+        },
+        {
+          "const": 22,
+          "title": "Soya + Other"
+        },
+        {
+          "const": 23,
+          "title": "3 or more"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 6007,
+        "2": 6008,
+        "3": 6009,
+        "4": 6010,
+        "5": 6011,
+        "6": 13,
+        "7": 6012,
+        "8": 6013,
+        "9": 6014,
+        "10": 6015,
+        "11": 6016,
+        "12": 6017,
+        "13": 6018,
+        "14": 6019,
+        "15": 6020,
+        "16": 6021,
+        "17": 6022,
+        "18": 6023,
+        "19": 6024,
+        "20": 6025,
+        "21": 6026,
+        "22": 6027,
+        "23": 6028
+      },
+      "x-formerName": "Q8_9_1_1",
+      "x-questionID": 2253,
+      "x-pii": false
+    },
+    "R2_MilkTypeOther": {
+      "title": "Other type of milk, written in",
+      "description": "Other type of milk, written in.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 450",
+          "S02:Source question (8:9) Specify the other type of milk"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-universe": "Only completed when the type of milk includes Other.",
+      "x-formerName": "Q8_9_other",
+      "x-questionID": 2254,
+      "x-pii": false
+    },
+    "R2_MilkAmountDay": {
+      "title": "Amount of milk usually had per day",
+      "description": "How much milk the participant usually drinks per day, including milk added to coffee, tea or cereals.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 451",
+          "S02:Source question (8:9) How much milk do you drink per day?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "None"
+        },
+        {
+          "const": 2,
+          "title": "Less than 1/4 pint"
+        },
+        {
+          "const": 3,
+          "title": "About 1/4 pint"
+        },
+        {
+          "const": 4,
+          "title": "About 1/2 pint"
+        },
+        {
+          "const": 5,
+          "title": "About 3/4 pint"
+        },
+        {
+          "const": 6,
+          "title": "About 1 pint"
+        },
+        {
+          "const": 7,
+          "title": "About 1.5 pint"
+        },
+        {
+          "const": 8,
+          "title": "2 or more pints"
+        },
+        {
+          "const": 9,
+          "title": "None + <1/4 pint"
+        },
+        {
+          "const": 10,
+          "title": "Less 1/4 + About 1/4"
+        },
+        {
+          "const": 11,
+          "title": "About 1/4 + About 1/2"
+        },
+        {
+          "const": 12,
+          "title": "About 1/2 + About 3/4"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 6029,
+        "2": 6030,
+        "3": 6031,
+        "4": 6032,
+        "5": 6033,
+        "6": 6034,
+        "7": 6035,
+        "8": 6036,
+        "9": 6037,
+        "10": 6038,
+        "11": 6039,
+        "12": 6040
+      },
+      "x-formerName": "Q8_9_2_1",
+      "x-questionID": 2255,
+      "x-pii": false
+    },
+    "R2_CoffeeFreq": {
+      "title": "How often coffee is drunk",
+      "description": "How often the participant drinks coffee.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 452",
+          "S02:Source question (8:10) How often do you drink coffee?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once per week"
+        },
+        {
+          "const": 3,
+          "title": "1-6 cups a week"
+        },
+        {
+          "const": 4,
+          "title": "1 cup a day"
+        },
+        {
+          "const": 5,
+          "title": "2-3 cups a day"
+        },
+        {
+          "const": 6,
+          "title": "4 or more cups a day"
+        },
+        {
+          "const": 7,
+          "title": "Never & <1 a week"
+        },
+        {
+          "const": 8,
+          "title": "1 per day & 2-3 per day"
+        },
+        {
+          "const": 9,
+          "title": "Never & 1-6 per week"
+        },
+        {
+          "const": 10,
+          "title": "1-6 a week & 1 per day"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 6041,
+        "3": 6042,
+        "4": 6043,
+        "5": 6044,
+        "6": 6045,
+        "7": 6046,
+        "8": 6047,
+        "9": 6048,
+        "10": 6049
+      },
+      "x-formerName": "Q8_10_1_1",
+      "x-questionID": 2256,
+      "x-pii": false
+    },
+    "R2_CoffeeType": {
+      "title": "Type of coffee usually drunk",
+      "description": "Type of coffee the participant usually drinks.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 453",
+          "S02:Source question (8:10) What type of coffee do you usually drink?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Instant"
+        },
+        {
+          "const": 2,
+          "title": "Instant decaffeinated"
+        },
+        {
+          "const": 3,
+          "title": "Ground (e.g. filter)"
+        },
+        {
+          "const": 4,
+          "title": "Ground decaffeinated"
+        },
+        {
+          "const": 5,
+          "title": "Instant & Ground"
+        },
+        {
+          "const": 6,
+          "title": "Instant & Instant decaf"
+        },
+        {
+          "const": 7,
+          "title": "Instant & Ground decaf"
+        },
+        {
+          "const": 8,
+          "title": "Instant decaf & Ground"
+        },
+        {
+          "const": 9,
+          "title": "Instant decaf & Ground decaf"
+        },
+        {
+          "const": 10,
+          "title": "Ground & Ground decaf"
+        },
+        {
+          "const": 11,
+          "title": "Instant & Instant decaf & Ground"
+        },
+        {
+          "const": 12,
+          "title": "Instant & Instant decaf & Ground decaf"
+        },
+        {
+          "const": 13,
+          "title": "Instant & Ground & Ground decaf"
+        },
+        {
+          "const": 14,
+          "title": "Instant decaf & Ground & Ground decaf"
+        },
+        {
+          "const": 15,
+          "title": "All four"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed by participants who drink coffee.",
+      "x-answerIDs": {
+        "0": 10,
+        "1": 6050,
+        "2": 6051,
+        "3": 6052,
+        "4": 6053,
+        "5": 6054,
+        "6": 6055,
+        "7": 6056,
+        "8": 6057,
+        "9": 6058,
+        "10": 6059,
+        "11": 6060,
+        "12": 6061,
+        "13": 6062,
+        "14": 6063,
+        "15": 6064
+      },
+      "x-formerName": "Q8_10_2_1",
+      "x-questionID": 2257,
+      "x-pii": false
+    },
+    "R2_TeaFreq": {
+      "title": "How often tea is drunk",
+      "description": "How often the participant drinks tea.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 454",
+          "S02:Source question (8:11) How often do you drink tea?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Never"
+        },
+        {
+          "const": 2,
+          "title": "Less than once per week"
+        },
+        {
+          "const": 3,
+          "title": "1-6 cups a week"
+        },
+        {
+          "const": 4,
+          "title": "1 cup a day"
+        },
+        {
+          "const": 5,
+          "title": "2-3 cups a day"
+        },
+        {
+          "const": 6,
+          "title": "4 or more cups a day"
+        },
+        {
+          "const": 7,
+          "title": "Never & <1 a week"
+        },
+        {
+          "const": 8,
+          "title": "1 per day & 2-3 per day"
+        },
+        {
+          "const": 9,
+          "title": "Never & 1-6 per week"
+        },
+        {
+          "const": 10,
+          "title": "1-6 a week & 1 per day"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 2201,
+        "2": 6041,
+        "3": 6042,
+        "4": 6043,
+        "5": 6044,
+        "6": 6045,
+        "7": 6046,
+        "8": 6047,
+        "9": 6048,
+        "10": 6049
+      },
+      "x-formerName": "Q8_11_1_1",
+      "x-questionID": 2258,
+      "x-pii": false
+    },
+    "R2_TeaType": {
+      "title": "Type of tea usually drunk",
+      "description": "Type of tea the participant usually drinks.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 455",
+          "S02:Source question (8:11) What type of tea do you usually drink?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Black leaves"
+        },
+        {
+          "const": 2,
+          "title": "Black leaves decaffeinated"
+        },
+        {
+          "const": 3,
+          "title": "Green"
+        },
+        {
+          "const": 4,
+          "title": "Fruit or herbal"
+        },
+        {
+          "const": 5,
+          "title": "Black & Black decaf"
+        },
+        {
+          "const": 6,
+          "title": "Black & Green"
+        },
+        {
+          "const": 7,
+          "title": "Black & Fruit/herbal"
+        },
+        {
+          "const": 8,
+          "title": "Black decaf & Green"
+        },
+        {
+          "const": 9,
+          "title": "Black decaf & Fruit/herbal"
+        },
+        {
+          "const": 10,
+          "title": "Green & Fruit/herbal"
+        },
+        {
+          "const": 11,
+          "title": "Black & Green & Fruit/herbal"
+        },
+        {
+          "const": 12,
+          "title": "Any other 3 combination"
+        },
+        {
+          "const": 13,
+          "title": "All four"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed by participants who drink tea.",
+      "x-answerIDs": {
+        "0": 10,
+        "1": 6065,
+        "2": 6066,
+        "3": 6067,
+        "4": 6068,
+        "5": 6069,
+        "6": 6070,
+        "7": 6071,
+        "8": 6072,
+        "9": 6073,
+        "10": 6074,
+        "11": 6075,
+        "12": 6076,
+        "13": 6077
+      },
+      "x-formerName": "Q8_11_2_1",
+      "x-questionID": 2259,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_AlcoholUse",
+    "R2_AlcoholStopAge",
+    "R2_AlcoholRedWine",
+    "R2_AlcoholWhiteWine",
+    "R2_AlcoholRoseWine",
+    "R2_AlcoholLiqueur",
+    "R2_AlcoholBeer",
+    "R2_AlcoholSpirits",
+    "R2_AlcoholOther",
+    "R2_AlcoholTypeOther",
+    "R2_AlcoholDaysRecentWeek",
+    "R2_SmokingRegularUse",
+    "R2_Cigarettes",
+    "R2_SmokingCurrentUse",
+    "R2_SmokingStopAge",
+    "R2_FreshFruitFreq",
+    "R2_DriedFruitFreq",
+    "R2_GrapefruitFreq",
+    "R2_GrapefruitJuiceFreq",
+    "R2_BreakfastCerealFreq",
+    "R2_SaladRawVegFreq",
+    "R2_CookedVegFreq",
+    "R2_TunaFreq",
+    "R2_SalmonFreq",
+    "R2_OtherOilyFishFreq",
+    "R2_FolicAcidSuppUse",
+    "R2_FolicAcidDurationYears",
+    "R2_FolicAcidDurationMonths",
+    "R2_FolicAcidDurationUnder1Month",
+    "R2_VitaminDSuppUse",
+    "R2_VitaminDDurationYears",
+    "R2_VitaminDDurationMonths",
+    "R2_VitaminDDurationUnder1Month",
+    "R2_CalciumSuppUse",
+    "R2_CalciumDurationYears",
+    "R2_CalciumDurationMonths",
+    "R2_CalciumDurationUnder1Month",
+    "R2_CodLiverOilUse",
+    "R2_CodLiverOilDurationYears",
+    "R2_CodLiverOilDurationMonths",
+    "R2_CodLiverOilDurationUnder1Month",
+    "R2_OtherFishOilUse",
+    "R2_OtherFishOilDurationYears",
+    "R2_OtherFishOilDurationMonths",
+    "R2_OtherFishOilDurationUnder1Month",
+    "R2_MultivitaminUse",
+    "R2_MultivitaminDurationYears",
+    "R2_MultivitaminDurationMonths",
+    "R2_MultivitaminDurationUnder1Month",
+    "R2_VitaminCUse",
+    "R2_VitaminCDurationYears",
+    "R2_VitaminCDurationMonths",
+    "R2_VitaminCDurationUnder1Month",
+    "R2_OtherVitaminsUse",
+    "R2_OtherVitaminsDurationYears",
+    "R2_OtherVitaminsDurationMonths",
+    "R2_OtherVitaminsDurationUnder1Month",
+    "R2_VitaminSuppOther",
+    "R2_MilkType",
+    "R2_MilkTypeOther",
+    "R2_MilkAmountDay",
+    "R2_CoffeeFreq",
+    "R2_CoffeeType",
+    "R2_TeaFreq",
+    "R2_TeaType"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R011: the form says '8.4 regular smoker? If yes, questions 8.5 and 8.6'. When the participant answers No to having been a regular smoker (R2_SmokingRegularUse), cigarettes per day, whether they still smoke and the age they stopped are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:4) Since 1st January 20XX, have you at any time been a regular smoker? (most days for at least 6 months)"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_SmokingRegularUse"
+        ],
+        "properties": {
+          "R2_SmokingRegularUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_Cigarettes": {
+            "const": -999
+          },
+          "R2_SmokingCurrentUse": {
+            "const": -999
+          },
+          "R2_SmokingStopAge": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R023: the form says 'If 'no', at what age did you stop?'. When the participant answers Yes to still smoking regularly (R2_SmokingCurrentUse), the age they stopped is not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:6) Do you still smoke regularly?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_SmokingCurrentUse"
+        ],
+        "properties": {
+          "R2_SmokingCurrentUse": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_SmokingStopAge": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R015: the form says 'If yes, for how long in total since the recruitment questionnaire'. When the participant answers No to having taken folic acid (R2_FolicAcidSuppUse), the years, extra months and under one month box for folic acid are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Folic acid or folate?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_FolicAcidSuppUse"
+        ],
+        "properties": {
+          "R2_FolicAcidSuppUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_FolicAcidDurationYears": {
+            "const": -999
+          },
+          "R2_FolicAcidDurationMonths": {
+            "const": -999
+          },
+          "R2_FolicAcidDurationUnder1Month": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R016: the form says 'If yes, for how long in total since the recruitment questionnaire'. When the participant answers No to having taken vitamin D (R2_VitaminDSuppUse), the years, extra months and under one month box for vitamin D are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Vitamin D?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_VitaminDSuppUse"
+        ],
+        "properties": {
+          "R2_VitaminDSuppUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_VitaminDDurationYears": {
+            "const": -999
+          },
+          "R2_VitaminDDurationMonths": {
+            "const": -999
+          },
+          "R2_VitaminDDurationUnder1Month": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R017: the form says 'If yes, for how long in total since the recruitment questionnaire'. When the participant answers No to having taken calcium (R2_CalciumSuppUse), the years, extra months and under one month box for calcium are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Calcium?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_CalciumSuppUse"
+        ],
+        "properties": {
+          "R2_CalciumSuppUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_CalciumDurationYears": {
+            "const": -999
+          },
+          "R2_CalciumDurationMonths": {
+            "const": -999
+          },
+          "R2_CalciumDurationUnder1Month": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R018: the form says 'If yes, for how long in total since the recruitment questionnaire'. When the participant answers No to having taken cod liver oil (R2_CodLiverOilUse), the years, extra months and under one month box for cod liver oil are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Cod liver oil?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_CodLiverOilUse"
+        ],
+        "properties": {
+          "R2_CodLiverOilUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_CodLiverOilDurationYears": {
+            "const": -999
+          },
+          "R2_CodLiverOilDurationMonths": {
+            "const": -999
+          },
+          "R2_CodLiverOilDurationUnder1Month": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R019: the form says 'If yes, for how long in total since the recruitment questionnaire'. When the participant answers No to having taken other fish oil (R2_OtherFishOilUse), the years, extra months and under one month box for other fish oil are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Other fish oil?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_OtherFishOilUse"
+        ],
+        "properties": {
+          "R2_OtherFishOilUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_OtherFishOilDurationYears": {
+            "const": -999
+          },
+          "R2_OtherFishOilDurationMonths": {
+            "const": -999
+          },
+          "R2_OtherFishOilDurationUnder1Month": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R020: the form says 'If yes, for how long in total since the recruitment questionnaire'. When the participant answers No to having taken multivitamins (R2_MultivitaminUse), the years, extra months and under one month box for multivitamins are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Multivitamins?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_MultivitaminUse"
+        ],
+        "properties": {
+          "R2_MultivitaminUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_MultivitaminDurationYears": {
+            "const": -999
+          },
+          "R2_MultivitaminDurationMonths": {
+            "const": -999
+          },
+          "R2_MultivitaminDurationUnder1Month": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R021: the form says 'If yes, for how long in total since the recruitment questionnaire'. When the participant answers No to having taken vitamin C (R2_VitaminCUse), the years, extra months and under one month box for vitamin C are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken Vitamin C?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_VitaminCUse"
+        ],
+        "properties": {
+          "R2_VitaminCUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_VitaminCDurationYears": {
+            "const": -999
+          },
+          "R2_VitaminCDurationMonths": {
+            "const": -999
+          },
+          "R2_VitaminCDurationUnder1Month": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R022: the form says 'If yes, for how long in total since the recruitment questionnaire'. When the participant answers No to having taken other vitamins (R2_OtherVitaminsUse), the years, extra months and under one month box for other vitamins are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (8:8) Since 1st January 20XX, have you at any time been treated with or taken other vitamins?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_OtherVitaminsUse"
+        ],
+        "properties": {
+          "R2_OtherVitaminsUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_OtherVitaminsDurationYears": {
+            "const": -999
+          },
+          "R2_OtherVitaminsDurationMonths": {
+            "const": -999
+          },
+          "R2_OtherVitaminsDurationUnder1Month": {
+            "const": -999
+          }
+        }
+      }
+    }
+  ]
+}

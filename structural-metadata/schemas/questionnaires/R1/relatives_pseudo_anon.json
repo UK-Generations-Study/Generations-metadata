@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R1/relatives_pseudo_anon.json",
+  "title": "R1_QUESTIONNAIRE — Relatives (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from relatives.json containing Relatives who joined the study and their relationship to the participant.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "Relatives": {
+      "title": "Relatives who joined the study",
+      "description": "One entry per relative who joined the study, up to 4. No gate question: always asked.",
+      "x-provenance": {
+        "default": "S01:ArrayDef row 3",
+        "minItems": "S01:ArrayDef row 3",
+        "maxItems": "S01:ArrayDef row 3"
+      },
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "properties": {
+          "R1_Relative_Num": {
+            "x-role": "entity key",
+            "title": "Which relative this entry refers to (1st to 4th)",
+            "x-provenance": {
+              "default": "S01:ArrayDef row 3"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "x-pii": false
+          },
+          "R1_RelativeRelation": {
+            "title": "How the relative is related to the participant",
+            "description": "How the relative is related to the participant: twin sister, mother, grandmother, sister (not twin), daughter, granddaughter, half sister, mother-in-law, aunt, sister-in-law, daughter-in-law, niece or another relation.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 34",
+                "S02:Source question (4) How is this person related to you?"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 0,
+                "title": "More than one option chosen"
+              },
+              {
+                "const": 1,
+                "title": "Grandmother"
+              },
+              {
+                "const": 2,
+                "title": "Mother"
+              },
+              {
+                "const": 3,
+                "title": "Twin sister"
+              },
+              {
+                "const": 4,
+                "title": "Sister"
+              },
+              {
+                "const": 5,
+                "title": "Half-sister"
+              },
+              {
+                "const": 6,
+                "title": "Daughter"
+              },
+              {
+                "const": 7,
+                "title": "Mother-in-law"
+              },
+              {
+                "const": 8,
+                "title": "Sister-in-law"
+              },
+              {
+                "const": 9,
+                "title": "Daughter-in-law"
+              },
+              {
+                "const": 10,
+                "title": "Granddaughter"
+              },
+              {
+                "const": 11,
+                "title": "Other"
+              },
+              {
+                "const": 12,
+                "title": "Aunt"
+              },
+              {
+                "const": 13,
+                "title": "Niece"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-answerIDs": {
+              "3": 2635,
+              "2": 2587,
+              "1": 2636,
+              "4": 2554,
+              "6": 2589,
+              "10": 2637,
+              "5": 2555,
+              "7": 2638,
+              "12": 2639,
+              "8": 2640,
+              "9": 2641,
+              "13": 2642,
+              "11": 13,
+              "0": 10
+            },
+            "x-formerName": [
+              "Q4_1_1_1",
+              "Q4_2_1_1",
+              "Q4_3_1_1",
+              "Q4_4_1_1"
+            ],
+            "x-questionID": 2787,
+            "x-pii": false
+          },
+          "R1_RelativeRelationOther": {
+            "title": "Other relationship, written in",
+            "description": "Other relationship, written in when it is not one of the listed options (e.g. great aunt, cousin, step or adopted relative).",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 35",
+                "S02:Source question (4) Another relation, please specify My"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-formerName": [
+              "Q4_1_2",
+              "Q4_2_2",
+              "Q4_3_2",
+              "Q4_4_2"
+            ],
+            "x-questionID": 2788,
+            "x-pii": false
+          }
+        },
+        "required": [
+          "R1_Relative_Num",
+          "R1_RelativeRelation",
+          "R1_RelativeRelationOther"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "$comment": "Skip pattern R003: 'Another relation, please specify' is written in only when the relation is Other (R1_RelativeRelation); otherwise R1_RelativeRelationOther carries the missing-string sentinel.",
+            "x-provenance": {
+              "default": [
+                "S02:Source question (4) Another relation, please specify My"
+              ]
+            },
+            "if": {
+              "required": [
+                "R1_RelativeRelation"
+              ],
+              "properties": {
+                "R1_RelativeRelation": {
+                  "not": {
+                    "const": 11
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "R1_RelativeRelationOther": {
+                  "const": "MISSING"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "x-pii": false
+    },
+    "R1_RelativeMoreThanFour": {
+      "title": "Whether more than 4 relatives joined the study",
+      "description": "Whether more than 4 relatives joined the study.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 60",
+          "S02:Source question (4) v) If you have more relatives who took part, please cross here"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 2655
+      },
+      "x-formerName": "Q4_5_more",
+      "x-questionID": 2813,
+      "x-pii": false
+    },
+    "R1_FemaleFamilyFriendsInterest": {
+      "title": "Other female family or friends would like to take part",
+      "description": "Tick box: other female family members or friends would like to take part in the study but have not done so, and the participant asks for a form to be sent to them.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 61",
+          "S02:Not printed in the questionnaire PDF; kept from the dictionary"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 2666
+      },
+      "x-formerName": "Q5_FF",
+      "x-questionID": 2814,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "Relatives",
+    "R1_RelativeMoreThanFour",
+    "R1_FemaleFamilyFriendsInterest"
+  ]
+}

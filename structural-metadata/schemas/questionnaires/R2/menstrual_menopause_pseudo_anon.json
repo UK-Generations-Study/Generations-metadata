@@ -1,0 +1,631 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "file:///N:/CancerEpidem/BrBreakthrough/DeliveryProcess/Schema_and_Derivation_utils/Questionnaire/R2/schemas/pseudo_anon/menstrual_menopause_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Menstrual and Menopause (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from menstrual_menopause.json containing Participant's periods in the last 12 months and menopause history.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_PeriodsLast12Months": {
+      "title": "Had any periods in the last 12 months",
+      "description": "Whether the participant has had any periods in the last 12 months.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 22",
+          "S02:Source question (3:1) Over the last 12 months, have you had any periods?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q3_1_1",
+      "x-questionID": 401,
+      "x-pii": false
+    },
+    "R2_CycleDays": {
+      "title": "Usual length of the menstrual cycle, days",
+      "description": "Usual length of the participant's menstrual cycle in days, from the first day of one period to the first day of the next.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 23",
+          "S02:Source question (3:2) How often did you usually have your periods i.e. how many days were there usually from the first day of one menstrual period to the first day of the next?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsLast12Months = 1 (Yes).",
+      "x-formerName": "Q3_2_days",
+      "x-questionID": 406,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_CycleDays_Unknown": {
+      "title": "Does not know the usual length of the cycle",
+      "description": "Tick box: the participant does not know the usual length of their menstrual cycle.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 24",
+          "S02:Source question (3:2) Select if you do not know how often usually have your periods"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsLast12Months = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 3
+      },
+      "x-formerName": "Q3_2_dn",
+      "x-questionID": 407,
+      "x-pii": false
+    },
+    "R2_IrregularCycles": {
+      "title": "Irregular menstrual cycles",
+      "description": "Irregular menstrual cycles.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 25",
+          "S02:Source question (3:2) Select if irregular cycles in your periods"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsLast12Months = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 552
+      },
+      "x-formerName": "Q3_2_irr",
+      "x-questionID": 415,
+      "x-pii": false
+    },
+    "R2_FlowDays": {
+      "title": "Usual number of days of flow",
+      "description": "Average days of menstrual flow.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 26",
+          "S02:Source question (3:3) What was the usual number of days of flow? - days"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsLast12Months = 1 (Yes).",
+      "x-formerName": "Q3_3_days",
+      "x-questionID": 418,
+      "x-pii": false,
+      "x-unit": "days"
+    },
+    "R2_FlowDays_Unknown": {
+      "title": "Does not know the usual days of flow",
+      "description": "Tick box: the participant does not know the usual number of days of flow.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 27",
+          "S02:Source question (3:3) Select if you do not know the usual number of days of flow"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsLast12Months = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 3
+      },
+      "x-formerName": "Q3_3_dn",
+      "x-questionID": 545,
+      "x-pii": false
+    },
+    "R2_FlowDays_Irreg": {
+      "title": "Number of days of flow is irregular",
+      "description": "Tick box: the number of days of flow is irregular.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 28",
+          "S02:Source question (3:3) Select if irregular number of days of flow"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsLast12Months = 1 (Yes).",
+      "x-formerName": "Q3_3_irr",
+      "x-questionID": 546,
+      "x-pii": false
+    },
+    "R2_PeriodsStoppedPerm": {
+      "title": "Periods have stopped permanently",
+      "description": "Permanent cessation of menstrual periods.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 29",
+          "S02:Source question (3:4) Have you reached the menopause i.e. your periods have now stopped completely and you believe permanently, and your last period was at least six months ago?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "const": 3,
+          "title": "Do not know"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 1,
+        "2": 2,
+        "3": 3
+      },
+      "x-formerName": "Q3_4_1_1",
+      "x-questionID": 427,
+      "x-pii": false
+    },
+    "R2_MenopauseAge": {
+      "title": "Age when periods stopped",
+      "description": "Age at menopause.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 30",
+          "S02:Source question (3:4) How old were you when your periods stopped?"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsStoppedPerm = 1 (Yes).",
+      "x-formerName": "Q3_4_2",
+      "x-questionID": 429,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_MenopauseAge_Unknown": {
+      "title": "Does not know the age periods stopped",
+      "description": "Tick box: the participant does not know the age at which their periods stopped.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 31",
+          "S02:Source question (3:4) Select if you do not know the age when your periods stopped completely"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsStoppedPerm = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 3
+      },
+      "x-formerName": "Q3_4_3",
+      "x-questionID": 547,
+      "x-pii": false
+    },
+    "R2_PeriodsStoppedReason": {
+      "title": "Reason the periods stopped",
+      "description": "Reason for permanent cessation of periods.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 32",
+          "S02:Source question (3:4) What was the reason for your periods stopping?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Natural menopause"
+        },
+        {
+          "const": 2,
+          "title": "Natural menopause while on HRT or contraception"
+        },
+        {
+          "const": 3,
+          "title": "Surgery (i.e. hysterectomy/removal of ovaries)"
+        },
+        {
+          "const": 4,
+          "title": "Chemotherapy or radiotherapy"
+        },
+        {
+          "$ref": "../defs.json#/$defs/dont_know",
+          "$comment": "local code 5 (Don't know) recoded by the ETL sentinel step"
+        },
+        {
+          "const": 6,
+          "title": "Other"
+        },
+        {
+          "const": 7,
+          "title": "Currently using hormonal contraceptives"
+        },
+        {
+          "const": 8,
+          "title": "HRT use (N.B. should have ticked HRT box)"
+        },
+        {
+          "const": 9,
+          "title": "Stress"
+        },
+        {
+          "const": 10,
+          "title": "Breastfeeding/pregnancy"
+        },
+        {
+          "const": 11,
+          "title": "Perimenopause"
+        },
+        {
+          "const": 12,
+          "title": "Using hormones when natural menopause occurred"
+        },
+        {
+          "const": 13,
+          "title": "Eating disorder/low weight"
+        },
+        {
+          "const": 14,
+          "title": "Specified illness"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsStoppedPerm = 1 (Yes).",
+      "x-answerIDs": {
+        "0": 10,
+        "1": 522,
+        "2": 552,
+        "3": 523,
+        "4": 524,
+        "-888": 3,
+        "6": 13,
+        "7": 544,
+        "8": 545,
+        "9": 546,
+        "10": 547,
+        "11": 548,
+        "12": 549,
+        "13": 550,
+        "14": 551
+      },
+      "x-formerName": "Q3_4_4_1",
+      "x-questionID": 430,
+      "x-pii": false
+    },
+    "R2_PeriodsStoppedReasonOther": {
+      "title": "Other reason periods stopped, written in",
+      "description": "Other specified reason for menstrual cessation.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 33",
+          "S02:Source question (3:4) Other reason for periods stopping"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_string"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsStoppedReason is Other.",
+      "x-formerName": "Q3_4_5",
+      "x-questionID": 431,
+      "x-pii": false
+    },
+    "R2_PreMenopauseCycle": {
+      "title": "Cycle regularity before periods stopped",
+      "description": "Cycle regularity before menopause.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 34",
+          "S02:Source question (3:4) Before your last period how would you describe your cycle?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Regular till last"
+        },
+        {
+          "const": 2,
+          "title": "Irregular"
+        },
+        {
+          "const": 3,
+          "title": "Always irregular"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsStoppedPerm = 1 (Yes).",
+      "x-answerIDs": {
+        "0": 10,
+        "1": 527,
+        "2": 528,
+        "3": 529
+      },
+      "x-formerName": "Q3_4_6_1",
+      "x-questionID": 432,
+      "x-pii": false
+    },
+    "R2_PreMenopauseYears": {
+      "title": "Years of irregular cycles before periods stopped",
+      "description": "Years of irregular cycles before menopause.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 35",
+          "S02:Source question (3:4) Irregular for no of years before last cycle of period"
+        ]
+      },
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PreMenopauseCycle = 2 (Irregular).",
+      "x-formerName": "Q3_4_7",
+      "x-questionID": 433,
+      "x-pii": false,
+      "x-unit": "years"
+    },
+    "R2_HotFlashes": {
+      "title": "Has had hot flushes",
+      "description": "Experience of menopausal hot flashes.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 36",
+          "S02:Source question (3:4) Did you ever have hot flushes during your menopause?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when R2_PeriodsStoppedPerm = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q3_4_8_1",
+      "x-questionID": 434,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_PeriodsLast12Months",
+    "R2_CycleDays",
+    "R2_CycleDays_Unknown",
+    "R2_IrregularCycles",
+    "R2_FlowDays",
+    "R2_FlowDays_Unknown",
+    "R2_FlowDays_Irreg",
+    "R2_PeriodsStoppedPerm",
+    "R2_MenopauseAge",
+    "R2_MenopauseAge_Unknown",
+    "R2_PeriodsStoppedReason",
+    "R2_PeriodsStoppedReasonOther",
+    "R2_PreMenopauseCycle",
+    "R2_PreMenopauseYears",
+    "R2_HotFlashes"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R001: the form says 'If no, go to Question 3.4'. When the participant answers No to having had any periods in the last 12 months (R2_PeriodsLast12Months), the usual cycle length and days of flow, with their don't know and irregular boxes, are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (3:1) Over the last 12 months, have you had any periods?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_PeriodsLast12Months"
+        ],
+        "properties": {
+          "R2_PeriodsLast12Months": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_CycleDays": {
+            "const": -999
+          },
+          "R2_CycleDays_Unknown": {
+            "const": -999
+          },
+          "R2_IrregularCycles": {
+            "const": -999
+          },
+          "R2_FlowDays": {
+            "const": -999
+          },
+          "R2_FlowDays_Unknown": {
+            "const": -999
+          },
+          "R2_FlowDays_Irreg": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R002: the form says 'If no or don't know, go to Question 3.5'. When the participant answers No or Do not know to having reached the menopause (R2_PeriodsStoppedPerm), the age the periods stopped, its don't know box, the reason, the cycle before the last period, the years of irregular cycles and hot flushes are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (3:4) Have you reached the menopause i.e. your periods have now stopped completely and you believe permanently, and your last period was at least six months ago?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_PeriodsStoppedPerm"
+        ],
+        "properties": {
+          "R2_PeriodsStoppedPerm": {
+            "enum": [
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_MenopauseAge": {
+            "const": -999
+          },
+          "R2_MenopauseAge_Unknown": {
+            "const": -999
+          },
+          "R2_PeriodsStoppedReason": {
+            "const": -999
+          },
+          "R2_PeriodsStoppedReasonOther": {
+            "const": "MISSING"
+          },
+          "R2_PreMenopauseCycle": {
+            "const": -999
+          },
+          "R2_PreMenopauseYears": {
+            "const": -999
+          },
+          "R2_HotFlashes": {
+            "const": -999
+          }
+        }
+      }
+    },
+    {
+      "$comment": "Skip pattern R024: the form says 'Irregular for years before my last period (the years apply only to this answer)'. When the participant's cycle before the last period is anything but Irregular (R2_PreMenopauseCycle), the years of irregular cycles are not asked, so those fields carry the missing sentinel.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (3:4) Before your last period how would you describe your cycle?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_PreMenopauseCycle"
+        ],
+        "properties": {
+          "R2_PreMenopauseCycle": {
+            "not": {
+              "const": 2
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_PreMenopauseYears": {
+            "const": -999
+          }
+        }
+      }
+    }
+  ]
+}

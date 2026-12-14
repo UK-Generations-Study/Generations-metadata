@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R1/illness_pseudo_anon.json",
+  "title": "R1_QUESTIONNAIRE — Illness (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from illness.json containing Cancers, breast disease and other serious illnesses diagnosed since the previous questionnaire.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R1_IllnessSinceLast": {
+      "title": "Developed cancer, breast disease or other serious illness since the last questionnaire",
+      "description": "Whether, since returning the previous questionnaire, the participant has developed any form of cancer, breast disease or other serious illness. Includes a further breast cancer, or a recurrence or spread of an earlier one.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 15",
+          "S02:Source question (2) Since you sent in your questionnaire in 2011, have you developed any form of cancer or breast disease or any other serious illness?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1,
+        "2": 2,
+        "0": 10
+      },
+      "x-formerName": "Illness_1",
+      "x-questionID": 1593,
+      "x-pii": false
+    },
+    "Illnesses": {
+      "title": "Details of each new illness",
+      "description": "One entry per new cancer, breast disease or serious illness since the last questionnaire, up to 2.",
+      "x-provenance": {
+        "default": "S01:ArrayDef row 2",
+        "minItems": "S01:ArrayDef row 2",
+        "maxItems": "S01:ArrayDef row 2"
+      },
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 2,
+      "x-universe": "Only populated when R1_IllnessSinceLast = 1 (Yes).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "R1_Illness_Num": {
+            "x-role": "entity key",
+            "title": "Which illness this entry refers to (1st or 2nd)",
+            "x-provenance": {
+              "default": "S01:ArrayDef row 2"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "x-pii": false
+          },
+          "R1_IllnessType": {
+            "title": "Type of cancer, breast disease or serious illness",
+            "description": "Type of cancer, breast disease or other serious illness newly diagnosed since the previous questionnaire.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 16",
+                "S02:Source question (2) i) Type of cancer/breast disease/other serious illness"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-formerName": [
+              "Q2_1_1",
+              "Q2_2_1"
+            ],
+            "x-questionID": 1594,
+            "x-pii": false
+          },
+          "R1_IllnessDiag_Date_Shifted": {
+            "title": "R1_IllnessDiag_Date_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R1_IllnessDiagMonth",
+              "R1_IllnessDiagYear"
+            ],
+            "x-pii": false
+          }
+        },
+        "required": [
+          "R1_Illness_Num",
+          "R1_IllnessType",
+          "R1_IllnessDiag_Date_Shifted"
+        ],
+        "additionalProperties": false
+      },
+      "x-pii": false
+    },
+    "R1_IllnessMoreThanTwo": {
+      "title": "Whether the participant had more than 2 new illnesses",
+      "description": "Whether the participant had more than 2 new illnesses.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 26",
+          "S02:Source question (2) iii) If you have had any further cancers or breast disease or serious illnesses since 2011, please cross here"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "1": 1280
+      },
+      "x-formerName": "Q2_3_more",
+      "x-questionID": 1592,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "R1_IllnessSinceLast",
+    "Illnesses",
+    "R1_IllnessMoreThanTwo"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R002: the form says 'If no, go to question 3'. When the participant answers No (R1_IllnessSinceLast) no illness is listed, so Illnesses is empty.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (2) Since you sent in your questionnaire in 2011, have you developed any form of cancer or breast disease or any other serious illness?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R1_IllnessSinceLast"
+        ],
+        "properties": {
+          "R1_IllnessSinceLast": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "Illnesses": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

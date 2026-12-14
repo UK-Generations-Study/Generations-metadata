@@ -1,0 +1,460 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/UK-Generations-Study/Generations-metadata/blob/main/structural-metadata/schemas/questionnaires/R2/contraceptive_hrt_pseudo_anon.json",
+  "title": "R2_QUESTIONNAIRE — Contraceptive and HRT (pseudonymised)",
+  "description": "Minimally processed pseudonymised metadata (TCode instead of StudyID, shifted dates, PII removed, letter codes as numbers) from contraceptive_hrt.json containing Participant's use of the contraceptive pill, hormone replacement therapy and other hormonal treatments since the recruitment questionnaire.",
+  "type": "object",
+  "properties": {
+    "TCode": {
+      "title": "Pseudo-anonymised study identifier",
+      "type": "string",
+      "pattern": "^T.{7}$",
+      "x-role": "primary key"
+    },
+    "R2_ContracepPillUse": {
+      "title": "Used the contraceptive pill",
+      "description": "Participant's use of contraceptive pills.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 172",
+          "S02:Source question (4:1) Since 1st January 20XX, have you at any time taken Oral Contraceptive pill?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q4_1_1_1",
+      "x-questionID": 801,
+      "x-pii": false
+    },
+    "R2_OtherHormonalContracep": {
+      "title": "Used other hormonal contraception",
+      "description": "Participant's use of non-pill contraceptive methods.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 173",
+          "S02:Source question (4:1) Since 1st January 20XX, have you at any time taken Other hormonal contraception?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q4_1_2_1",
+      "x-questionID": 818,
+      "x-pii": false
+    },
+    "R2_HRT_Use": {
+      "title": "Used hormone replacement therapy",
+      "description": "Participant's history of HRT use.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 174",
+          "S02:Source question (4:1) Since 1st January 20XX, have you at any time taken Hormonal Replacement Therapy (HRT)?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q4_1_3_1",
+      "x-questionID": 828,
+      "x-pii": false
+    },
+    "R2_FertilityDrugUse": {
+      "title": "Took fertility drugs or hormones",
+      "description": "Whether the participant has taken fertility drugs or hormones to help conceive since the recruitment questionnaire.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 175",
+          "S02:Source question (4:1) Since 1st January 20XX, have you at any time taken Fertility Drugs?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q4_1_4_1",
+      "x-questionID": 1016,
+      "x-pii": false
+    },
+    "R2_OtherSexHrmnUse": {
+      "title": "Used other sex hormones",
+      "description": "Participant's use of non-HRT sex hormones.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 176",
+          "S02:Source question (4:1) Since 1st January 20XX, have you at any time taken other sex hormone treatment?"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 0,
+          "title": "More than one option chosen"
+        },
+        {
+          "const": 1,
+          "title": "Yes"
+        },
+        {
+          "const": 2,
+          "title": "No"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-answerIDs": {
+        "0": 10,
+        "1": 1,
+        "2": 2
+      },
+      "x-formerName": "Q4_1_5_1",
+      "x-questionID": 843,
+      "x-pii": false
+    },
+    "HormoneEpisodes": {
+      "title": "Details of each hormone episode",
+      "description": "Episodes of hormonal contraceptives or treatments since the recruitment questionnaire (one entry per episode).",
+      "x-provenance": {
+        "default": "S01:ArrayDef row 3",
+        "minItems": "S01:ArrayDef row 3",
+        "maxItems": "S01:ArrayDef row 3"
+      },
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "R2_HormoneEpisode_Num": {
+            "x-role": "entity key",
+            "title": "Which hormone episode this entry refers to (1st to 5th)",
+            "x-provenance": {
+              "default": "S01:ArrayDef row 3"
+            },
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "x-pii": false
+          },
+          "R2_HormoneType": {
+            "title": "Type of hormone used",
+            "description": "Type of hormone used in this episode: the pill, HRT, fertility drugs, injected hormonal contraception, other hormonal contraception or other sex hormone treatment.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 177",
+                "S02:Source question (4:1) Type of hormone"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "The pill"
+              },
+              {
+                "const": 2,
+                "title": "HRT"
+              },
+              {
+                "const": 3,
+                "title": "Fertility drugs"
+              },
+              {
+                "const": 4,
+                "title": "Injected hormonal contraception"
+              },
+              {
+                "const": 5,
+                "title": "Other hormonal contraception"
+              },
+              {
+                "const": 6,
+                "title": "Other sex hormone"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only completed when any of R2_ContracepPillUse, R2_OtherHormonalContracep, R2_HRT_Use, R2_FertilityDrugUse or R2_OtherSexHrmnUse = 1 (Yes).",
+            "x-answerIDs": {
+              "1": 811,
+              "2": 812,
+              "3": 813,
+              "4": 814,
+              "5": 815,
+              "6": 13
+            },
+            "x-formerName": [
+              "Q4_1_type1_1",
+              "Q4_1_type2_1",
+              "R2hormtype3",
+              "R2hormtype4",
+              "R2hormtype5"
+            ],
+            "x-questionID": 1017,
+            "x-pii": false
+          },
+          "R2_HormoneName": {
+            "title": "Name of the hormone drug",
+            "description": "Name of the drug used in this episode, if known.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 178",
+                "S02:Source question (4:1) Name of the drug, if known"
+              ]
+            },
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-universe": "Only completed when any of R2_ContracepPillUse, R2_OtherHormonalContracep, R2_HRT_Use, R2_FertilityDrugUse or R2_OtherSexHrmnUse = 1 (Yes).",
+            "x-formerName": [
+              "Q4_1_drug1",
+              "Q4_1_drug2",
+              "R2hormname3",
+              "R2hormname4",
+              "R2hormname5"
+            ],
+            "x-questionID": 1018,
+            "x-pii": false
+          },
+          "R2_Hormone_Start_Shifted": {
+            "title": "R2_Hormone_Start_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R2_HormoneStartYear"
+            ],
+            "x-pii": false
+          },
+          "R2_Hormone_End_Shifted": {
+            "title": "R2_Hormone_End_Shifted (date shifted for pseudonymisation)",
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_string"
+              }
+            ],
+            "x-shiftedFrom": [
+              "R2_HormoneEndYear"
+            ],
+            "x-pii": false
+          },
+          "R2_HormoneCurrent": {
+            "title": "Still using the hormone",
+            "description": "Tick box: the participant is still using the hormone treatment.",
+            "x-provenance": {
+              "default": [
+                "S01:Questions row 181",
+                "S02:Source question (4:1) Select if you are still using"
+              ]
+            },
+            "oneOf": [
+              {
+                "const": 1,
+                "title": "Checked"
+              },
+              {
+                "$ref": "../defs.json#/$defs/missing_numeric"
+              }
+            ],
+            "x-universe": "Only completed when any of R2_ContracepPillUse, R2_OtherHormonalContracep, R2_HRT_Use, R2_FertilityDrugUse or R2_OtherSexHrmnUse = 1 (Yes).",
+            "x-answerIDs": {
+              "1": 804
+            },
+            "x-formerName": [
+              "Q4_1_still1",
+              "Q4_1_still2",
+              "R2hormcurr3",
+              "R2hormcurr4",
+              "R2hormcurr5"
+            ],
+            "x-questionID": 1021,
+            "x-pii": false
+          }
+        },
+        "required": [
+          "R2_HormoneEpisode_Num",
+          "R2_HormoneType",
+          "R2_HormoneName",
+          "R2_Hormone_Start_Shifted",
+          "R2_Hormone_End_Shifted",
+          "R2_HormoneCurrent"
+        ],
+        "additionalProperties": false
+      },
+      "x-pii": false,
+      "x-universe": "Only completed when any of R2_ContracepPillUse, R2_OtherHormonalContracep, R2_HRT_Use, R2_FertilityDrugUse or R2_OtherSexHrmnUse = 1 (Yes)."
+    },
+    "R2_HormoneMore": {
+      "title": "More than 2 hormone episodes",
+      "description": "Tick box: the participant has had more than two episodes of hormonal contraceptives or treatments since the recruitment questionnaire and describes them on the back page.",
+      "x-provenance": {
+        "default": [
+          "S01:Questions row 187",
+          "S02:Source question (4:1) More than 2 episodes of hormonal contraceptives or treatments since 20XX, select here"
+        ]
+      },
+      "oneOf": [
+        {
+          "const": 1,
+          "title": "Checked"
+        },
+        {
+          "$ref": "../defs.json#/$defs/missing_numeric"
+        }
+      ],
+      "x-universe": "Only completed when any of R2_ContracepPillUse, R2_OtherHormonalContracep, R2_HRT_Use, R2_FertilityDrugUse or R2_OtherSexHrmnUse = 1 (Yes).",
+      "x-answerIDs": {
+        "1": 810
+      },
+      "x-formerName": "Q4_1_more",
+      "x-questionID": 1022,
+      "x-pii": false
+    }
+  },
+  "required": [
+    "TCode",
+    "R2_ContracepPillUse",
+    "R2_OtherHormonalContracep",
+    "R2_HRT_Use",
+    "R2_FertilityDrugUse",
+    "R2_OtherSexHrmnUse",
+    "HormoneEpisodes",
+    "R2_HormoneMore"
+  ],
+  "allOf": [
+    {
+      "$comment": "Skip pattern R005: the form says 'If you replied 'yes' to any of the above, please give details of each period of use below'. When the participant answers No to all five hormone questions (pill, other hormonal contraception, HRT, fertility drugs, other sex hormones), the hormone episodes table and the box for more than two episodes are not asked, so those fields carry the missing sentinel and the list is empty.",
+      "x-provenance": {
+        "default": [
+          "S02:Source question (4:1) Since 1st January 20XX, have you at any time taken Oral Contraceptive pill?"
+        ]
+      },
+      "if": {
+        "required": [
+          "R2_ContracepPillUse",
+          "R2_OtherHormonalContracep",
+          "R2_HRT_Use",
+          "R2_FertilityDrugUse",
+          "R2_OtherSexHrmnUse"
+        ],
+        "properties": {
+          "R2_ContracepPillUse": {
+            "const": 2
+          },
+          "R2_OtherHormonalContracep": {
+            "const": 2
+          },
+          "R2_HRT_Use": {
+            "const": 2
+          },
+          "R2_FertilityDrugUse": {
+            "const": 2
+          },
+          "R2_OtherSexHrmnUse": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R2_HormoneMore": {
+            "const": -999
+          },
+          "HormoneEpisodes": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}
