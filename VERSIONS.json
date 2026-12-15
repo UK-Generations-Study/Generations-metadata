@@ -23,19 +23,19 @@
       "file": "structural-metadata/schemas/questionnaires/R0/r0_pseudo_anon_root_schema.json",
       "title": "UK Generations Study — R0 Questionnaire table (pseudonymised)",
       "x-version": "1.2.0",
-      "x-dataVersion": "v20261214"
+      "x-dataVersion": "v20261124"
     },
     {
       "file": "structural-metadata/schemas/questionnaires/R1/r1_pseudo_anon_root_schema.json",
       "title": "UK Generations Study — R1 Questionnaire table (pseudonymised)",
       "x-version": "1.2.0",
-      "x-dataVersion": "v20261214"
+      "x-dataVersion": "v20261124"
     },
     {
       "file": "structural-metadata/schemas/questionnaires/R2/r2_pseudo_anon_root_schema.json",
       "title": "UK Generations Study — R2 Questionnaire table (pseudonymised)",
       "x-version": "1.2.0",
-      "x-dataVersion": "v20261214"
+      "x-dataVersion": "v20261124"
     }
   ]
 }
