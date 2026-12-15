@@ -11,23 +11,28 @@
 | Shifted follow-up dates (v8) for cancer incidence in whole cohort | `administration/` | 1.2.0 | v20261124 | 113,766 |
 | Cancer summary (pseudonymised) | `linkage/` | 1.2.0 | v20261124 | 40,004 |
 | R0 Questionnaire table (pseudonymised) | `questionnaires/R0/` | 1.2.0 | v20261124 | 113,766 |
+| R1 Questionnaire table (pseudonymised) | `questionnaires/R1/` | 1.2.0 | v20261124 | 112,114 |
+| R2 Questionnaire table (pseudonymised) | `questionnaires/R2/` | 1.2.0 | v20261124 | 109,088 |
 
 ## Changes since the previous release
 
 This is the first data release described in this repository. All tables and variables are new.
 
-### New tables
+## New tables
 
 - **Administrative event years and Study ID codes (pseudonymised)**: one row per participant, identified by `TCode`.
   Administrative events (16 variables) and pseudonymised ID codes (12 variables) side by side, joined on `TCode`.
   27 variables in total.
+
 - **Shifted follow-up dates (v8) for cancer incidence in whole cohort**: one row per participant, identified by
   `TCode`. Shifted follow-up dates derived from flagging datasets. In England, the follow-up window covers cancers
   notified by whole-cohort flagging, so it does not rely on questionnaire return for linked participants. In Scotland,
   Wales and Northern Ireland, the end of follow-up uses questionnaire and partial flagging dates. 4 variables.
+
 - **Cancer summary (pseudonymised)**: one row per tumour diagnosis episode, identified by `TUMOUR_KEY`; a participant
   (`TCode`) can have several rows. The study identifier is replaced by `TCode`, the tumour identifier is left out and
   the diagnosis date is shifted. 46 variables.
+
 - **R0 Questionnaire table (pseudonymised)**: baseline questionnaire, one row per participant, identified by `TCode`.
   705 variables in 19 sections: general information; contraceptive and HRT; menstrual and menopause; fertility and
   pregnancies; birth details; physical development; physical activity; alcohol, smoking and diet; other lifestyle
@@ -35,11 +40,19 @@ This is the first data release described in this repository. All tables and vari
   medical history (illnesses; cancers and benign tumours; drugs and supplements). Repeated answers, such as each
   pregnancy or each period of HRT use, are held as 57 lists inside the participant's row.
 
-### New variables
+- **R1 Questionnaire table (pseudonymised)**: first follow-up questionnaire, one row per participant, identified
+  by `TCode`. Includes three sections: general information, illnesses and relatives. Repeated responses are stored
+  as nested arrays within each participant's row.
+
+- **R2 Questionnaire table (pseudonymised)**: second follow-up questionnaire, one row per participant, identified
+  by `TCode`. Includes alcohol consumption, smoking history and dietary habits. Repeated responses, where applicable,
+  are stored as nested arrays within each participant's row.
+
+## New variables
 
 All variables are new in this release.
 
-### Renamed or removed variables (may break existing code)
+## Renamed or removed variables (may break existing code)
 
 None. This is the first release.
 
